@@ -207,6 +207,8 @@
     const list = $('[data-flist]', fbox), sum = $('[data-fsummary]', fbox), more = $('[data-fmore]', fbox);
     let all = false, sortBy = store.get('fsort', 'cop');
     const copL = s => { const k = mainKey(score, s); return k && s.c[k].l != null ? s.c[k].l : 99; };
+    // last-admitted score in the two years before (from the 5-year history)
+    const prevText = s => { const k = mainKey(score, s); const h = k && s.h && s.h[k]; if (!h) return ''; const ys = d.years || []; const out = []; for (let i = h.length - 2; i >= 0 && out.length < 2; i--) if (h[i] != null) out.push(`${ys[i] + 1}: ${h[i]}`); return out.length ? `<div class="diff">${esc(TX.prevT)} ${esc(out.join(' · '))}</div>` : ''; };
     const render = () => {
       $$('[data-fsort]', fbox).forEach(b => b.setAttribute('aria-pressed', b.dataset.fsort === sortBy));
       if (!score && !home) { list.innerHTML = ''; more.hidden = true; sum.textContent = TX.needScore; return; }
@@ -221,7 +223,7 @@
       const line = `<li class="yourline" aria-label="${esc(TX.yourLine.replace('{s}', scoreStr()))}"><span>${esc(TX.yourLine.replace('{s}', scoreStr()))}</span></li>`;
       list.innerHTML = rows.slice(from, to).map(({ s, d: dd }, i) => `${from + i === cut ? line : ''}<li>
         <div class="nm"><a href="${PRE}/schools/${s.id}/">${esc(s.n)}</a><div class="sub">${esc(s.t)}${s.sap ? ' · SAP' : ''}${s.ip ? ' · IP' : ''}${hasAff(s) ? ' · ' + esc(TX.affShort) : ''}${dd != null ? ` · <b>${dd.toFixed(1)} km</b> · ${esc(hint(dd))}` : ''}</div></div>
-        <div class="cop"><b>${esc(copText(score, s))}</b><div class="diff">${esc(gapText(TX.gapT, gapOf(s)))}</div></div>
+        <div class="cop"><b>${esc(copText(score, s))}</b><div class="diff">${esc(gapText(TX.gapT, gapOf(s)))}</div>${prevText(s)}</div>
         <div class="st"><button type="button" class="star" data-star="${s.id}" aria-pressed="false" title="${esc(TX.add)}"><span aria-hidden="true">☆</span><span class="sr">${esc(TX.add)}</span></button></div></li>`).join('') + (cut === rows.length && to === rows.length ? line : '');
       more.hidden = all || (to - from) >= rows.length;
       more.textContent = TX.showAll.replace('{n}', rows.length);
@@ -334,6 +336,15 @@
     $('[data-slcopy]').addEventListener('click', async e => { const t = picks.map((id, i) => `${i + 1}. ${byId[id].n} (${copText(score, byId[id])})`).join('\n'); try { await navigator.clipboard.writeText(t); flash(e.target); } catch {} });
     render();
   });
+
+  // ----- primary school -> affiliated secondary schools -----
+  const prim = $('[data-prim]');
+  if (prim) {
+    const PD = json('[data-primdata]'), sel = $('[data-primsel]', prim), out = $('[data-primout]', prim);
+    const paint = () => { const v = sel.value; store.set('primary', v); const list = PD.d[v]; out.innerHTML = !v ? '' : !list || !list.length ? `<li class="fine">${esc(PD.none)}</li>` : list.map(x => `<li><a href="${PRE}/schools/${x.id}/">${esc(x.n)}</a> <span class="fine">${x.a ? esc(PD.col + ' ' + x.a) : ''}</span></li>`).join(''); };
+    sel.value = store.get('primary', ''); if (sel.value) prim.open = true; paint();
+    sel.addEventListener('change', paint);
+  }
 
   // ----- key dates: open / done / coming up -----
   const now = Date.now();
