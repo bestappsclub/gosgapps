@@ -14,6 +14,9 @@
   };
   let data = null;
   const load = () => data || (data = fetch(B + '/data/schools.json').then(r => r.json()).catch(() => ({ schools: [] })));
+  // Analytics: low-cardinality events only. Never send postal codes, exact scores, emails or feedback text.
+  const ga = (name, params = {}) => { try { if (window.gtag) window.gtag('event', name, params); } catch {} };
+  window.pgGa = ga;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ----- scoring (MOE AL bands) -----
@@ -52,8 +55,11 @@
     score && !alsTotal(als) ? url.searchParams.set('s', scoreStr()) : url.searchParams.delete('s');
     history.replaceState(null, '', url);
   };
+  let scoreT = null;
   const setScore = (v, from) => {
     score = v >= 4 && v <= 32 ? v : null;
+    clearTimeout(scoreT);
+    if (score) scoreT = setTimeout(() => ga('score_set', { method: (picker && picker.dataset.mode) || 'total', hmtl: (als.hmt && /[DMP]/.test(als.hmt.g)) ? als.hmt.g : 'none' }), 1500);
     store.set('score', score || 0);
     $$('[data-score]').forEach(i => { if (i !== from) i.value = scoreStr(); });
     syncUrl();
@@ -166,11 +172,11 @@
       if (!/^\d{6}$/.test(v)) return homeMsg(HT.bad);
       const ll = await geocode(v);
       if (!ll) return homeMsg(HT.unknown);
-      homeMsg(`${HT.set}: ${v}`); setHome(ll, v);
+      homeMsg(`${HT.set}: ${v}`); setHome(ll, v); ga('distance_set', { source: 'sector' });
     });
     $('[data-useloc]', form)?.addEventListener('click', () => {
       if (!navigator.geolocation) return homeMsg(HT.locFail);
-      navigator.geolocation.getCurrentPosition(p => { homeMsg(HT.set); inp.value = ''; setHome([p.coords.latitude, p.coords.longitude], 'gps'); }, () => homeMsg(HT.locFail), { timeout: 8000, maximumAge: 600000 });
+      navigator.geolocation.getCurrentPosition(p => { homeMsg(HT.set); inp.value = ''; setHome([p.coords.latitude, p.coords.longitude], 'gps'); ga('distance_set', { source: 'geo' }); }, () => homeMsg(HT.locFail), { timeout: 8000, maximumAge: 600000 });
     });
   });
 
@@ -237,7 +243,7 @@
       more.textContent = TX.showAll.replace('{n}', rows.length);
       paintPicks();
     };
-    fbox.addEventListener('click', e => { const b = e.target.closest('[data-fsort]'); if (b) { sortBy = b.dataset.fsort; store.set('fsort', sortBy); render(); } });
+    fbox.addEventListener('click', e => { const b = e.target.closest('[data-fsort]'); if (b) { sortBy = b.dataset.fsort; store.set('fsort', sortBy); render(); ga('list_sort', { by: sortBy }); } });
     more.addEventListener('click', () => { all = true; render(); });
     homeListeners.push(() => { sortBy = 'dist'; store.set('fsort', sortBy); render(); }); scoreListeners.push(render);
     render();
@@ -274,8 +280,8 @@
         if (at) { const r = document.createElement('tr'); r.className = 'yourrow'; r.innerHTML = `<td colspan="8">${zh ? `你的分数 ${esc(scoreStr())} 在这里` : `Your score ${esc(scoreStr())} is here`}</td>`; body.insertBefore(r, at); }
       }
     };
-    $$('th[data-sort]', tbl).forEach(th => th.addEventListener('click', () => { const k = th.dataset.sort; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; sort(); }));
-    qIn.addEventListener('input', apply); [zoneIn, genIn, sapIn, ipIn, affIn, hclIn, ccaIn].filter(Boolean).forEach(i => i.addEventListener('change', apply));
+    $$('th[data-sort]', tbl).forEach(th => th.addEventListener('click', () => { const k = th.dataset.sort; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; sort(); ga('list_sort', { by: k }); }));
+    qIn.addEventListener('input', apply); [zoneIn, genIn, sapIn, ipIn, affIn, hclIn, ccaIn].filter(Boolean).forEach(i => i.addEventListener('change', () => { apply(); ga('filter_use', { filter: i.id }); }));
     scoreListeners.push(() => { if (score && !sortKey) sortKey = groupFor(score)[0] || 'g3'; apply(); });
     homeListeners.push(() => { sortKey = 'dist'; sortDir = 1; apply(); });
     load().then(d => { d.schools.forEach(s => byId[s.id] = s); sortKey = home ? 'dist' : score ? (groupFor(score)[0] || 'g3') : null; apply(); });
@@ -284,6 +290,7 @@
   // ----- school page: your score next to this cut-off, distance from home -----
   const sch = $('main.school');
   if (sch) {
+    ga('school_view', { school_id: sch.dataset.id });
     const fs = $('[data-forscore]');
     if (fs) load().then(d => {
       const s = d.schools.find(x => x.id === sch.dataset.id); const G = json('[data-labels]');
@@ -313,6 +320,7 @@
     const TX = json('[data-sltext]');
     const byId = Object.fromEntries(d.schools.map(s => [s.id, s]));
     picks = picks.filter(id => byId[id]);
+    ga('compare_open', { n: picks.length });
     const render = () => {
       slots.innerHTML = picks.map((id, i) => {
         const s = byId[id], dd = home && s.la ? km(home, [s.la, s.lo]) : null;
@@ -374,6 +382,16 @@
     else { const dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5); const c = document.createElement('span'); c.className = 'cd'; c.textContent = ' · ' + (zh ? `还有 ${dd} 天 ${hh} 小时` : `${dd} d ${hh} h left`); $('[data-bannertext]', bn).appendChild(c); }
   }
 
+  // ----- analytics: outbound links, language switch, guide views -----
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    if (a.classList.contains('lang')) return ga('lang_switch', { to: zh ? 'en' : 'zh' });
+    let u; try { u = new URL(a.href, location.href); } catch { return; }
+    const target = /moe\.gov\.sg$/.test(u.hostname) ? 'moe' : /google\./.test(u.hostname) && u.pathname.startsWith('/maps') ? 'maps' : u.origin === location.origin && u.pathname.startsWith('/bus/') ? 'gosgbus' : u.origin !== location.origin && sch && !/gosgapps|google|moe\.gov/.test(u.hostname) ? 'school_site' : null;
+    if (target) ga('outbound_click', { target });
+  }, true);
+  const gm = location.pathname.match(/\/guide\/([a-z0-9-]+)\/$/); if (gm) ga('guide_view', { slug: gm[1] });
+
   // ----- key dates: open / done / coming up -----
   const now = Date.now();
   $$('.dates li').forEach(li => {
@@ -393,7 +411,7 @@
   const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
   const clientId = () => { try { let id = localStorage.getItem('pg:clientId'); if (!id) { id = uuid(); localStorage.setItem('pg:clientId', id); } return id; } catch { return uuid(); } };
   document.addEventListener('click', e => {
-    const o = e.target.closest('[data-fb]'); if (o) { setType(o.dataset.fb || 'suggestion'); $('[data-fbstatus]').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); $('[data-fbmsg]').focus(); return; }
+    const o = e.target.closest('[data-fb]'); if (o) { window.pgGa && window.pgGa('feedback_open'); setType(o.dataset.fb || 'suggestion'); $('[data-fbstatus]').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); $('[data-fbmsg]').focus(); return; }
     const t = e.target.closest('[data-fbtype]'); if (t) setType(t.dataset.fbtype);
   });
   $('[data-fbsend]').addEventListener('click', async () => {
@@ -409,7 +427,7 @@
     try {
       const r = await fetch('https://feedbackkit-api.bestappsclub.workers.dev/v1/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Feedback-App-Key': 'fk_cI5AUxcXKvRWbr_hw69iRXmFeH_YdD6K' }, body: JSON.stringify(body) });
       if (r.status !== 201) throw new Error(r.status);
-      st.textContent = TX.thanks; $('[data-fbmsg]').value = '';
+      st.textContent = TX.thanks; $('[data-fbmsg]').value = ''; window.pgGa && window.pgGa('feedback_sent', { type });
       setTimeout(() => dlg.close && dlg.close(), 1800);
     } catch { st.textContent = TX.err; }
     sending = false;
