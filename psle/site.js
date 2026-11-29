@@ -208,7 +208,15 @@
     let all = false, sortBy = store.get('fsort', 'cop');
     const copL = s => { const k = mainKey(score, s); return k && s.c[k].l != null ? s.c[k].l : 99; };
     // last-admitted score in the two years before (from the 5-year history)
-    const prevText = s => { const k = mainKey(score, s); const h = k && s.h && s.h[k]; if (!h) return ''; const ys = d.years || []; const out = []; for (let i = h.length - 2; i >= 0 && out.length < 2; i--) if (h[i] != null) out.push(`${ys[i] + 1}: ${h[i]}`); return out.length ? `<div class="diff">${esc(TX.prevT)} ${esc(out.join(' · '))}</div>` : ''; };
+    const ys = d.years || [];
+    const prevText = s => {
+      const k = mainKey(score, s); const h = k && s.h && s.h[k]; if (!h) return '';
+      const out = [];
+      const n = h.length, a = h[n - 1], b = h[n - 2];
+      if (a != null && b != null) { const dd = a - b; out.push((dd > 0 ? TX.chg.up : dd < 0 ? TX.chg.down : TX.chg.same).replace('{d}', Math.abs(dd)).replace('{y}', ys[n - 2] + 1)); }
+      if (score) { const have = h.filter(v => v != null); out.push(TX.met.replace('{n}', have.filter(v => v >= score).length).replace('{t}', have.length)); }
+      return out.length ? `<div class="diff">${esc(out.join(' · '))}</div>` : '';
+    };
     const render = () => {
       $$('[data-fsort]', fbox).forEach(b => b.setAttribute('aria-pressed', b.dataset.fsort === sortBy));
       if (!score && !home) { list.innerHTML = ''; more.hidden = true; sum.textContent = TX.needScore; return; }
@@ -216,7 +224,7 @@
       const by = sortBy === 'dist' && home ? (a, b) => (a.d ?? 1e9) - (b.d ?? 1e9) : sortBy === 'name' ? (a, b) => a.s.n.localeCompare(b.s.n) : (a, b) => copL(a.s) - copL(b.s) || a.s.n.localeCompare(b.s.n);
       rows.sort(by);
       const cut = sortBy === 'cop' && score ? rows.findIndex(r => copL(r.s) >= score) : -1;
-      sum.textContent = score ? TX.summary.replace('{n}', rows.length) : TX.byDist;
+      if (score) { const g = rows.map(r => gapOf(r.s)).filter(v => v != null); sum.textContent = TX.sumLine.replace('{s}', scoreStr()).replace('{a}', g.filter(v => v > 0).length).replace('{b}', g.filter(v => v === 0).length).replace('{c}', g.filter(v => v < 0).length) + (sortBy === 'cop' ? ' ' + TX.summary.replace('{n}', rows.length) : ''); } else sum.textContent = TX.byDist;
       const LIMIT = 24;
       let from = 0, to = rows.length;
       if (!all) { if (cut >= 0) { from = Math.max(0, cut - LIMIT / 2); to = Math.min(rows.length, from + LIMIT); } else to = Math.min(rows.length, LIMIT); }
@@ -240,13 +248,13 @@
   if (tbl) {
     const G = json('#labels');
     const rows = $$('tbody tr', tbl);
-    const qIn = $('#q'), zoneIn = $('#zone'), genIn = $('#gender'), sapIn = $('#sap'), ipIn = $('#ip'), affIn = $('#aff');
+    const qIn = $('#q'), zoneIn = $('#zone'), genIn = $('#gender'), sapIn = $('#sap'), ipIn = $('#ip'), affIn = $('#aff'), hclIn = $('#hcl'), ccaIn = $('#cca');
     let byId = {}, sortKey = null, sortDir = 1;
     const apply = () => {
       const q = qIn.value.trim().toLowerCase(); let shown = 0;
       rows.forEach(tr => {
         const s = byId[tr.dataset.id];
-        const ok = (!q || tr.dataset.q.includes(q)) && (!zoneIn.value || tr.dataset.z === zoneIn.value) && (!genIn.value || tr.dataset.g === genIn.value) && (!sapIn.checked || tr.dataset.sap === '1') && (!ipIn.checked || tr.dataset.ip === '1') && (!affIn || !affIn.checked || tr.dataset.aff === '1');
+        const ok = (!q || tr.dataset.q.includes(q)) && (!zoneIn.value || tr.dataset.z === zoneIn.value) && (!genIn.value || tr.dataset.g === genIn.value) && (!sapIn.checked || tr.dataset.sap === '1') && (!ipIn.checked || tr.dataset.ip === '1') && (!affIn || !affIn.checked || tr.dataset.aff === '1') && (!hclIn || !hclIn.checked || tr.dataset.hcl === '1') && (!ccaIn || !ccaIn.value || ('|' + tr.dataset.cca + '|').includes('|' + ccaIn.value + '|'));
         $('.chance', tr).textContent = s ? gapText(G, gapOf(s)) : '';
         const dc = $('.dist', tr);
         if (home && s && s.la) { const dd = km(home, [s.la, s.lo]); tr.dataset.dist = dd; dc.innerHTML = `${dd.toFixed(1)} km<div class="sub">${esc(hint(dd))}</div>`; } else { tr.dataset.dist = ''; dc.textContent = ''; }
@@ -267,7 +275,7 @@
       }
     };
     $$('th[data-sort]', tbl).forEach(th => th.addEventListener('click', () => { const k = th.dataset.sort; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; sort(); }));
-    qIn.addEventListener('input', apply); [zoneIn, genIn, sapIn, ipIn, affIn].filter(Boolean).forEach(i => i.addEventListener('change', apply));
+    qIn.addEventListener('input', apply); [zoneIn, genIn, sapIn, ipIn, affIn, hclIn, ccaIn].filter(Boolean).forEach(i => i.addEventListener('change', apply));
     scoreListeners.push(() => { if (score && !sortKey) sortKey = groupFor(score)[0] || 'g3'; apply(); });
     homeListeners.push(() => { sortKey = 'dist'; sortDir = 1; apply(); });
     load().then(d => { d.schools.forEach(s => byId[s.id] = s); sortKey = home ? 'dist' : score ? (groupFor(score)[0] || 'g3') : null; apply(); });
@@ -287,6 +295,15 @@
       const p = [+sch.dataset.lat, +sch.dataset.lng];
       const paintHome = () => { if (!home) return; const d = km(home, p); fh.innerHTML = `📍 ${esc(fh.dataset.from)}: <b>${d.toFixed(1)} km</b> · ${esc(hint(d))} <span class="fine">(${zh ? '估计' : 'estimate'})</span> · <a href="${new URL(B, location.href).origin}/bus/">${zh ? '在 GoSG Bus 查确切的巴士和地铁路线' : 'Check the exact bus/MRT route in GoSG Bus'}</a>`; };
       paintHome(); homeListeners.push(paintHome);
+      const tl = $('[data-transit]');
+      const paintTransit = () => {
+        if (!home || !tl) return;
+        const t = new Date(); do { t.setDate(t.getDate() + 1); } while (t.getDay() === 0 || t.getDay() === 6);
+        const date = `${t.getMonth() + 1}/${t.getDate()}/${String(t.getFullYear()).slice(2)}`;
+        const url = `https://www.google.com/maps?saddr=${home[0].toFixed(4)},${home[1].toFixed(4)}&daddr=${p[0]},${p[1]}&dirflg=r&ttype=dep&date=${encodeURIComponent(date)}&time=7:00am`;
+        tl.hidden = false; tl.innerHTML = `<a class="btn" href="${url}" rel="noopener" target="_blank">🚌 ${esc(tl.dataset.label)}</a> <span class="fine">${esc(tl.dataset.note)}</span>`;
+      };
+      paintTransit(); homeListeners.push(paintTransit);
     }
   }
 
@@ -318,6 +335,10 @@
           if (hasAff(s) && i > 0) add(TX.chk.aff.replace('{s}', s.n));
           if (s.sap && score <= 14) add(TX.chk.sapNone.replace('{s}', s.n));
         });
+        const k5 = id => { const s = byId[id], k = mainKey(score, s), h = k && s.h && s.h[k]; return h ? h.filter(v => v != null) : []; };
+        const all5 = picks.filter(id => { const h = k5(id); return h.length >= 3 && h.every(v => v > score); }).length;
+        add(TX.chk.all5.replace('{n}', all5));
+        for (let i = 1; i < picks.length; i++) { const a = gapOf(byId[picks[i - 1]]), b = gapOf(byId[picks[i]]); if (a != null && b != null && b < a) add(TX.chk.orderFact.replace('{i}', i + 1).replace('{j}', i).replace('{d}', a - b)); }
       }
       $('[data-checks]').innerHTML = out.join('');
       const t = alsTotal(als);
@@ -347,7 +368,11 @@
   }
 
   const bn = $('[data-banner]');
-  if (bn && Date.now() > Date.parse(bn.dataset.end)) $('[data-bannertext]', bn).textContent = bn.dataset.after;
+  if (bn) {
+    const end = Date.parse(bn.dataset.end), left = end - Date.now();
+    if (left <= 0) $('[data-bannertext]', bn).textContent = Date.now() < Date.parse('2026-12-18T00:00:00+08:00') ? bn.dataset.after : bn.dataset.posted;
+    else { const dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5); const c = document.createElement('span'); c.className = 'cd'; c.textContent = ' · ' + (zh ? `还有 ${dd} 天 ${hh} 小时` : `${dd} d ${hh} h left`); $('[data-bannertext]', bn).appendChild(c); }
+  }
 
   // ----- key dates: open / done / coming up -----
   const now = Date.now();

@@ -260,3 +260,17 @@ tr.yourrow td { display: table-cell; }
 .t.cop td b { font-size: 1rem; }
 .types span { white-space: normal; }
 .banner { background: #eff6ff; border-bottom: 1px solid var(--line); font-size: .88rem; } .banner .wrap { padding-top: 8px; padding-bottom: 8px; } .banner a { font-weight: 700; white-space: nowrap; }
+.offer h3 { margin: 14px 0 6px; }
+.subjs { font-size: .88rem; color: var(--ink-2); }
+.readcop { margin: 6px 0 10px; }
+.readcop ul { padding-left: 18px; font-size: .9rem; }
+.transit { margin: 6px 0; }
+.banner .cd { font-weight: 700; }
+.flist .diff { white-space: normal; }
+.flist .cop { white-space: normal; }
+@media (max-width: 600px) {
+  .flist li { grid-template-columns: 1fr 40px; }
+  .flist .nm { grid-column: 1; }
+  .flist .cop { grid-column: 1; text-align: left; }
+  .flist .st { grid-column: 2; grid-row: 1 / span 2; }
+}
