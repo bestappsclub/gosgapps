@@ -249,43 +249,85 @@
     render();
   });
 
-  // ----- school list table -----
+  // ----- school list table: one row per school and track (IP / non-IP), instant filters mirrored in the URL -----
   const tbl = $('#tbl');
-  if (tbl) {
-    const G = json('#labels');
-    const rows = $$('tbody tr', tbl);
-    const qIn = $('#q'), zoneIn = $('#zone'), genIn = $('#gender'), sapIn = $('#sap'), ipIn = $('#ip'), affIn = $('#aff'), hclIn = $('#hcl'), ccaIn = $('#cca');
-    let byId = {}, sortKey = null, sortDir = 1;
-    const apply = () => {
-      const q = qIn.value.trim().toLowerCase(); let shown = 0;
-      rows.forEach(tr => {
-        const s = byId[tr.dataset.id];
-        const ok = (!q || tr.dataset.q.includes(q)) && (!zoneIn.value || tr.dataset.z === zoneIn.value) && (!genIn.value || tr.dataset.g === genIn.value) && (!sapIn.checked || tr.dataset.sap === '1') && (!ipIn.checked || tr.dataset.ip === '1') && (!affIn || !affIn.checked || tr.dataset.aff === '1') && (!hclIn || !hclIn.checked || tr.dataset.hcl === '1') && (!ccaIn || !ccaIn.value || ('|' + tr.dataset.cca + '|').includes('|' + ccaIn.value + '|'));
-        $('.chance', tr).textContent = s ? gapText(G, gapOf(s)) : '';
-        const dc = $('.dist', tr);
-        if (home && s && s.la) { const dd = km(home, [s.la, s.lo]); tr.dataset.dist = dd; dc.innerHTML = `${dd.toFixed(1)} km<div class="sub">${esc(hint(dd))}</div>`; } else { tr.dataset.dist = ''; dc.textContent = ''; }
-        tr.classList.toggle('hide', !ok); if (ok) shown++;
+  if (tbl) load().then(d => {
+    const G = json('#labels'), TT = json('#tbltext');
+    const body = $('tbody', tbl), F = id => $('#' + id);
+    const ys = d.years || [];
+    const nY = ys.length;
+    // year headers: latest three, then two older in a toggle
+    const yLabel = i => { const y = ys[nY - 1 - i]; return y ? `${y + 1}${y <= 2023 ? '†' : ''}` : ''; };
+    $$('th[data-y]', tbl).forEach(th => { th.textContent = yLabel(+th.dataset.y); });
+    const ccaSel = F('cca'); (d.cca || []).map((n, i) => [n, i]).sort((a, b) => a[0].localeCompare(b[0])).forEach(([n, i]) => ccaSel.insertAdjacentHTML('beforeend', `<option value="${i}">${esc(n.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()))}</option>`));
+    const primSel = F('prim'); Object.entries(d.prim || {}).sort((a, b) => a[1].localeCompare(b[1])).forEach(([k, v]) => primSel.insertAdjacentHTML('beforeend', `<option value="${esc(k)}">${esc(v)}</option>`));
+    // rows
+    const rows = [];
+    d.schools.forEach(s => {
+      if (s.c.ip || (s.h && s.h.ip)) rows.push({ s, ip: true });
+      if (s.c.g3 || s.c.g2 || s.c.g1 || (s.h && (s.h.g3 || s.h.g2 || s.h.g1))) rows.push({ s, ip: false });
+    });
+    const keyOf = r => r.ip ? 'ip' : (() => { const g = score ? (groupFor(score)[0] || 'g3') : 'g3'; return r.s.h && r.s.h[g] ? g : ['g3', 'g2', 'g1'].find(k => r.s.h && r.s.h[k]) || 'g3'; })();
+    const hv = (r, i) => { const h = r.s.h && r.s.h[keyOf(r)]; return h ? h[h.length - 1 - i] : null; };
+    const chg = r => { const a = hv(r, 0), b = hv(r, 1); return a != null && b != null ? a - b : null; };
+    const gapR = r => score && hv(r, 0) != null ? hv(r, 0) - score : null;
+    const distR = r => home && r.s.la ? km(home, [r.s.la, r.s.lo]) : null;
+    const rng = (c, a) => `${c ? esc(c.r) : '<span class="dash">–</span>'}${a ? `<div class="sub">${esc(TT.aff)} ${esc(a.r)}</div>` : ''}`;
+    const gN = { coed: TT.coed, boys: TT.boys, girls: TT.girls };
+    // state <-> URL
+    const ids = ['q', 'zone', 'track', 'gender', 'min', 'max', 'cca', 'prim'], boxes = ['sap', 'hcl', 'older'];
+    let sortKey = null, sortDir = 1;
+    const readUrl = () => { const p = new URLSearchParams(location.search); ids.forEach(k => { if (p.has(k)) F(k).value = p.get(k); }); boxes.forEach(k => { F(k).checked = p.get(k) === '1'; }); if (p.get('sort')) { sortKey = p.get('sort'); sortDir = p.get('dir') === '-1' ? -1 : 1; } };
+    const writeUrl = () => { const url = new URL(location.href); ids.forEach(k => { const v = F(k).value.trim(); v ? url.searchParams.set(k, v) : url.searchParams.delete(k); }); boxes.forEach(k => { F(k).checked ? url.searchParams.set(k, '1') : url.searchParams.delete(k); }); if (sortKey) { url.searchParams.set('sort', sortKey); url.searchParams.set('dir', sortDir); } else { url.searchParams.delete('sort'); url.searchParams.delete('dir'); } history.replaceState(null, '', url); };
+    const val = (r, k) => k === 'name' ? r.s.n.toLowerCase() : k === 'dist' ? (distR(r) ?? 1e9) : k === 'gap' ? (gapR(r) ?? 1e9) : k === 'chg' ? (chg(r) ?? 1e9) : /^y\d$/.test(k) ? (hv(r, +k[1]) ?? 99) : 0;
+    const render = () => {
+      const q = F('q').value.trim().toLowerCase(), z = F('zone').value, tr = F('track').value, g = F('gender').value, mn = +F('min').value || 4, mx = +F('max').value || 30, cc = F('cca').value, pr = F('prim').value;
+      const older = F('older').checked;
+      tbl.classList.toggle('older', older); F('copH').colSpan = older ? 5 : 3;
+      let list = rows.filter(r => {
+        const s = r.s, v = hv(r, 0);
+        if (q && !(s.n.toLowerCase().includes(q) || s.t.toLowerCase().includes(q) || (/^\d+$/.test(q) && v === +q))) return false;
+        if (z && s.z !== z) return false;
+        if (tr && (tr === 'ip') !== r.ip) return false;
+        if (g && s.g !== g) return false;
+        if ((F('min').value || F('max').value) && (v == null || v < mn || v > mx)) return false;
+        if (F('sap').checked && !s.sap) return false;
+        if (F('hcl').checked && !s.hcl) return false;
+        if (cc !== '' && !(s.k || []).includes(+cc)) return false;
+        if (pr && !(s.ap || []).includes(pr)) return false;
+        return true;
       });
-      $('#shown').textContent = zh ? `显示 ${shown} 所学校` : `Showing ${shown} schools`;
-      if (sortKey) sort();
+      const sk = sortKey || (home ? 'dist' : 'y0');
+      list.sort((a, b) => { const x = val(a, sk), y = val(b, sk); return (x > y ? 1 : x < y ? -1 : a.s.n.localeCompare(b.s.n)) * (sortKey ? sortDir : 1); });
+      $$('th[data-sort]', tbl).forEach(th => th.setAttribute('aria-sort', th.dataset.sort === sk ? ((sortKey ? sortDir : 1) === 1 ? 'ascending' : 'descending') : 'none'));
+      let cutAt = -1;
+      if (score && sk === 'y0' && (sortKey ? sortDir : 1) === 1) cutAt = list.findIndex(r => hv(r, 0) != null && hv(r, 0) >= score);
+      const yc = i => { const v = hv(r0, i); return v; };
+      let r0;
+      body.innerHTML = list.map((r, idx) => {
+        r0 = r; const s = r.s, c = chg(r), gp = gapR(r), dd = distR(r);
+        const yCells = [0, 1, 2, 3, 4].map(i => `<td class="num y${i}${i === 0 ? ' b' : ''}${i > 2 ? ' oc' : ''}" data-l="${yLabel(i)}">${yc(i) ?? '<span class="dash">–</span>'}</td>`).join('');
+        const line = idx === cutAt ? `<tr class="yourrow"><td colspan="14">${zh ? `你的分数 ${esc(scoreStr())} 在这里` : `Your score ${esc(scoreStr())} is here`}</td></tr>` : '';
+        return `${line}<tr data-id="${s.id}">
+<td class="nm"><a href="${PRE}/schools/${s.id}/">${esc(s.n)}</a>${r.ip ? ' <span class="badge ip">IP</span>' : ''}${s.sap ? ' <span class="badge sap">SAP</span>' : ''}<div class="sub">${esc(s.z)} · ${esc(s.t)} · ${esc(gN[s.g] || '')}</div></td>
+${yCells}
+<td class="num chg">${c == null ? '' : c === 0 ? '0' : c > 0 ? `▲${c} <span class="sub">${esc(TT.loose)}</span>` : `▼${-c} <span class="sub">${esc(TT.strict)}</span>`}</td>
+${r.ip ? `<td class="num rg" data-l="IP">${rng(s.c.ip, s.ai)}</td><td></td><td></td><td></td>` : `<td></td><td class="num rg" data-l="PG3">${rng(s.c.g3, s.c.a3)}</td><td class="num rg" data-l="PG2">${rng(s.c.g2, s.c.a2)}</td><td class="num rg" data-l="PG1">${rng(s.c.g1, s.c.a1)}</td>`}
+<td class="num gap">${esc(gapText(G, gp))}</td>
+<td class="num dist">${dd != null ? `${dd.toFixed(1)} km<div class="sub">${esc(hint(dd))}</div>` : ''}</td>
+<td class="st"><button type="button" class="star" data-star="${s.id}" aria-pressed="false"><span aria-hidden="true">☆</span><span class="sr">★</span></button></td></tr>`;
+      }).join('');
+      F('shown').textContent = TT.shown.replace('{n}', list.length).replace('{t}', rows.length);
+      paintPicks(); writeUrl();
     };
-    const val = (tr, k) => { const s = byId[tr.dataset.id]; if (k === 'name') return tr.dataset.q; if (k === 'dist') return tr.dataset.dist === '' ? 1e9 : +tr.dataset.dist; const c = s && s.c[k]; return c && c.l != null ? c.l : 99; };
-    const sort = () => {
-      const body = $('tbody', tbl);
-      $$('tr.yourrow', body).forEach(r => r.remove());
-      const sorted = rows.slice().sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
-      sorted.forEach(tr => body.appendChild(tr));
-      if (score && /^(g[123]|ip)$/.test(sortKey) && sortDir === 1) {
-        const at = sorted.find(tr => !tr.classList.contains('hide') && val(tr, sortKey) >= score && val(tr, sortKey) < 99);
-        if (at) { const r = document.createElement('tr'); r.className = 'yourrow'; r.innerHTML = `<td colspan="8">${zh ? `你的分数 ${esc(scoreStr())} 在这里` : `Your score ${esc(scoreStr())} is here`}</td>`; body.insertBefore(r, at); }
-      }
-    };
-    $$('th[data-sort]', tbl).forEach(th => th.addEventListener('click', () => { const k = th.dataset.sort; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; sort(); ga('list_sort', { by: k }); }));
-    qIn.addEventListener('input', apply); [zoneIn, genIn, sapIn, ipIn, affIn, hclIn, ccaIn].filter(Boolean).forEach(i => i.addEventListener('change', () => { apply(); ga('filter_use', { filter: i.id }); }));
-    scoreListeners.push(() => { if (score && !sortKey) sortKey = groupFor(score)[0] || 'g3'; apply(); });
-    homeListeners.push(() => { sortKey = 'dist'; sortDir = 1; apply(); });
-    load().then(d => { d.schools.forEach(s => byId[s.id] = s); sortKey = home ? 'dist' : score ? (groupFor(score)[0] || 'g3') : null; apply(); });
-  }
+    let qT = null;
+    F('q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(render, 150); });
+    ['zone', 'track', 'gender', 'min', 'max', 'cca', 'prim', 'sap', 'hcl', 'older'].forEach(k => F(k).addEventListener('change', () => { render(); ga('filter_use', { filter: k }); }));
+    F('reset').addEventListener('click', () => { ids.forEach(k => { F(k).value = ''; }); boxes.forEach(k => { F(k).checked = false; }); sortKey = null; render(); });
+    $$('th[data-sort]', tbl).forEach(th => th.addEventListener('click', () => { const k = th.dataset.sort; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; render(); ga('list_sort', { by: k }); }));
+    scoreListeners.push(render); homeListeners.push(() => { sortKey = 'dist'; sortDir = 1; render(); });
+    readUrl(); render();
+  });
 
   // ----- school page: your score next to this cut-off, distance from home -----
   const sch = $('main.school');
