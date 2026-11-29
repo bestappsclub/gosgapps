@@ -259,3 +259,4 @@ tr.yourrow td { display: table-cell; }
 .t.cop .yr { display: block; font-size: .7rem; font-weight: 400; }
 .t.cop td b { font-size: 1rem; }
 .types span { white-space: normal; }
+.banner { background: #eff6ff; border-bottom: 1px solid var(--line); font-size: .88rem; } .banner .wrap { padding-top: 8px; padding-bottom: 8px; } .banner a { font-weight: 700; white-space: nowrap; }

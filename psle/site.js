@@ -346,6 +346,9 @@
     sel.addEventListener('change', paint);
   }
 
+  const bn = $('[data-banner]');
+  if (bn && Date.now() > Date.parse(bn.dataset.end)) $('[data-bannertext]', bn).textContent = bn.dataset.after;
+
   // ----- key dates: open / done / coming up -----
   const now = Date.now();
   $$('.dates li').forEach(li => {
