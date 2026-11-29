@@ -282,7 +282,7 @@
     const rng = (c, a) => `${c ? esc(c.r) : '<span class="dash">–</span>'}${a ? `<div class="sub">${esc(TT.aff)} ${esc(a.r)}</div>` : ''}`;
     const gN = { coed: TT.coed, boys: TT.boys, girls: TT.girls };
     // state <-> URL
-    const ids = ['q', 'zone', 'track', 'gender', 'min', 'max', 'cca', 'prim'], boxes = ['sap', 'hcl', 'older'];
+    const ids = ['q', 'zone', 'track', 'gender', 'chg', 'min', 'max', 'cca', 'prim'], boxes = ['sap', 'hcl', 'older'];
     let sortKey = null, sortDir = 1;
     const readUrl = () => { const p = new URLSearchParams(location.search); ids.forEach(k => { if (p.has(k)) F(k).value = p.get(k); }); boxes.forEach(k => { F(k).checked = p.get(k) === '1'; }); if (p.get('sort')) { sortKey = p.get('sort'); sortDir = p.get('dir') === '-1' ? -1 : 1; } };
     const writeUrl = () => { const url = new URL(location.href); ids.forEach(k => { const v = F(k).value.trim(); v ? url.searchParams.set(k, v) : url.searchParams.delete(k); }); boxes.forEach(k => { F(k).checked ? url.searchParams.set(k, '1') : url.searchParams.delete(k); }); if (sortKey) { url.searchParams.set('sort', sortKey); url.searchParams.set('dir', sortDir); } else { url.searchParams.delete('sort'); url.searchParams.delete('dir'); } history.replaceState(null, '', url); };
@@ -303,6 +303,7 @@
         if (z && s.z !== z) return false;
         if (tr && (tr === 'ip') !== r.ip) return false;
         if (g && s.g !== g) return false;
+        const cf = F('chg').value; if (cf) { const c = chg(r); if (c == null || (cf === 'strict' && !(c < 0)) || (cf === 'loose' && !(c > 0)) || (cf === 'same' && c !== 0)) return false; }
         if ((F('min').value || F('max').value) && (v == null || v < mn || v > mx)) return false;
         if (F('sap').checked && !s.sap) return false;
         if (F('hcl').checked && !s.hcl) return false;
@@ -336,7 +337,7 @@ ${r.ip ? `<td class="num rg" data-l="IP">${rng(s.c.ip, s.ai)}</td><td></td><td><
     };
     let qT = null;
     F('q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(render, 150); });
-    ['zone', 'track', 'gender', 'min', 'max', 'cca', 'prim', 'sap', 'hcl', 'older'].forEach(k => F(k).addEventListener('change', () => { render(); ga('filter_use', { filter: k }); }));
+    ['zone', 'track', 'gender', 'chg', 'min', 'max', 'cca', 'prim', 'sap', 'hcl', 'older'].forEach(k => F(k).addEventListener('change', () => { render(); ga('filter_use', { filter: k }); }));
     F('reset').addEventListener('click', () => { ids.forEach(k => { F(k).value = ''; }); boxes.forEach(k => { F(k).checked = false; }); sortKey = null; render(); });
     $$('th[data-sort]', tbl).forEach(th => th.addEventListener('click', () => { const k = th.dataset.sort; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; render(); ga('list_sort', { by: k }); }));
     scoreListeners.push(render); homeListeners.push(render);
@@ -386,6 +387,24 @@ ${r.ip ? `<td class="num rg" data-l="IP">${rng(s.c.ip, s.ai)}</td><td></td><td><
           <div class="ctl"><button type="button" data-mv="-1" aria-label="${esc(TX.up)}" ${i === 0 ? 'disabled' : ''}>↑</button><button type="button" data-mv="1" aria-label="${esc(TX.down)}" ${i === picks.length - 1 ? 'disabled' : ''}>↓</button><button type="button" data-rm aria-label="${esc(TX.remove)}">✕</button></div></li>`;
       }).join('');
       $('[data-slempty]').hidden = picks.length > 0;
+      // side-by-side facts table (screenshot-friendly)
+      const cm = $('[data-cmpt]');
+      if (cm) {
+        const ys = d.years || [], S = picks.map(id => byId[id]);
+        const hv = (s, i) => { const k = mainKey(score, s), h = k && s.h && s.h[k]; return h ? h[h.length - 1 - i] : null; };
+        const gN = zh ? { coed: '混校', boys: '男校', girls: '女校' } : { coed: 'Co-ed', boys: 'Boys', girls: 'Girls' };
+        const rowsT = [
+          [zh ? `${ys[ys.length - 1]} 分数线` : `${ys[ys.length - 1]} cut-off`, s => esc(copText(score, s))],
+          [zh ? `${ys[ys.length - 2]} / ${ys[ys.length - 3]}` : `${ys[ys.length - 2]} / ${ys[ys.length - 3]}`, s => `${hv(s, 1) ?? '–'} / ${hv(s, 2) ?? '–'}`],
+          [zh ? '分数线 − 你的分数' : 'Cut-off − your score', s => { const g = gapOf(s); return g == null ? '' : g === 0 ? '0' : (g > 0 ? '+' : '−') + Math.abs(g); }],
+          [zh ? '和上一年比' : 'vs last year', s => { const a = hv(s, 0), b = hv(s, 1); return a == null || b == null ? '' : a === b ? '0' : a > b ? `▲${a - b}` : `▼${b - a}`; }],
+          ['IP', s => s.c.ip ? esc(s.c.ip.r) : '–'],
+          [TX.col.aff, s => [['PG3', s.c.a3], ['PG2', s.c.a2], ['PG1', s.c.a1]].filter(x => x[1]).map(([k, c]) => `${k} ${esc(c.r)}`).join('<br>') || '–'],
+          [zh ? '类型' : 'Type', s => [gN[s.g], s.sap ? 'SAP' : '', s.ip ? 'IP' : ''].filter(Boolean).join(' · ')],
+          [TX.col.dist, s => home && s.la ? `${km(home, [s.la, s.lo]).toFixed(1)} km` : '–'],
+        ];
+        cm.innerHTML = S.length ? `<thead><tr><th></th>${S.map((s, i) => `<th><span class="n">${i + 1}</span> <a href="${PRE}/schools/${s.id}/">${esc(s.n)}</a></th>`).join('')}</tr></thead><tbody>${rowsT.map(([k, f]) => `<tr><th>${esc(k)}</th>${S.map(s => `<td>${f(s)}</td>`).join('')}</tr>`).join('')}</tbody>` : '';
+      }
       const out = [];
       const add = t => out.push(`<li class="info">${esc(t)}</li>`);
       add(picks.length >= 6 ? TX.chk.six : TX.chk.notSix.replace('{n}', picks.length));

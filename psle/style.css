@@ -347,3 +347,11 @@ table.z thead th { white-space: normal; line-height: 1.25; }
 table.z td.nm { min-width: 220px; }
 table.z td.chg { white-space: nowrap; }
 @media (max-width: 700px) { table.z tr { grid-template-columns: repeat(3, minmax(0, 1fr)) 40px; } table.z td { min-width: 0; overflow-wrap: anywhere; } table.z td.nm { min-width: 0; width: auto; } table.z td.nm .sub { white-space: normal; max-width: none; } }
+.cmpwrap { overflow-x: auto; margin: 10px 0; }
+table.cmpt { min-width: 560px; font-size: .9rem; }
+table.cmpt th, table.cmpt td { white-space: normal; vertical-align: top; }
+table.cmpt thead th { font-weight: 700; color: var(--ink); min-width: 120px; }
+table.cmpt thead th .n { color: var(--accent); font-weight: 800; }
+table.cmpt tbody th { color: var(--ink-2); font-weight: 600; font-size: .82rem; white-space: nowrap; }
+@media print { .cmpwrap { overflow: visible; } table.cmpt { min-width: 0; } .scorebar, .banner, details, .linkbtn, .acts { display: none !important; } }
+.oneline b { color: var(--ink); }
