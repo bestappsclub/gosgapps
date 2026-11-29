@@ -30,6 +30,7 @@
     <a class="lang" href="/psle/zh/guide/choosing-six-schools/" hreflang="zh-Hans">中文</a>
   </nav>
 </div></header>
+<div class="scorebar" data-scorebar hidden><div class="wrap"><span>Your score <b data-sbv></b> <span class="fine" data-sbg></span></span><a href="/psle/#score">Change</a></div></div>
 <main class="wrap prose">
 <nav class="crumbs"><a href="/psle/guide/">Guides</a></nav>
 <h1>How to choose and order your six schools</h1>
@@ -40,24 +41,24 @@
 <ol>
 <li><strong>Use all six choices.</strong> If none of your choices has a place, your child is posted to a school with vacancies near home, which you did not pick.</li>
 <li><strong>Put the school you want most first.</strong> Order is a tie-breaker. You lose nothing by listing a reach school first, because a better-scoring student does not "use up" a lower choice.</li>
-<li><strong>Include two or three safe schools</strong> whose COP is clearly worse than your child's score.</li>
+<li><strong>MOE advises including two or three schools</strong> whose COP is clearly worse (higher) than your child's score.</li>
 <li><strong>Check the commute.</strong> Six years of daily travel matters more than one point of COP. Use the <a href="/psle/schools/">map</a> to see what is near home.</li>
 <li><strong>Look beyond the COP:</strong> programmes, CCAs, mother tongue offered, single-sex or co-ed, SAP, IP. Every school page here links to the school's own website.</li>
 </ol>
 <h2>Example: a score of 14 (PG3)</h2>
-<table class="t"><thead><tr><th>#</th><th>Type</th><th>PG3 COP last year</th></tr></thead><tbody>
-<tr><td>1</td><td>Reach (dream school)</td><td>12</td></tr>
-<tr><td>2</td><td>Reach</td><td>13</td></tr>
-<tr><td>3</td><td>Likely</td><td>14</td></tr>
-<tr><td>4</td><td>Likely</td><td>15</td></tr>
-<tr><td>5</td><td>Safe</td><td>17</td></tr>
-<tr><td>6</td><td>Safe, near home</td><td>19</td></tr>
+<table class="t"><thead><tr><th>#</th><th>Cut-off vs score 14</th><th>PG3 COP last year</th></tr></thead><tbody>
+<tr><td>1</td><td>cut-off 2 lower (dream school)</td><td>12</td></tr>
+<tr><td>2</td><td>cut-off 1 lower</td><td>13</td></tr>
+<tr><td>3</td><td>same as the score</td><td>14</td></tr>
+<tr><td>4</td><td>cut-off 1 higher</td><td>15</td></tr>
+<tr><td>5</td><td>cut-off 3 higher</td><td>17</td></tr>
+<tr><td>6</td><td>cut-off 5 higher, near home</td><td>19</td></tr>
 </tbody></table>
-<p>Use our <a href="/psle/schools/">school list</a>: enter a score and it labels every school Reach, Likely or Safe, and sorts by distance from home.</p>
+<p>Use our <a href="/psle/schools/">school list</a>: enter a score to see each school's gap to it, and sort by distance from home.</p>
 <h2>Common mistakes</h2>
 <ul>
 <li>Listing six schools all with COPs better than the child's score.</li>
-<li>Putting a "safe" school first "to be sure". It does not make the safe school more certain; it only means a better school lower down is never reached.</li>
+<li>Putting the school with the easiest cut-off first "to be sure". It does not make that school more certain; it only means a better school lower down is never reached.</li>
 <li>Ignoring the overlap choice at 21, 22 or 25 (see <a href="/psle/guide/posting-groups/">posting groups</a>).</li>
 </ul>
 <p class="src">Source: MOE, Choosing secondary schools; MOE, How posting works.</p>
@@ -68,8 +69,18 @@
   <p>Cut-off ranges: MOE SchoolFinder, PSLE score ranges for the 2026 Secondary 1 intake. School details: data.gov.sg. Not affiliated with MOE or SEAB; always confirm on MOE SchoolFinder before submitting choices.</p>
   <p>Part of <a href="/">GoSG</a>, Singapore apps. Plan the school run with <a href="/bus/">GoSG Bus</a>.</p>
   <p class="lic">Contains information from OneMap postal-code search (snapshot via github.com/xkjyeah/singapore-postal-codes) accessed on 29 Nov 2026 from Singapore Land Authority, and from General information of schools accessed on 28 Nov 2026 from data.gov.sg (Ministry of Education), which are made available under the terms of the <a href="https://data.gov.sg/open-data-licence" rel="noopener">Singapore Open Data Licence version 1.0</a>. Cut-off ranges transcribed from MOE SchoolFinder.</p>
+  <p><button type="button" class="linkbtn" data-fb>💬 Feedback</button></p>
   <p>Made by Best Apps Club. Free and independent: no ads in tables, no tuition sales. <a href="/psle/guide/">Guides</a> · <a href="/psle/near/">Secondary schools near your home</a> · <a href="https://gosgapps.com/sitemap.xml">Sitemap</a></p>
 </div></footer>
+<dialog class="sheet" data-fbsheet><form method="dialog" data-fbform>
+  <h2>Send feedback</h2>
+  <div class="hchips" role="radiogroup"><button type="button" class="chip x" data-fbtype="suggestion" aria-pressed="true">Suggestion</button><button type="button" class="chip x" data-fbtype="data_error" aria-pressed="false">Data error</button><button type="button" class="chip x" data-fbtype="other" aria-pressed="false">Other</button></div>
+  <label>Your message<textarea data-fbmsg maxlength="4000" rows="5" required></textarea></label>
+  <label>Email (optional, if you want a reply)<input data-fbemail type="email" autocomplete="email"></label>
+  <p class="fine" data-fbstatus aria-live="polite"></p>
+  <p class="acts"><button class="btn primary" type="button" data-fbsend>Send</button><button class="btn" value="close">Close</button></p>
+</form></dialog>
+<script type="application/json" data-fbtext>{"thanks":"Thank you! We read every message.","err":"Could not send. Your text is kept; please try again.","build":"2026-11-29"}</script>
 <script type="application/json" data-hometext>{"hints":{"walk":"about {m} min walk","walkBus":"about {m} min walk, or a short bus ride","bus":"roughly {a}–{b} min by bus or MRT","far":"roughly {a}–{b} min by MRT and bus"},"bad":"Enter a 6-digit Singapore postal code.","unknown":"We could not place this postal code. Try your location instead, or a nearby postal code.","locFail":"Location is not available. Enter a postal code instead.","set":"Home set"}</script>
 <script src="/psle/site.js" defer></script>
 </body></html>

@@ -30,6 +30,7 @@
     <a class="lang" href="/psle/guide/posting-groups/" hreflang="en">English</a>
   </nav>
 </div></header>
+<div class="scorebar" data-scorebar hidden><div class="wrap"><span>你的分数 <b data-sbv></b> <span class="fine" data-sbg></span></span><a href="/psle/zh/#score">改</a></div></div>
 <main class="wrap prose">
 <nav class="crumbs"><a href="/psle/zh/guide/">指南</a></nav>
 <h1>分流组别 PG1、PG2、PG3（全科目编班）</h1>
@@ -55,8 +56,18 @@
   <p>分数范围：教育部 SchoolFinder，2026 年中一入学 PSLE 分数范围。学校资料：data.gov.sg。本站与教育部、SEAB 无关；提交志愿前请在教育部 SchoolFinder 上核对。</p>
   <p>属于 <a href="/">GoSG</a> 新加坡应用。用 <a href="/bus/">GoSG Bus</a> 规划上学路线。</p>
   <p class="lic">Contains information from OneMap postal-code search (snapshot via github.com/xkjyeah/singapore-postal-codes) accessed on 29 Nov 2026 from Singapore Land Authority, and from General information of schools accessed on 28 Nov 2026 from data.gov.sg (Ministry of Education), which are made available under the terms of the <a href="https://data.gov.sg/open-data-licence" rel="noopener">Singapore Open Data Licence version 1.0</a>. Cut-off ranges transcribed from MOE SchoolFinder.</p>
+  <p><button type="button" class="linkbtn" data-fb>💬 意见反馈</button></p>
   <p>由 Best Apps Club 制作。免费、独立：表格里没有广告，不推销补习。 <a href="/psle/zh/guide/">指南</a> · <a href="/psle/zh/near/">离家近的中学</a> · <a href="https://gosgapps.com/sitemap.xml">Sitemap</a></p>
 </div></footer>
+<dialog class="sheet" data-fbsheet><form method="dialog" data-fbform>
+  <h2>意见反馈</h2>
+  <div class="hchips" role="radiogroup"><button type="button" class="chip x" data-fbtype="suggestion" aria-pressed="true">建议</button><button type="button" class="chip x" data-fbtype="data_error" aria-pressed="false">数据有误</button><button type="button" class="chip x" data-fbtype="other" aria-pressed="false">其他</button></div>
+  <label>你的意见<textarea data-fbmsg maxlength="4000" rows="5" required></textarea></label>
+  <label>邮箱（可选，想要回复时填写）<input data-fbemail type="email" autocomplete="email"></label>
+  <p class="fine" data-fbstatus aria-live="polite"></p>
+  <p class="acts"><button class="btn primary" type="button" data-fbsend>发送</button><button class="btn" value="close">关闭</button></p>
+</form></dialog>
+<script type="application/json" data-fbtext>{"thanks":"谢谢！我们会看每一条。","err":"发送失败。内容已保留，请再试一次。","build":"2026-11-29"}</script>
 <script type="application/json" data-hometext>{"hints":{"walk":"步行约 {m} 分钟","walkBus":"步行约 {m} 分钟，或坐一小段巴士","bus":"坐巴士或地铁约 {a}–{b} 分钟","far":"坐地铁加巴士约 {a}–{b} 分钟"},"bad":"请输入 6 位新加坡邮区编号。","unknown":"找不到这个邮区编号的位置。可以改用当前位置，或输入附近的邮区编号。","locFail":"无法获取位置，请输入邮区编号。","set":"已设定家的位置"}</script>
 <script src="/psle/site.js" defer></script>
 </body></html>

@@ -30,12 +30,16 @@
     <a class="lang" href="/psle/calculator/" hreflang="en">English</a>
   </nav>
 </div></header>
+<div class="scorebar" data-scorebar hidden><div class="wrap"><span>你的分数 <b data-sbv></b> <span class="fine" data-sbg></span></span><a href="/psle/zh/#score">改</a></div></div>
 <main class="wrap calc">
 <h1>PSLE 总分计算器</h1>
 <p class="lede">点选孩子每科的 AL。只知道分数？切换到“我只知道分数”，按教育部的 AL 区间换算。总分和分流组别马上出来。</p>
 <section class="picker" data-picker>
-<div class="seg" role="tablist"><button type="button" data-pmode="al" aria-pressed="true">我知道各科 AL</button><button type="button" data-pmode="marks" aria-pressed="false">我只知道分数</button><button type="button" data-pmode="total" aria-pressed="false">我知道总分</button></div>
-<div class="prows"><div class="prow" data-k="el" role="group" aria-label="英文">
+<div class="seg" role="tablist"><button type="button" data-pmode="total" aria-pressed="true">我知道总分</button><button type="button" data-pmode="al" aria-pressed="false">只知道各科 AL？→</button><button type="button" data-pmode="marks" aria-pressed="false">只知道分数？</button></div>
+<label class="totalin"><span>PSLE 总分（4 到 30）</span><span class="stepper"><button type="button" class="chip" data-step="-1" aria-label="-1">−</button><input data-score type="text" autocomplete="off" maxlength="4" placeholder="例如 14 或 6D"><button type="button" class="chip" data-step="1" aria-label="+1">+</button>
+<span class="sfx"><button type="button" class="chip" data-hg="D" aria-pressed="false" title="优秀">D</button><button type="button" class="chip" data-hg="M" aria-pressed="false" title="良好">M</button><button type="button" class="chip" data-hg="P" aria-pressed="false" title="及格">P</button></span></span></label>
+<p class="fine">D/M/P 是高华（高级母语）成绩：优秀/良好/及格，例如 6D。不计入总分。</p>
+<div class="prows" hidden><div class="prow" data-k="el" role="group" aria-label="英文">
   <div class="pl"><b>英文</b><span class="pv" data-pv></span></div>
   <div class="chips"><span class="al-lbl">AL</span><button type="button" class="chip" data-al="1" aria-pressed="false">1</button><button type="button" class="chip" data-al="2" aria-pressed="false">2</button><button type="button" class="chip" data-al="3" aria-pressed="false">3</button><button type="button" class="chip" data-al="4" aria-pressed="false">4</button><button type="button" class="chip" data-al="5" aria-pressed="false">5</button><button type="button" class="chip" data-al="6" aria-pressed="false">6</button><button type="button" class="chip" data-al="7" aria-pressed="false">7</button><button type="button" class="chip" data-al="8" aria-pressed="false">8</button></div>
   <div class="extra"><input class="mark" data-mark type="number" min="0" max="100" inputmode="numeric" placeholder="分数" aria-label="英文 分数"><span class="fdnrow"><span class="fl">基础</span><button type="button" class="chip f" data-fal="6" aria-pressed="false" title="基础 A = AL6">A</button><button type="button" class="chip f" data-fal="7" aria-pressed="false" title="基础 B = AL7">B</button><button type="button" class="chip f" data-fal="8" aria-pressed="false" title="基础 C = AL8">C</button></span></div>
@@ -53,10 +57,14 @@
   <div class="extra"><input class="mark" data-mark type="number" min="0" max="100" inputmode="numeric" placeholder="分数" aria-label="母语 分数"><span class="fdnrow"><span class="fl">基础</span><button type="button" class="chip f" data-fal="6" aria-pressed="false" title="基础 A = AL6">A</button><button type="button" class="chip f" data-fal="7" aria-pressed="false" title="基础 B = AL7">B</button><button type="button" class="chip f" data-fal="8" aria-pressed="false" title="基础 C = AL8">C</button></span><button type="button" class="chip x" data-exempt aria-pressed="false">免修 / 其他语言</button></div>
 </div>
 <label class="fdntoggle"><input type="checkbox" data-fdntoggle> 显示基础科目</label></div>
-<label class="totalin" hidden><span>PSLE 总分（4 到 30）</span><input data-score type="number" min="4" max="30" inputmode="numeric" placeholder="例如 14"></label>
-<div class="total" data-total aria-live="polite"><span class="tl">PSLE 总分</span><b data-totalv>–</b><span class="tg" data-totalg>四科都选一个 AL。</span></div>
+<details class="hrow" data-hrow><summary>高级母语（可选）</summary>
+<div class="hchips"><button type="button" class="chip x" data-hl="c" aria-pressed="false">高级华文</button><button type="button" class="chip x" data-hl="m" aria-pressed="false">高级马来文</button><button type="button" class="chip x" data-hl="t" aria-pressed="false">高级淡米尔文</button></div>
+<div class="hchips"><button type="button" class="chip x" data-hg="D" aria-pressed="false">优秀</button><button type="button" class="chip x" data-hg="M" aria-pressed="false">良好</button><button type="button" class="chip x" data-hg="P" aria-pressed="false">及格</button><button type="button" class="chip x" data-hg="N" aria-pressed="false">没有考</button></div>
+<p class="fine">高级母语成绩不计入 PSLE 总分。</p></details>
+<div class="total" data-total aria-live="polite"><span class="tl">PSLE 总分</span><b data-totalv>–</b><span class="tg" data-totalg>输入总分，或四科都选一个 AL。</span></div>
 <p class="fine" data-exemptnote hidden>免修母语：教育部会参照英文、数学、科学成绩相近的学生，给一个 AL6 到 AL8 之间的母语 AL。这里按 AL7 算，实际可能好或差 1 分。</p>
-<script type="application/json" data-pickertext>{"group":{"g3":"PG3 分流组别","g2":"PG2 分流组别","g1":"PG1 分流组别"},"or":" 或 ","choose":"要选一个，适用于全部 6 个志愿","noG1":"不符合 PG1 条件：请联系学校了解安排","pick4":"四科都选一个 AL。","fdn":"基础","exempt":"免修 / 其他语言"}</script>
+<ul class="effects" data-effects></ul>
+<script type="application/json" data-pickertext>{"group":{"g3":"PG3 分流组别","g2":"PG2 分流组别","g1":"PG1 分流组别"},"or":" 或 ","choose":"要选一个，适用于全部 6 个志愿","noG1":"不符合 PG1 条件：请联系学校了解安排","pick4":"输入总分，或四科都选一个 AL。","fdn":"基础","exempt":"免修 / 其他语言","hmtLang":{"c":"高级华文","m":"高级马来文","t":"高级淡米尔文"},"hmtGrade":{"D":"优秀","M":"良好","P":"及格","N":"没有考"},"hmtYes":"中一可以修高级母语（{why}）。","hmtNo":"中一修高级母语需要母语 AL1 或 AL2，或高级母语优异或良好（教育部 2026 年中一起的规定）。学校也可能个别考虑。","sapYes":"特选中学（SAP）：有分配优先（高级华文及格或以上，总分 14 或更好）。同分时，优异先于良好，再到及格，然后才用一般的同分规则。","sapNo":"特选中学（SAP）：高级华文的优先需要总分 14 或更好。","sapNone":"特选中学（SAP）：同分时，有高级华文（总分 14 或更好）的学生优先。"}</script>
 </section>
 <p class="calcgo"><a class="btn primary" data-goschools href="/psle/zh/">看这个分数能上的学校 →</a></p>
 <details class="bands"><summary>教育部 AL 区间</summary>
@@ -67,8 +75,18 @@
   <p>分数范围：教育部 SchoolFinder，2026 年中一入学 PSLE 分数范围。学校资料：data.gov.sg。本站与教育部、SEAB 无关；提交志愿前请在教育部 SchoolFinder 上核对。</p>
   <p>属于 <a href="/">GoSG</a> 新加坡应用。用 <a href="/bus/">GoSG Bus</a> 规划上学路线。</p>
   <p class="lic">Contains information from OneMap postal-code search (snapshot via github.com/xkjyeah/singapore-postal-codes) accessed on 29 Nov 2026 from Singapore Land Authority, and from General information of schools accessed on 28 Nov 2026 from data.gov.sg (Ministry of Education), which are made available under the terms of the <a href="https://data.gov.sg/open-data-licence" rel="noopener">Singapore Open Data Licence version 1.0</a>. Cut-off ranges transcribed from MOE SchoolFinder.</p>
+  <p><button type="button" class="linkbtn" data-fb>💬 意见反馈</button></p>
   <p>由 Best Apps Club 制作。免费、独立：表格里没有广告，不推销补习。 <a href="/psle/zh/guide/">指南</a> · <a href="/psle/zh/near/">离家近的中学</a> · <a href="https://gosgapps.com/sitemap.xml">Sitemap</a></p>
 </div></footer>
+<dialog class="sheet" data-fbsheet><form method="dialog" data-fbform>
+  <h2>意见反馈</h2>
+  <div class="hchips" role="radiogroup"><button type="button" class="chip x" data-fbtype="suggestion" aria-pressed="true">建议</button><button type="button" class="chip x" data-fbtype="data_error" aria-pressed="false">数据有误</button><button type="button" class="chip x" data-fbtype="other" aria-pressed="false">其他</button></div>
+  <label>你的意见<textarea data-fbmsg maxlength="4000" rows="5" required></textarea></label>
+  <label>邮箱（可选，想要回复时填写）<input data-fbemail type="email" autocomplete="email"></label>
+  <p class="fine" data-fbstatus aria-live="polite"></p>
+  <p class="acts"><button class="btn primary" type="button" data-fbsend>发送</button><button class="btn" value="close">关闭</button></p>
+</form></dialog>
+<script type="application/json" data-fbtext>{"thanks":"谢谢！我们会看每一条。","err":"发送失败。内容已保留，请再试一次。","build":"2026-11-29"}</script>
 <script type="application/json" data-hometext>{"hints":{"walk":"步行约 {m} 分钟","walkBus":"步行约 {m} 分钟，或坐一小段巴士","bus":"坐巴士或地铁约 {a}–{b} 分钟","far":"坐地铁加巴士约 {a}–{b} 分钟"},"bad":"请输入 6 位新加坡邮区编号。","unknown":"找不到这个邮区编号的位置。可以改用当前位置，或输入附近的邮区编号。","locFail":"无法获取位置，请输入邮区编号。","set":"已设定家的位置"}</script>
 <script src="/psle/site.js" defer></script>
 </body></html>

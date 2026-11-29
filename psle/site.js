@@ -20,14 +20,6 @@
   const AL = m => m >= 90 ? 1 : m >= 85 ? 2 : m >= 80 ? 3 : m >= 75 ? 4 : m >= 65 ? 5 : m >= 45 ? 6 : m >= 20 ? 7 : 8;
   const FAL = m => m >= 75 ? 6 : m >= 30 ? 7 : 8;
   const groupFor = s => s <= 20 ? ['g3'] : s <= 22 ? ['g3', 'g2'] : s <= 24 ? ['g2'] : s === 25 ? ['g2', 'g1'] : s <= 30 ? ['g1'] : [];
-  const ORDER = ['safe', 'likely', 'reach', 'unlikely'];
-  const labelOf = (score, c) => { if (!c || c.l == null) return null; const d = c.l - score; return d >= 2 ? 'safe' : d >= 0 ? 'likely' : d >= -2 ? 'reach' : 'unlikely'; };
-  const schoolLabel = (score, s) => {
-    if (!score || !s) return null;
-    const labs = groupFor(score).map(g => labelOf(score, s.c[g])).filter(Boolean);
-    if (score <= 9 && s.c.ip) labs.push(labelOf(score, s.c.ip));
-    return labs.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))[0] || null;
-  };
   const GN = { g3: 'PG3', g2: 'PG2', g1: 'PG1' };
   const mainKey = (score, s) => { const g = score ? (groupFor(score)[0] || 'g3') : 'g3'; return s.c[g] ? g : s.c.g3 ? 'g3' : null; };
   const copText = (score, s) => { const k = mainKey(score, s); return k ? `${GN[k]} ${s.c[k].r}` : (s.c.ip ? `IP ${s.c.ip.r}` : '–'); };
@@ -36,11 +28,18 @@
   // ----- shared state: ALs (or a known total) and the score; kept in localStorage and the URL -----
   // als: { el, ma, sc, mt } each { a: 1..8, f: true if Foundation } ; mt may be { x: true } (exempt, counted as AL7)
   const params = new URLSearchParams(location.search);
-  const parseAls = str => { const ks = ['el', 'ma', 'sc', 'mt'], out = {}; (str || '').split(',').forEach((t, i) => { if (!ks[i]) return; if (t === 'x' && i === 3) out.mt = { x: true }; else { const m = /^(f?)([1-8])$/.exec(t); if (m) out[ks[i]] = { a: +m[2], f: !!m[1] }; } }); return out; };
-  const alsStr = a => ['el', 'ma', 'sc', 'mt'].map(k => !a[k] ? '' : a[k].x ? 'x' : (a[k].f ? 'f' : '') + a[k].a).join(',');
+  // 5th token = Higher Mother Tongue: language c/m/t + grade D/M/P (e.g. cD); 'N' = not taken. It never changes the score.
+  const parseAls = str => { const ks = ['el', 'ma', 'sc', 'mt'], out = {}; (str || '').split(',').forEach((t, i) => { if (i === 4) { const m = /^([cmt]?)([DMPN])$/.exec(t); if (m) out.hmt = { l: m[1] || 'c', g: m[2] }; return; } if (!ks[i]) return; if (t === 'x' && i === 3) out.mt = { x: true }; else { const m = /^(f?)([1-8])$/.exec(t); if (m) out[ks[i]] = { a: +m[2], f: !!m[1] }; } }); return out; };
+  const alsStr = a => ['el', 'ma', 'sc', 'mt'].map(k => !a[k] ? '' : a[k].x ? 'x' : (a[k].f ? 'f' : '') + a[k].a).join(',') + (a.hmt ? ',' + a.hmt.l + a.hmt.g : '');
   let als = params.get('al') ? parseAls(params.get('al')) : store.get('als', {});
   const alsTotal = a => ['el', 'ma', 'sc', 'mt'].every(k => a[k]) ? ['el', 'ma', 'sc', 'mt'].reduce((t, k) => t + (a[k].x ? 7 : a[k].a), 0) : null;
-  let score = alsTotal(als) || +(params.get('score') || store.get('score', 0)) || null;
+  // A total can carry the Higher Mother Tongue grade as a suffix: "6D", "12m" (D/M/P). The number alone is the score.
+  const parseScore = t => { const m = /^\s*(\d{1,2})\s*([dmp])?\s*$/i.exec(String(t || '')); return m ? { n: +m[1], g: m[2] ? m[2].toUpperCase() : null } : null; };
+  const sParam = parseScore(params.get('s') || params.get('score'));
+  if (sParam && sParam.g && !params.get('al')) { als = { ...als, hmt: { l: (als.hmt && als.hmt.l) || 'c', g: sParam.g } }; store.set('als', als); }
+  let score = alsTotal(als) || (sParam && sParam.n) || +store.get('score', 0) || null;
+  const sfx = () => als.hmt && /[DMP]/.test(als.hmt.g) ? als.hmt.g : '';
+  const scoreStr = () => score ? score + sfx() : '';
   if (params.get('al')) store.set('als', als);
   if (score) store.set('score', score);
   const scoreListeners = [];
@@ -49,18 +48,24 @@
     const url = new URL(location.href);
     const s = alsStr(als);
     alsTotal(als) ? url.searchParams.set('al', s) : url.searchParams.delete('al');
-    score && !alsTotal(als) ? url.searchParams.set('score', score) : url.searchParams.delete('score');
+    url.searchParams.delete('score');
+    score && !alsTotal(als) ? url.searchParams.set('s', scoreStr()) : url.searchParams.delete('s');
     history.replaceState(null, '', url);
   };
   const setScore = (v, from) => {
     score = v >= 4 && v <= 32 ? v : null;
     store.set('score', score || 0);
-    $$('[data-score]').forEach(i => { if (i !== from) i.value = score || ''; });
+    $$('[data-score]').forEach(i => { if (i !== from) i.value = scoreStr(); });
     syncUrl();
     scoreListeners.forEach(f => f());
   };
   const setAls = a => { als = a; store.set('als', als); const t = alsTotal(als); paintPicker(); if (t) setScore(t); else { syncUrl(); scoreListeners.forEach(f => f()); } };
-  $$('[data-score]').forEach(i => { i.value = score || ''; i.addEventListener('input', () => { if (+i.value) { als = {}; store.set('als', {}); paintPicker(); } setScore(+i.value, i); }); });
+  $$('[data-score]').forEach(i => { i.value = scoreStr(); i.addEventListener('input', () => { const p = parseScore(i.value); if (!p) return; als = { hmt: p.g ? { l: (als.hmt && als.hmt.l) || 'c', g: p.g } : (als.hmt && als.hmt.g === 'N' ? als.hmt : undefined) }; store.set('als', als); setScore(p.n, i); paintPicker(); }); });
+
+  // ----- sticky score bar -----
+  const sbar = $('[data-scorebar]');
+  const paintBar = () => { if (!sbar) return; sbar.hidden = !score; if (score) { $('[data-sbv]', sbar).textContent = scoreStr(); const g = groupFor(score); $('[data-sbg]', sbar).textContent = g.map(x => GN[x]).join(' / '); } };
+  scoreListeners.push(paintBar);
 
   // ----- AL picker -----
   const PT = json('[data-pickertext]') || {};
@@ -79,7 +84,8 @@
     const t = alsTotal(als);
     const tv = $('[data-totalv]', picker), tg = $('[data-totalg]', picker);
     const shown = t || (picker.dataset.mode === 'total' ? score : null);
-    tv.textContent = shown || '–';
+    tv.textContent = shown ? shown + sfx() : '–';
+    $$('[data-score]').forEach(i => { if (document.activeElement !== i) i.value = scoreStr(); });
     if (!shown) tg.textContent = PT.pick4;
     else {
       let gs = groupFor(shown);
@@ -88,7 +94,19 @@
     }
     picker.classList.toggle('done', !!shown);
     const en = $('[data-exemptnote]'); if (en) en.hidden = !(als.mt && als.mt.x);
-    const go = $('[data-goschools]'); if (go) go.href = `${PRE}/${t ? '?al=' + alsStr(als) : shown ? '?score=' + shown : ''}`;
+    $$('[data-hl]', picker).forEach(b => b.setAttribute('aria-pressed', !!als.hmt && als.hmt.l === b.dataset.hl));
+    $$('[data-hg]', picker).forEach(b => b.setAttribute('aria-pressed', !!als.hmt && als.hmt.g === b.dataset.hg));
+    const fx = $('[data-effects]', picker);
+    if (fx) {
+      const out = [], mt = als.mt, h = als.hmt;
+      if (mt && !mt.x && !mt.f && mt.a <= 2) out.push(PT.hmtYes.replace('{why}', 'MT AL' + mt.a));
+      else if (h && (h.g === 'D' || h.g === 'M')) out.push(PT.hmtYes.replace('{why}', PT.hmtLang[h.l] + ' ' + PT.hmtGrade[h.g]));
+      else if (mt || h) out.push(PT.hmtNo);
+      if (h && h.l === 'c' && h.g !== 'N' && shown) out.push(shown <= 14 ? PT.sapYes : PT.sapNo);
+      else if (shown && shown <= 14) out.push(PT.sapNone);
+      fx.innerHTML = out.map(t => `<li>${esc(t)}</li>`).join('');
+    }
+    const go = $('[data-goschools]'); if (go) go.href = `${PRE}/${t ? '?al=' + alsStr(als) : shown ? '?s=' + scoreStr() : ''}`;
   }
   if (picker) {
     const setMode = m => {
@@ -100,6 +118,8 @@
     picker.addEventListener('click', e => {
       const row = e.target.closest('.prow'), b = e.target.closest('button');
       if (e.target.closest('[data-pmode]')) return setMode(e.target.closest('[data-pmode]').dataset.pmode);
+      const st = e.target.closest('[data-step]'); if (st) { const v = Math.max(4, Math.min(30, (score || 12) + +st.dataset.step)); if (alsTotal(als)) { als = { hmt: als.hmt }; store.set('als', als); } setScore(v); paintPicker(); return; }
+      if (b && (b.dataset.hl || b.dataset.hg)) { const h = { l: 'c', g: 'N', ...(als.hmt || {}) }; if (b.dataset.hl) h.l = b.dataset.hl; else h.g = h.g === b.dataset.hg ? 'N' : b.dataset.hg; return setAls({ ...als, hmt: h }); }
       if (!row || !b) return;
       const k = row.dataset.k, cur = als[k];
       let v = null;
@@ -117,7 +137,7 @@
       setAls({ ...als, [k]: { a: f ? FAL(m) : AL(m), f } });
     }));
     $('[data-fdntoggle]', picker).addEventListener('change', paintPicker);
-    setMode(params.get('score') && !params.get('al') ? 'total' : store.get('pmode', 'al'));
+    setMode(params.get('al') ? 'al' : sParam ? 'total' : store.get('pmode', alsTotal(als) ? 'al' : 'total'));
   }
 
   // ----- home location: postal code (bundled table) or GPS -----
@@ -173,52 +193,59 @@
   document.addEventListener('click', e => { const b = e.target.closest('[data-star]'); if (b) { e.preventDefault(); togglePick(b.dataset.star); } });
   paintPicks();
   paintPicker();
+  paintBar();
 
-  // ----- finder: schools for this score, nearest first -----
+  // ----- gap between a school's cut-off and the score: a plain number, no judgement -----
+  const gapOf = s => { const k = mainKey(score, s); return score && k && s.c[k].l != null ? s.c[k].l - score : null; };
+  const gapText = (G, d) => d == null ? '' : d === 0 ? G.same : (d > 0 ? G.up : G.down).replace('{d}', Math.abs(d));
+  const hasAff = s => !!(s.c.a3 || s.c.a2 || s.c.a1);
+
+  // ----- finder: every school by cut-off, a line where the score falls -----
   const fbox = $('[data-finder]');
   if (fbox) load().then(d => {
     const TX = json('[data-findertext]');
     const list = $('[data-flist]', fbox), sum = $('[data-fsummary]', fbox), more = $('[data-fmore]', fbox);
-    const reachOnly = fbox.dataset.mode === 'reach';
-    let all = false;
+    let all = false, sortBy = store.get('fsort', 'cop');
+    const copL = s => { const k = mainKey(score, s); return k && s.c[k].l != null ? s.c[k].l : 99; };
     const render = () => {
-      if (!score && reachOnly) { list.innerHTML = ''; more.hidden = true; sum.textContent = TX.needScore; return; }
-      let rows = d.schools.map(s => ({ s, lab: schoolLabel(score, s), d: home && s.la ? km(home, [s.la, s.lo]) : null }));
-      if (reachOnly) rows = rows.filter(r => r.lab && r.lab !== 'unlikely');
-      const copL = r => { const k = mainKey(score, r.s); return k ? r.s.c[k].l : 99; };
-      rows.sort(home ? (a, b) => (a.d ?? 1e9) - (b.d ?? 1e9) : (a, b) => copL(a) - copL(b) || a.s.n.localeCompare(b.s.n));
-      const n = c => rows.filter(r => r.lab === c).length;
-      sum.textContent = score ? TX.summary.replace('{n}', rows.filter(r => r.lab && r.lab !== 'unlikely').length).replace('{s}', n('safe')).replace('{l}', n('likely')).replace('{r}', n('reach')) + ' ' + (home ? TX.byDist : TX.byCop) : (home ? TX.byDist : '');
-      if (!home && !score) { list.innerHTML = ''; more.hidden = true; return; }
-      const LIMIT = 15;
-      list.innerHTML = (all ? rows : rows.slice(0, LIMIT)).map(({ s, lab, d: dd }) => `<li>
-        <div class="nm"><a href="${PRE}/schools/${s.id}/">${esc(s.n)}</a><div class="sub">${esc(s.t)}${dd != null ? ` · <b>${dd.toFixed(1)} km</b> · ${esc(hint(dd))}` : ''}</div></div>
-        <div class="cop">${esc(copText(score, s))}${s.c.ip && mainKey(score, s) ? `<div class="sub">IP ${esc(s.c.ip.r)}</div>` : ''}</div>
-        <div class="lab">${lab ? `<span class="pill ${lab}">${esc(TX.labels[lab])}</span>` : ''}</div>
-        <div class="st"><button type="button" class="star" data-star="${s.id}" aria-pressed="false" title="${esc(TX.add)}"><span aria-hidden="true">☆</span><span class="sr">${esc(TX.add)}</span></button></div></li>`).join('');
-      more.hidden = all || rows.length <= LIMIT;
+      $$('[data-fsort]', fbox).forEach(b => b.setAttribute('aria-pressed', b.dataset.fsort === sortBy));
+      if (!score && !home) { list.innerHTML = ''; more.hidden = true; sum.textContent = TX.needScore; return; }
+      const rows = d.schools.map(s => ({ s, d: home && s.la ? km(home, [s.la, s.lo]) : null }));
+      const by = sortBy === 'dist' && home ? (a, b) => (a.d ?? 1e9) - (b.d ?? 1e9) : sortBy === 'name' ? (a, b) => a.s.n.localeCompare(b.s.n) : (a, b) => copL(a.s) - copL(b.s) || a.s.n.localeCompare(b.s.n);
+      rows.sort(by);
+      const cut = sortBy === 'cop' && score ? rows.findIndex(r => copL(r.s) >= score) : -1;
+      sum.textContent = score ? TX.summary.replace('{n}', rows.length) : TX.byDist;
+      const LIMIT = 24;
+      let from = 0, to = rows.length;
+      if (!all) { if (cut >= 0) { from = Math.max(0, cut - LIMIT / 2); to = Math.min(rows.length, from + LIMIT); } else to = Math.min(rows.length, LIMIT); }
+      const line = `<li class="yourline" aria-label="${esc(TX.yourLine.replace('{s}', scoreStr()))}"><span>${esc(TX.yourLine.replace('{s}', scoreStr()))}</span></li>`;
+      list.innerHTML = rows.slice(from, to).map(({ s, d: dd }, i) => `${from + i === cut ? line : ''}<li>
+        <div class="nm"><a href="${PRE}/schools/${s.id}/">${esc(s.n)}</a><div class="sub">${esc(s.t)}${s.sap ? ' · SAP' : ''}${s.ip ? ' · IP' : ''}${hasAff(s) ? ' · ' + esc(TX.affShort) : ''}${dd != null ? ` · <b>${dd.toFixed(1)} km</b> · ${esc(hint(dd))}` : ''}</div></div>
+        <div class="cop"><b>${esc(copText(score, s))}</b><div class="diff">${esc(gapText(TX.gapT, gapOf(s)))}</div></div>
+        <div class="st"><button type="button" class="star" data-star="${s.id}" aria-pressed="false" title="${esc(TX.add)}"><span aria-hidden="true">☆</span><span class="sr">${esc(TX.add)}</span></button></div></li>`).join('') + (cut === rows.length && to === rows.length ? line : '');
+      more.hidden = all || (to - from) >= rows.length;
       more.textContent = TX.showAll.replace('{n}', rows.length);
       paintPicks();
     };
+    fbox.addEventListener('click', e => { const b = e.target.closest('[data-fsort]'); if (b) { sortBy = b.dataset.fsort; store.set('fsort', sortBy); render(); } });
     more.addEventListener('click', () => { all = true; render(); });
-    homeListeners.push(render); scoreListeners.push(render);
+    homeListeners.push(() => { sortBy = 'dist'; store.set('fsort', sortBy); render(); }); scoreListeners.push(render);
     render();
   });
 
   // ----- school list table -----
   const tbl = $('#tbl');
   if (tbl) {
-    const L = json('#labels');
+    const G = json('#labels');
     const rows = $$('tbody tr', tbl);
-    const qIn = $('#q'), zoneIn = $('#zone'), genIn = $('#gender'), sapIn = $('#sap'), ipIn = $('#ip');
+    const qIn = $('#q'), zoneIn = $('#zone'), genIn = $('#gender'), sapIn = $('#sap'), ipIn = $('#ip'), affIn = $('#aff');
     let byId = {}, sortKey = null, sortDir = 1;
     const apply = () => {
       const q = qIn.value.trim().toLowerCase(); let shown = 0;
       rows.forEach(tr => {
         const s = byId[tr.dataset.id];
-        const ok = (!q || tr.dataset.q.includes(q)) && (!zoneIn.value || tr.dataset.z === zoneIn.value) && (!genIn.value || tr.dataset.g === genIn.value) && (!sapIn.checked || tr.dataset.sap === '1') && (!ipIn.checked || tr.dataset.ip === '1');
-        const lab = schoolLabel(score, s);
-        $('.chance', tr).innerHTML = lab ? `<span class="pill ${lab}">${L[lab]}</span>` : (score ? '<span class="dash">-</span>' : '');
+        const ok = (!q || tr.dataset.q.includes(q)) && (!zoneIn.value || tr.dataset.z === zoneIn.value) && (!genIn.value || tr.dataset.g === genIn.value) && (!sapIn.checked || tr.dataset.sap === '1') && (!ipIn.checked || tr.dataset.ip === '1') && (!affIn || !affIn.checked || tr.dataset.aff === '1');
+        $('.chance', tr).textContent = s ? gapText(G, gapOf(s)) : '';
         const dc = $('.dist', tr);
         if (home && s && s.la) { const dd = km(home, [s.la, s.lo]); tr.dataset.dist = dd; dc.innerHTML = `${dd.toFixed(1)} km<div class="sub">${esc(hint(dd))}</div>`; } else { tr.dataset.dist = ''; dc.textContent = ''; }
         tr.classList.toggle('hide', !ok); if (ok) shown++;
@@ -227,21 +254,30 @@
       if (sortKey) sort();
     };
     const val = (tr, k) => { const s = byId[tr.dataset.id]; if (k === 'name') return tr.dataset.q; if (k === 'dist') return tr.dataset.dist === '' ? 1e9 : +tr.dataset.dist; const c = s && s.c[k]; return c && c.l != null ? c.l : 99; };
-    const sort = () => { const body = $('tbody', tbl); rows.slice().sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (x > y ? 1 : x < y ? -1 : 0) * sortDir; }).forEach(tr => body.appendChild(tr)); };
+    const sort = () => {
+      const body = $('tbody', tbl);
+      $$('tr.yourrow', body).forEach(r => r.remove());
+      const sorted = rows.slice().sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+      sorted.forEach(tr => body.appendChild(tr));
+      if (score && /^(g[123]|ip)$/.test(sortKey) && sortDir === 1) {
+        const at = sorted.find(tr => !tr.classList.contains('hide') && val(tr, sortKey) >= score && val(tr, sortKey) < 99);
+        if (at) { const r = document.createElement('tr'); r.className = 'yourrow'; r.innerHTML = `<td colspan="8">${zh ? `你的分数 ${esc(scoreStr())} 在这里` : `Your score ${esc(scoreStr())} is here`}</td>`; body.insertBefore(r, at); }
+      }
+    };
     $$('th[data-sort]', tbl).forEach(th => th.addEventListener('click', () => { const k = th.dataset.sort; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; sort(); }));
-    qIn.addEventListener('input', apply); [zoneIn, genIn, sapIn, ipIn].forEach(i => i.addEventListener('change', apply));
-    scoreListeners.push(apply);
+    qIn.addEventListener('input', apply); [zoneIn, genIn, sapIn, ipIn, affIn].filter(Boolean).forEach(i => i.addEventListener('change', apply));
+    scoreListeners.push(() => { if (score && !sortKey) sortKey = groupFor(score)[0] || 'g3'; apply(); });
     homeListeners.push(() => { sortKey = 'dist'; sortDir = 1; apply(); });
-    load().then(d => { d.schools.forEach(s => byId[s.id] = s); if (home) sortKey = 'dist'; apply(); });
+    load().then(d => { d.schools.forEach(s => byId[s.id] = s); sortKey = home ? 'dist' : score ? (groupFor(score)[0] || 'g3') : null; apply(); });
   }
 
-  // ----- school page: label for your score, distance from home -----
+  // ----- school page: your score next to this cut-off, distance from home -----
   const sch = $('main.school');
   if (sch) {
     const fs = $('[data-forscore]');
     if (fs) load().then(d => {
-      const s = d.schools.find(x => x.id === sch.dataset.id); const LB = json('[data-labels]');
-      const paint = () => { const lab = schoolLabel(score, s); fs.hidden = !score; if (score) fs.innerHTML = `${esc(fs.dataset.pre)} <b>${score}</b>: ${lab ? `<span class="pill ${lab}">${esc(LB[lab])}</span>` : '–'} <span class="fine">(${esc(copText(score, s))})</span>`; };
+      const s = d.schools.find(x => x.id === sch.dataset.id); const G = json('[data-labels]');
+      const paint = () => { if (!score) return; const k = mainKey(score, s); fs.innerHTML = `${esc(fs.dataset.pre)} <b>${esc(scoreStr())}</b> · ${esc(copText(score, s))}${k ? ` · <span class="diff">${esc(gapText(G, gapOf(s)))}</span>` : ''}${s.sap && als.hmt && als.hmt.l === 'c' && /[DMP]/.test(als.hmt.g) && score <= 14 ? ` <span class="fine">(${zh ? '高级华文' : 'Higher Chinese'} ${als.hmt.g})</span>` : ''}`; };
       paint(); scoreListeners.push(paint);
     });
     const fh = $('[data-fromhome]');
@@ -252,7 +288,7 @@
     }
   }
 
-  // ----- shortlist page -----
+  // ----- compare my 6: same data side by side, factual notes only -----
   const slots = $('[data-slots]');
   if (slots) load().then(d => {
     const TX = json('[data-sltext]');
@@ -260,26 +296,30 @@
     picks = picks.filter(id => byId[id]);
     const render = () => {
       slots.innerHTML = picks.map((id, i) => {
-        const s = byId[id], lab = schoolLabel(score, s);
-        return `<li data-id="${id}"><div class="nm"><a href="${PRE}/schools/${id}/">${esc(s.n)}</a><div class="sub">${esc(s.t)} · ${esc(copText(score, s))}${s.c.ip ? ' · IP ' + esc(s.c.ip.r) : ''}</div></div>
-          <div class="lab">${lab ? `<span class="pill ${lab}">${esc(TX.labels[lab])}</span>` : ''}</div>
+        const s = byId[id], dd = home && s.la ? km(home, [s.la, s.lo]) : null;
+        const aff = [['PG3', s.c.a3], ['PG2', s.c.a2], ['PG1', s.c.a1]].filter(x => x[1]).map(([k, c]) => `${k} ${c.r}`).join(', ');
+        return `<li data-id="${id}"><div class="nm"><a href="${PRE}/schools/${id}/">${esc(s.n)}</a>
+          <div class="cmp"><span><i>${esc(TX.col.chance)}</i><b>${esc(copText(score, s))}</b> ${esc(gapText(TX.gapT, gapOf(s)))}</span>${s.c.ip ? `<span><i>IP</i>${esc(s.c.ip.r)}</span>` : ''}${aff ? `<span><i>${esc(TX.col.aff)}</i>${esc(aff)}</span>` : ''}${dd != null ? `<span><i>${esc(TX.col.dist)}</i>${dd.toFixed(1)} km</span>` : ''}</div></div>
           <div class="ctl"><button type="button" data-mv="-1" aria-label="${esc(TX.up)}" ${i === 0 ? 'disabled' : ''}>↑</button><button type="button" data-mv="1" aria-label="${esc(TX.down)}" ${i === picks.length - 1 ? 'disabled' : ''}>↓</button><button type="button" data-rm aria-label="${esc(TX.remove)}">✕</button></div></li>`;
       }).join('');
       $('[data-slempty]').hidden = picks.length > 0;
       const out = [];
-      const add = (cls, t) => out.push(`<li class="${cls}">${esc(t)}</li>`);
-      picks.length >= 6 ? add('ok', TX.chk.six) : add('warn', TX.chk.notSix.replace('{n}', picks.length));
-      if (!score) add('info', TX.chk.score);
-      else {
-        const labs = picks.map(id => schoolLabel(score, byId[id]) || 'unlikely');
-        const safe = labs.filter(l => l === 'safe').length;
-        safe === 0 ? add('warn', TX.chk.noSafe) : add(safe >= 2 ? 'ok' : 'warn', safe === 1 ? TX.chk.safe1 : TX.chk.safe.replace('{n}', safe));
-        const rank = labs.map(l => ORDER.indexOf(l));
-        let bad = false; for (let i = 1; i < rank.length; i++) if (rank[i] > rank[i - 1]) bad = true;
-        if (picks.length > 1) bad ? add('warn', TX.chk.order) : add('ok', TX.chk.orderOk);
-        if ([21, 22, 25].includes(score)) add('info', TX.chk.overlap);
+      const add = t => out.push(`<li class="info">${esc(t)}</li>`);
+      add(picks.length >= 6 ? TX.chk.six : TX.chk.notSix.replace('{n}', picks.length));
+      if (score) {
+        if ([21, 22, 25].includes(score)) add(TX.chk.overlap);
+        const g = groupFor(score)[0];
+        picks.forEach((id, i) => {
+          const s = byId[id], c = g && s.c[g];
+          if (g && !c && !(score <= 9 && s.c.ip)) add(TX.chk.noGroup.replace('{s}', s.n).replace('{g}', GN[g]));
+          else if (c && c.l === score) add(TX.chk.exact.replace('{s}', s.n));
+          if (hasAff(s) && i > 0) add(TX.chk.aff.replace('{s}', s.n));
+          if (s.sap && score <= 14) add(TX.chk.sapNone.replace('{s}', s.n));
+        });
       }
       $('[data-checks]').innerHTML = out.join('');
+      const t = alsTotal(als);
+      $('[data-slhead]').innerHTML = score ? `${esc(TX.cardScore)} <b>${scoreStr()}</b>${t ? ` <span class="fine">(AL ${['el', 'ma', 'sc', 'mt'].map(k => als[k].x ? '–' : als[k].a).join(' · ')})</span>` : ''} <span class="fine">· ${new Date().toLocaleDateString(zh ? 'zh-CN' : 'en-SG', { day: 'numeric', month: 'short', year: 'numeric' })}</span>` : '';
     };
     slots.addEventListener('click', e => {
       const li = e.target.closest('li'); if (!li) return; const i = picks.indexOf(li.dataset.id);
@@ -287,11 +327,11 @@
       const mv = e.target.closest('[data-mv]'); if (mv) { const j = i + +mv.dataset.mv; [picks[i], picks[j]] = [picks[j], picks[i]]; }
       savePicks();
     });
-    pickListeners.push(render); scoreListeners.push(render);
+    pickListeners.push(render); scoreListeners.push(render); homeListeners.push(render);
     $('[data-slclear]').addEventListener('click', () => { picks = []; savePicks(); });
     const flash = b => { const o = b.textContent; b.textContent = TX.copied; setTimeout(() => b.textContent = o, 1400); };
-    $('[data-slshare]').addEventListener('click', async e => { const t = alsTotal(als); const url = `${location.origin}${PRE}/shortlist/?list=${picks.join(',')}${t ? '&al=' + alsStr(als) : score ? '&score=' + score : ''}`; try { if (navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); flash(e.target); } } catch {} });
-    $('[data-slcopy]').addEventListener('click', async e => { const t = picks.map((id, i) => `${i + 1}. ${byId[id].n}`).join('\n'); try { await navigator.clipboard.writeText(t); flash(e.target); } catch {} });
+    $('[data-slshare]').addEventListener('click', async e => { const t = alsTotal(als); const url = `${location.origin}${PRE}/shortlist/?list=${picks.join(',')}${t ? '&al=' + alsStr(als) : score ? '&s=' + scoreStr() : ''}`; try { if (navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); flash(e.target); } } catch {} });
+    $('[data-slcopy]').addEventListener('click', async e => { const t = picks.map((id, i) => `${i + 1}. ${byId[id].n} (${copText(score, byId[id])})`).join('\n'); try { await navigator.clipboard.writeText(t); flash(e.target); } catch {} });
     render();
   });
 
@@ -301,5 +341,38 @@
     const a = Date.parse(li.dataset.start), b = li.dataset.end ? Date.parse(li.dataset.end) : a + 864e5, st = $('.st8', li);
     const k = now < a ? 'soon' : now < b ? 'open' : 'done';
     li.classList.add(k); st.textContent = st.dataset[k];
+  });
+})();
+
+// ----- feedback sheet: POST to our FeedbackKit worker (public anti-abuse key) -----
+(() => {
+  const dlg = document.querySelector('[data-fbsheet]'); if (!dlg) return;
+  const $ = s => dlg.querySelector(s);
+  const TX = JSON.parse(document.querySelector('[data-fbtext]').textContent);
+  let type = 'suggestion', sending = false;
+  const setType = t => { type = t; dlg.querySelectorAll('[data-fbtype]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fbtype === t)); };
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
+  const clientId = () => { try { let id = localStorage.getItem('pg:clientId'); if (!id) { id = uuid(); localStorage.setItem('pg:clientId', id); } return id; } catch { return uuid(); } };
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-fb]'); if (o) { setType(o.dataset.fb || 'suggestion'); $('[data-fbstatus]').textContent = ''; dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); $('[data-fbmsg]').focus(); return; }
+    const t = e.target.closest('[data-fbtype]'); if (t) setType(t.dataset.fbtype);
+  });
+  $('[data-fbsend]').addEventListener('click', async () => {
+    const msg = $('[data-fbmsg]').value.trim(), email = $('[data-fbemail]').value.trim(), st = $('[data-fbstatus]');
+    if (!msg || sending) { $('[data-fbmsg]').focus(); return; }
+    const ctx = { page: location.pathname.slice(0, 200), lang: document.documentElement.lang };
+    const sch = document.querySelector('main.school'); if (sch) ctx.school = sch.dataset.id;
+    try { const sc = localStorage.getItem('pg:score'); if (sc && sc !== '0') ctx.score = String(JSON.parse(sc)); } catch {}
+    const body = { id: uuid(), appId: 'com.gosgapps.psle', type, message: msg.slice(0, 4000), context: ctx, appVersion: TX.build, build: TX.build,
+      osVersion: (navigator.userAgentData?.platform || navigator.platform || 'web').slice(0, 32), deviceModel: 'web', locale: (navigator.language || 'en').slice(0, 35), createdAt: new Date().toISOString(), clientId: clientId() };
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) body.replyEmail = email;
+    sending = true; st.textContent = '…';
+    try {
+      const r = await fetch('https://feedbackkit-api.bestappsclub.workers.dev/v1/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Feedback-App-Key': 'fk_cI5AUxcXKvRWbr_hw69iRXmFeH_YdD6K' }, body: JSON.stringify(body) });
+      if (r.status !== 201) throw new Error(r.status);
+      st.textContent = TX.thanks; $('[data-fbmsg]').value = '';
+      setTimeout(() => dlg.close && dlg.close(), 1800);
+    } catch { st.textContent = TX.err; }
+    sending = false;
   });
 })();
