@@ -310,3 +310,7 @@ table.z td.chg, table.z td.gap { color: var(--ink-2); font-size: .85rem; }
 }
 .filters select { max-width: 100%; min-width: 0; } @media (max-width: 700px) { .filters select, .filters input[type=search] { flex: 1 1 140px; } }
 .range label { white-space: nowrap; } .range { flex-wrap: nowrap; }
+table.z td.rk { color: var(--ink-2); font-size: .85rem; }
+.rank { margin: 8px 0 2px; font-size: .92rem; }
+@media (max-width: 700px) { table.z td.rk { grid-column: 4; grid-row: 2; text-align: right; } table.z td.rk::before { content: "#"; } }
+main.sch { max-width: 1240px; } .tablewrap { max-width: 100%; position: relative; } @media (max-width: 700px) { .tablewrap { position: static; } }
