@@ -68,6 +68,12 @@
   const setAls = a => { als = a; store.set('als', als); const t = alsTotal(als); paintPicker(); if (t) setScore(t); else { syncUrl(); scoreListeners.forEach(f => f()); } };
   $$('[data-score]').forEach(i => { i.value = scoreStr(); i.addEventListener('input', () => { const p = parseScore(i.value); if (!p) return; als = { hmt: p.g ? { l: (als.hmt && als.hmt.l) || 'c', g: p.g } : (als.hmt && als.hmt.g === 'N' ? als.hmt : undefined) }; store.set('als', als); setScore(p.n, i); paintPicker(); }); });
 
+  // ----- score sheet (pages without their own picker) -----
+  const sheet = $('[data-scoresheet]');
+  if (sheet) {
+    document.addEventListener('click', e => { if (e.target.closest('[data-sbedit]')) { e.preventDefault(); sheet.showModal ? sheet.showModal() : sheet.setAttribute('open', ''); } if (e.target.closest('[data-sheetclose]')) sheet.close ? sheet.close() : sheet.removeAttribute('open'); });
+  }
+
   // ----- sticky score bar -----
   const sbar = $('[data-scorebar]');
   const paintBar = () => { if (!sbar) return; sbar.hidden = !score; if (score) { $('[data-sbv]', sbar).textContent = scoreStr(); const g = groupFor(score); $('[data-sbg]', sbar).textContent = g.map(x => GN[x]).join(' / '); } };
@@ -219,7 +225,7 @@
       const k = mainKey(score, s); const h = k && s.h && s.h[k]; if (!h) return '';
       const out = [];
       const n = h.length, a = h[n - 1], b = h[n - 2];
-      if (a != null && b != null) { const dd = a - b; out.push((dd > 0 ? TX.chg.up : dd < 0 ? TX.chg.down : TX.chg.same).replace('{d}', Math.abs(dd)).replace('{y}', ys[n - 2] + 1)); }
+      if (a != null && b != null) { const dd = a - b; out.push((dd > 0 ? TX.chg.up : dd < 0 ? TX.chg.down : TX.chg.same).replace('{d}', Math.abs(dd)).replace('{y}', ys[n - 2])); }
       if (score) { const have = h.filter(v => v != null); out.push(TX.met.replace('{n}', have.filter(v => v >= score).length).replace('{t}', have.length)); }
       return out.length ? `<div class="diff">${esc(out.join(' · '))}</div>` : '';
     };
@@ -258,7 +264,7 @@
     const ys = d.years || [];
     const nY = ys.length;
     // year headers: latest three, then two older in a toggle
-    const yLabel = i => { const y = ys[nY - 1 - i]; return y ? `${y + 1}${y <= 2023 ? '†' : ''}` : ''; };
+    const yLabel = i => { const y = ys[nY - 1 - i]; return y ? `${y}${y <= 2023 ? '†' : ''}` : ''; };
     $$('th[data-y]', tbl).forEach(th => { th.textContent = yLabel(+th.dataset.y); });
     const ccaSel = F('cca'); (d.cca || []).map((n, i) => [n, i]).sort((a, b) => a[0].localeCompare(b[0])).forEach(([n, i]) => ccaSel.insertAdjacentHTML('beforeend', `<option value="${i}">${esc(n.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()))}</option>`));
     const primSel = F('prim'); Object.entries(d.prim || {}).sort((a, b) => a[1].localeCompare(b[1])).forEach(([k, v]) => primSel.insertAdjacentHTML('beforeend', `<option value="${esc(k)}">${esc(v)}</option>`));
@@ -317,11 +323,11 @@
         const line = idx === cutAt ? `<tr class="yourrow"><td colspan="15">${zh ? `你的分数 ${esc(scoreStr())} 在这里` : `Your score ${esc(scoreStr())} is here`}</td></tr>` : '';
         return `${line}<tr data-id="${s.id}">
 <td class="num rk">${r.rank || ''}</td>
-<td class="nm"><a href="${PRE}/schools/${s.id}/">${esc(s.n)}</a>${r.ip ? ' <span class="badge ip">IP</span>' : ''}${s.sap ? ' <span class="badge sap">SAP</span>' : ''}<div class="sub">${esc(s.z)} · ${esc(s.t)} · ${esc(gN[s.g] || '')}</div></td>
+<td class="nm"><a href="${PRE}/schools/${s.id}/">${esc(s.n)}</a><div class="sub">${r.ip ? '<span class="badge ip">IP</span> ' : ''}${s.sap ? '<span class="badge sap">SAP</span> ' : ''}${esc(s.z)} · ${esc(s.t)} · ${esc(gN[s.g] || '')}</div></td>
 ${yCells}
 <td class="num chg">${c == null ? '' : c === 0 ? '0' : c > 0 ? `▲${c} <span class="sub">${esc(TT.loose)}</span>` : `▼${-c} <span class="sub">${esc(TT.strict)}</span>`}</td>
 ${r.ip ? `<td class="num rg" data-l="IP">${rng(s.c.ip, s.ai)}</td><td></td><td></td><td></td>` : `<td></td><td class="num rg" data-l="PG3">${rng(s.c.g3, s.c.a3)}</td><td class="num rg" data-l="PG2">${rng(s.c.g2, s.c.a2)}</td><td class="num rg" data-l="PG1">${rng(s.c.g1, s.c.a1)}</td>`}
-<td class="num gap">${esc(gapText(G, gp))}</td>
+<td class="num gap">${gp == null ? '' : gp === 0 ? esc(G.same) : (gp > 0 ? '+' : '−') + Math.abs(gp)}</td>
 <td class="num dist">${dd != null ? `${dd.toFixed(1)} km<div class="sub">${esc(hint(dd))}</div>` : ''}</td>
 <td class="st"><button type="button" class="star" data-star="${s.id}" aria-pressed="false"><span aria-hidden="true">☆</span><span class="sr">★</span></button></td></tr>`;
       }).join('');
@@ -429,7 +435,7 @@ ${r.ip ? `<td class="num rg" data-l="IP">${rng(s.c.ip, s.ai)}</td><td></td><td><
   if (bn) {
     const end = Date.parse(bn.dataset.end), left = end - Date.now();
     if (left <= 0) $('[data-bannertext]', bn).textContent = Date.now() < Date.parse('2026-12-18T00:00:00+08:00') ? bn.dataset.after : bn.dataset.posted;
-    else { const dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5); const c = document.createElement('span'); c.className = 'cd'; c.textContent = ' · ' + (zh ? `还有 ${dd} 天 ${hh} 小时` : `${dd} d ${hh} h left`); $('[data-bannertext]', bn).appendChild(c); }
+    else { const dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5); const c = document.createElement('span'); c.className = 'cd'; c.textContent = ' · ' + (dd ? (zh ? `还有 ${dd} 天 ${hh} 小时` : `${dd} d ${hh} h left`) : (zh ? `还有 ${hh} 小时` : `${hh} h left`)); $('[data-bannertext]', bn).appendChild(c); }
   }
 
   // ----- analytics: outbound links, language switch, guide views -----
