@@ -7,6 +7,7 @@
 <meta name="description" content="Singapore public holidays and MOE primary and secondary school holidays for 2026 and 2027, with a countdown, long weekends, leave tips and add-to-calendar.">
 <link rel="canonical" href="https://gosgapps.com/holiday/">
 <meta name="theme-color" content="#E8343D">
+<meta name="apple-itunes-app" content="app-id=6839470526">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GoSG Holiday – Singapore public &amp; school holidays">
 <meta property="og:description" content="Public holidays, primary and secondary school holidays for 2026–2027. Countdown, long weekends and add-to-calendar.">
@@ -29,6 +30,12 @@ header{display:flex;align-items:center;gap:10px;padding:18px 0 8px}
 header img{width:36px;height:36px;border-radius:9px}
 header b{font-size:19px;letter-spacing:-.2px}
 header button{margin-left:auto}
+.getapp{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;text-decoration:none}
+.appcard{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:18px 0}
+.appcard img{width:56px;height:56px;border-radius:13px;flex:none}
+.appcard p{margin:0;flex:1;font-size:15px}
+.appcard .getapp{flex:none}
+@media (max-width:600px){.appcard{flex-wrap:wrap}.appcard p{flex:1 1 calc(100% - 70px)}.appcard .getapp{width:100%;text-align:center}}
 button{font:inherit;cursor:pointer;border:0;background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
 button:hover{filter:brightness(.97)}
 .hero{background:var(--red);color:#fff;border-radius:22px;padding:20px 22px;margin:10px 0 18px;position:relative;overflow:hidden}
@@ -68,6 +75,7 @@ li.row.now{outline:2px solid var(--red)}
 .empty{color:var(--sub);text-align:center;padding:30px 0}
 footer{color:var(--sub);font-size:13px;padding:24px 0 40px;line-height:1.6}
 footer a{color:inherit}
+p a{color:var(--blue)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media (max-width:420px){.hero h1{font-size:22px}.hero .n b{font-size:42px}.hero .txt{padding-right:92px}}
@@ -79,6 +87,7 @@ footer a{color:inherit}
     <img src="img/icon.jpg" alt="">
     <b>GoSG Holiday</b>
     <button id="share" type="button">Share</button>
+    <a class="getapp" href="https://apps.apple.com/sg/app/id6839470526?ct=holiday-web-top&amp;pt=127920570">Get the app</a>
   </header>
 
   <section class="hero" id="hero" aria-live="polite"></section>
@@ -95,6 +104,8 @@ footer a{color:inherit}
   </div>
   <p class="sum" id="sum"></p>
   <ul id="list"></ul>
+
+  <div class="appcard"><img src="img/icon.jpg" alt=""><p><b>GoSG Holiday for iPhone</b><br>Reminders before each holiday, a countdown widget for your home screen, and your own Public / Primary / Secondary lists. Free.</p><a class="getapp" href="https://apps.apple.com/sg/app/id6839470526?ct=holiday-web-card&amp;pt=127920570">Download on the App Store</a></div>
 
   <p style="margin:18px 0"><b>Planning ahead?</b> <a href="long-weekends-2027.html">Singapore long weekends in 2027</a> · <a href="school-holidays-2027.html">School holidays 2027</a> · <a href="../explore/guides/">Days out with kids</a></p>
 <footer>
