@@ -23,8 +23,19 @@
   const AL = m => m >= 90 ? 1 : m >= 85 ? 2 : m >= 80 ? 3 : m >= 75 ? 4 : m >= 65 ? 5 : m >= 45 ? 6 : m >= 20 ? 7 : 8;
   const FAL = m => m >= 75 ? 6 : m >= 30 ? 7 : 8;
   const groupFor = s => s <= 20 ? ['g3'] : s <= 22 ? ['g3', 'g2'] : s <= 24 ? ['g2'] : s === 25 ? ['g2', 'g1'] : s <= 30 ? ['g1'] : [];
-  const GN = { g3: 'PG3', g2: 'PG2', g1: 'PG1' };
-  const mainKey = (score, s) => { const g = score ? (groupFor(score)[0] || 'g3') : 'g3'; return s.c[g] ? g : s.c.g3 ? 'g3' : null; };
+  const GN = { g3: 'PG3', g2: 'PG2', g1: 'PG1', ip: 'IP' };
+  // Higher Mother Tongue tie-breaker on a cut-off such as "6(M)": at the same score D goes before M, then P, then none.
+  const hRank = g => ({ D: 0, M: 1, P: 2 }[g] ?? 3);
+  const copRank = c => { const m = c && /\((D|M|P)\)\*?$/.exec(c.r || ''); return m ? hRank(m[1]) : 3; };
+  // The score meets a cut-off when it is better (lower), or equal with a Higher MT grade at least as good as the last student's.
+  const meetsCop = (score, c) => !!(score && c && c.l != null && (c.l > score || (c.l === score && hRank(als.hmt && als.hmt.g) <= copRank(c))));
+  // Which cut-off to show for a school: the IP one when the score meets it (or the school has no O-level track), else the posting group's.
+  const mainKey = (score, s) => {
+    const g = score ? (groupFor(score)[0] || 'g3') : 'g3';
+    const base = s.c[g] ? g : s.c.g3 ? 'g3' : null;
+    if (s.c.ip && (!base || meetsCop(score, s.c.ip))) return 'ip';
+    return base;
+  };
   const copText = (score, s) => { const k = mainKey(score, s); return k ? `${GN[k]} ${s.c[k].r}` : (s.c.ip ? `IP ${s.c.ip.r}` : '–'); };
   const km = (a, b) => { const R = 6371, d = x => x * Math.PI / 180; const h = Math.sin(d(b[0] - a[0]) / 2) ** 2 + Math.cos(d(a[0])) * Math.cos(d(b[0])) * Math.sin(d(b[1] - a[1]) / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
 
@@ -209,6 +220,7 @@
 
   // ----- gap between a school's cut-off and the score: a plain number, no judgement -----
   const gapOf = s => { const k = mainKey(score, s); return score && k && s.c[k].l != null ? s.c[k].l - score : null; };
+  const meets = s => { const k = mainKey(score, s); return !!k && meetsCop(score, s.c[k]); };
   const gapText = (G, d) => d == null ? '' : d === 0 ? G.same : (d > 0 ? G.up : G.down).replace('{d}', Math.abs(d));
   const hasAff = s => !!(s.c.a3 || s.c.a2 || s.c.a1);
 
@@ -236,8 +248,8 @@
       const sfxO = s => { const k = mainKey(score, s); const m = k && /\((D|M|P)\)\*?$/.exec(s.c[k].r); return m ? { D: 0, M: 1, P: 2 }[m[1]] : 3; };
       const by = sortBy === 'dist' && home ? (a, b) => (a.d ?? 1e9) - (b.d ?? 1e9) : sortBy === 'name' ? (a, b) => a.s.n.localeCompare(b.s.n) : (a, b) => copL(a.s) - copL(b.s) || sfxO(a.s) - sfxO(b.s) || a.s.n.localeCompare(b.s.n);
       rows.sort(by);
-      const cut = sortBy === 'cop' && score ? rows.findIndex(r => copL(r.s) >= score) : -1;
-      if (score) { const g = rows.map(r => gapOf(r.s)).filter(v => v != null); sum.textContent = TX.sumLine.replace('{s}', scoreStr()).replace('{a}', g.filter(v => v > 0).length).replace('{b}', g.filter(v => v === 0).length).replace('{c}', g.filter(v => v < 0).length) + (sortBy === 'cop' ? ' ' + TX.summary.replace('{n}', rows.length) : ''); } else sum.textContent = TX.byDist;
+      const cut = sortBy === 'cop' && score ? (i => i < 0 ? rows.length : i)(rows.findIndex(r => meets(r.s))) : -1;
+      if (score) { const g = rows.filter(r => gapOf(r.s) != null).map(r => ({ d: gapOf(r.s), ok: meets(r.s) })); sum.textContent = TX.sumLine.replace('{s}', scoreStr()).replace('{a}', g.filter(v => v.d > 0).length).replace('{b}', g.filter(v => v.d === 0 && v.ok).length).replace('{c}', g.filter(v => !v.ok).length) + (sortBy === 'cop' ? ' ' + TX.summary.replace('{n}', rows.length) : ''); } else sum.textContent = TX.byDist;
       const LIMIT = 24;
       let from = 0, to = rows.length;
       if (!all) { if (cut >= 0) { from = Math.max(0, cut - LIMIT / 2); to = Math.min(rows.length, from + LIMIT); } else to = Math.min(rows.length, LIMIT); }
