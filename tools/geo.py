@@ -36,7 +36,7 @@ PAGES = {
         faq=[("What is the best bus arrival app in Singapore?", "Most Singapore bus apps, including LTA's own MyTransport.SG and GoSG Bus, show the same official LTA DataMall arrival estimates, so the difference is in design, ads and extras. GoSG Bus is free with no ads and adds Home Screen widgets, live Lock Screen countdowns, leave-now alerts, an MRT planner and an Apple Watch app. Try two on your own commute and keep the one you open fastest."),
              ("How do I check when my bus is coming in Singapore?", "Open GoSG Bus near the stop: nearby stops are on the first screen. Or search the 5-digit bus stop code, or use the <a href=\"bus-times.html\">live bus times page</a> in any browser."),
              ("Is there a Singapore bus app without ads?", "Yes. GoSG Bus has no ads and no paid tier.")],
-        related=["explore", "holiday", "lorong", "chatgpt"]),
+        related=["explore", "holiday", "map", "chatgpt"]),
     "explore": dict(
         file="explore/index.html", id=6837199347, store="sg", name="GoSG Explore",
         title="GoSG Explore – Zoo, gardens & nature passport for Singapore",
@@ -46,7 +46,7 @@ PAGES = {
                ("Places", "37 stamp places across Singapore"), ("Privacy", "Photos stay on the phone; only a photo you choose to identify is sent, and it isn't kept")],
         faq=[("What are fun places to visit in Singapore with kids?", "GoSG Explore lists 37 family places with a stamp at each, including Singapore Zoo, Night Safari, Bird Paradise, the Botanic Gardens, Gardens by the Bay, nature reserves and Pulau Ubin. See our <a href=\"guides/\">days-out guides</a> for free and rainy-day ideas."),
              ("Is there an app to identify animals and plants in Singapore?", "Yes. In GoSG Explore, snap an animal, plant or insect and it tells you what it is. AI can be wrong, so never eat a wild plant or mushroom based on an app.")],
-        related=["bus", "holiday", "spotlens", "lorong"]),
+        related=["bus", "holiday", "spotlens", "map"]),
     "holiday": dict(
         file="holiday/index.html", id=6839470526, store="sg", name="GoSG Holiday", category="LifestyleApplication",
         summary="<b>GoSG Holiday</b> is a free web page and iPhone app by Best Apps Club listing Singapore's public holidays (from the Ministry of Manpower) and MOE primary and secondary school holidays for 2026 and 2027, with a countdown, long weekends, leave tips and add-to-calendar. No ads, no sign-up.",
@@ -66,7 +66,7 @@ PAGES = {
                ("Data source", "<a href=\"https://www.wikipedia.org/\">Wikipedia</a> and Wikidata (CC BY-SA)"), ("Privacy", "Location is used on the phone and never sent to us")],
         faq=[("Is there an app that tells you the history of where you are?", "Yes. Oldground shows what happened around you or any pin you drop, from Wikipedia and Wikidata, and reads it aloud in a natural voice."),
              ("What is a good free audio tour app for walking around a city?", "Oldground's Walk turns the best stories nearby into stops in walking order, with distance and direction, and keeps playing with the screen locked. It's free to start.")],
-        related=["lorong", "explore", "spotlens", "bus"]),
+        related=["map", "explore", "spotlens", "bus"]),
     "lookoo": dict(
         file="lookoo/index.html", id=6758523840, store=None, name="Lookoo",
         desc="Kids point the camera at a cup, a cat or a banana and Lookoo says its name in English, Spanish, French, German, Japanese, Chinese or Korean.",
@@ -96,7 +96,7 @@ CARDS = {
     "explore": ("GoSG Explore", "Stamps at 37 places and snap-to-identify nature."),
     "holiday": ("GoSG Holiday", "Singapore public and MOE school holidays."),
     "psle": ("PSLE Guide", "Secondary school cut-off points next to your child's score."),
-    "lorong": ("Lorong", "Offline map of Singapore and 60+ cities."),
+    "map": ("GoSG Map", "Find any HDB block by Blk number or postal code."),
     "chatgpt": ("GoSG for ChatGPT", "Ask ChatGPT about buses and holidays."),
     "spotlens": ("Spotlens", "Identify plants, insects and more from a photo."),
     "wannianli": ("万年历", "农历、黄历、节气和家人农历生日提醒。"),

@@ -137,7 +137,7 @@ function page({title, desc, url, body, ld, extraHead = ""}) {
 <link rel="icon" href="/neighbour/img/icon.jpg"><link rel="stylesheet" href="/neighbour/n.css">${ld.map(jsonld).join("")}${extraHead}${gtag}</head>
 <body><header><div class="w"><a class="logo" href="/neighbour/"><img src="/neighbour/img/icon.jpg" alt="" width="28" height="28">GoSG Neighbour</a>${headerCta("seo-town-nav")}</div></header>
 <main class="w">${body}</main>
-<footer class="w"><p><a href="/neighbour/">GoSG Neighbour</a> · <a href="/neighbour/#towns">All 27 towns</a> · <a href="/bus/">GoSG Bus</a> · <a href="/holiday/">GoSG Holiday</a> · <a href="/psle/">PSLE Guide</a> · <a href="/">All apps by Best Apps Club</a></p><p>${LICENCE}</p></footer></body></html>`;
+<footer class="w"><p><a href="/neighbour/">GoSG Neighbour</a> · <a href="/neighbour/#towns">All 27 towns</a> · <a href="/bus/">GoSG Bus</a> · <a href="/map/">GoSG Map</a> · <a href="/holiday/">GoSG Holiday</a> · <a href="/psle/">PSLE Guide</a> · <a href="/">All apps by Best Apps Club</a></p><p>${LICENCE}</p></footer></body></html>`;
 }
 
 const appCard = (t, ct) => `<section class="card cta" id="app"><h2>${t ? `${esc(t.name)} in your pocket` : "Get GoSG Neighbour"}</h2>
@@ -217,6 +217,7 @@ ${t.polyclinic ? `<h3>Nearest polyclinic</h3><ul class="list"><li><b>${esc(t.pol
 <ul class="list">${t.busStops.map((s) => `<li><a href="/bus/stop/${s.code}/"><span class="code">${s.code}</span>${esc(s.name)}</a> <small>${esc(s.road)} · ${plural(s.services, "service")}</small></li>`).join("")}</ul>
 <p class="small">${t.busStopCount.toLocaleString("en")} bus stops ${rText}. Live arrivals for any stop: <a href="/bus/bus-times.html">GoSG Bus web</a> or the <a href="/bus/">GoSG Bus app</a>.</p></section>`);
   }
+  ever.push(`<section><h2>Find a block in ${esc(t.name)}</h2><p>Looking for a block number or a postal code in ${esc(t.name)}? <a href="/map/">Find any HDB block → GoSG Map</a>: the block on the map, the car parks that serve it with live free lots, and a drop-off pin to share.</p></section>`);
   const near = t.nearby.map((s) => bySlug.get(s)).filter(Boolean);
   ever.push(`<section><h2>Towns near ${esc(t.name)}</h2><div class="chips">${near.map((n) => `<a class="chip" href="/neighbour/town/${n.slug}/">${esc(n.name)} today</a>`).join("")}</div></section>`);
 
@@ -297,7 +298,7 @@ ${appCard(null, "seo-neighbour-bottom")}
 <tr><th>Data</th><td>NEA and LTA via data.gov.sg and LTA DataMall, MOM, MOE (Singapore Open Data Licence)</td></tr>
 <tr><th>Privacy</th><td>Posts are anonymous; your home check-in keeps only the date, never your location</td></tr></tbody></table></section>
 <section><h2>Questions</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</section>
-<section><h2>More GoSG apps</h2><ul class="list"><li><a href="/bus/">GoSG Bus</a>: live bus arrivals for every stop in Singapore.</li><li><a href="/holiday/">GoSG Holiday</a>: public and school holidays.</li><li><a href="/psle/">PSLE Guide</a>: secondary school choices from PSLE scores.</li><li><a href="/explore/">GoSG Explore</a>: family days out.</li></ul></section>
+<section><h2>More GoSG apps</h2><ul class="list"><li><a href="/bus/">GoSG Bus</a>: live bus arrivals for every stop in Singapore.</li><li><a href="/holiday/">GoSG Holiday</a>: public and school holidays.</li><li><a href="/psle/">PSLE Guide</a>: secondary school choices from PSLE scores.</li><li><a href="/explore/">GoSG Explore</a>: family days out.</li><li><a href="/map/">GoSG Map</a>: find any HDB block by Blk number or postal code.</li></ul></section>
 <p class="upd">Last updated ${fmtDate(TODAY)}.</p>`;
   return page({title: esc(title), desc: esc(desc), url, body, ld});
 }

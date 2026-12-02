@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoSG Map – Find any HDB block by postal code in Singapore</title>
+<meta name="description" content="Type a Blk number or postal code and land on the right HDB block: car parks with live lots, remaining lease, resale prices, schools within 1 km. Free.">
+<link rel="canonical" href="https://gosgapps.com/map/">
+<meta name="apple-itunes-app" content="app-id=6840488990">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GoSG Map">
+<meta property="og:url" content="https://gosgapps.com/map/">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="GoSG Map – Find any HDB block by postal code in Singapore">
+<meta property="og:description" content="Type a Blk number or postal code and land on the right HDB block: car parks with live lots, remaining lease, resale prices, schools within 1 km. Free.">
+<meta property="og:image" content="https://gosgapps.com/map/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GoSG Map – Find any HDB block by postal code in Singapore">
+<meta name="twitter:description" content="Type a Blk number or postal code and land on the right HDB block: car parks with live lots, remaining lease, resale prices, schools within 1 km. Free.">
+<meta name="twitter:image" content="https://gosgapps.com/map/img/og-card.jpg">
+<link rel="icon" href="img/icon.jpg">
+<link rel="apple-touch-icon" href="img/icon.jpg">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--bg:#ffffff;--surface:#fff;--surface2:#eef6ea;--text:#122012;--muted:#55654f;--line:#dbe8d5;--brand:#2f7a1b;--on-brand:#fff;--shadow:0 18px 44px rgba(30,70,20,.14)}
+body{background:var(--bg)}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#eef6ea,transparent 60%),var(--bg)}
+.hero::before,.hero::after{display:none}
+.bar{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.chips span{background:var(--surface)}
+.phones img,.row img{aspect-ratio:720/1565;height:auto;object-fit:cover}
+.row img{max-width:280px;max-height:none;justify-self:center}
+.summary{font-size:15px;color:var(--muted);margin-top:14px;max-width:36em}
+.updated{font-size:13px;color:var(--muted)}
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 14px;max-width:340px;width:100%;justify-self:center;font-size:14px}.row.flip .mock{order:-1}.mock .mq{background:var(--surface2);border-radius:12px;padding:8px 12px;color:var(--muted);margin-bottom:12px}.mock .mq span{margin-right:6px}.mock .mt{font-weight:700;font-size:17px;color:var(--text)}.mock .ms{color:var(--muted);margin:2px 0 10px;font-size:13px}.mock dl{border-top:1px solid var(--line);padding-top:6px}.mock dt{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-top:8px}.mock dd{color:var(--muted)}.mock pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--surface2);border-radius:12px;padding:12px;margin-top:10px;color:var(--text)}.mock figcaption{font-size:12px;color:var(--muted);margin-top:10px}.row .mock p{font-size:inherit;max-width:none}.row:has(.mock){grid-template-columns:1fr 320px}.row.flip:has(.mock){grid-template-columns:320px 1fr}@media (max-width:880px){.row .mock{order:0!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "@id": "https://gosgapps.com/map/#app", "name": "GoSG Map", "alternateName": ["GoSG Map: HDB Block Finder", "Lorong: Offline Maps & GPS"], "operatingSystem": "iOS 17.0 or later", "applicationCategory": "NavigationApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SGD"}, "url": "https://gosgapps.com/map/", "downloadUrl": "https://apps.apple.com/sg/app/id6840488990", "installUrl": "https://apps.apple.com/sg/app/id6840488990", "description": "GoSG Map: HDB Block Finder (formerly Lorong) is a free iPhone and iPad app by Best Apps Club that finds any HDB block in Singapore by block number and street or by its 6-digit postal code. Each block card shows the year built, remaining lease, recent registered resale prices, the HDB car parks that serve it with live free lots, the nearest bus stop and MRT exit, and primary schools within 1 km and 2 km. Data from data.gov.sg and OpenStreetMap; works offline. It is an independent app, not affiliated with HDB or any government agency.", "image": "https://gosgapps.com/map/img/og-card.jpg", "screenshot": ["https://gosgapps.com/map/img/s6.jpg", "https://gosgapps.com/map/img/s4.jpg"], "softwareVersion": "1.1", "dateModified": "2026-12-03", "inLanguage": ["en"], "author": {"@id": "https://gosgapps.com/#org"}, "publisher": {"@id": "https://gosgapps.com/#org"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I find an HDB block by postal code?", "acceptedAnswer": {"@type": "Answer", "text": "Every HDB block has its own 6-digit postal code. In GoSG Map, type it (for example 560406) and the map flies to that block and shows its number, address, car parks and nearest MRT exit. You can also type the block and street, like “Blk 406 AMK Ave 10”."}}, {"@type": "Question", "name": "How do I check the remaining lease of my HDB block?", "acceptedAnswer": {"@type": "Answer", "text": "Open the block in GoSG Map: the card shows the month the lease ends and the years left, worked out from the remaining lease recorded in HDB's registered resale transactions on data.gov.sg. It's shown for the 9,700+ blocks with a resale since 2017. For your own flat, the official figure is in your HDB account on the HDB website."}}, {"@type": "Question", "name": "Which primary schools are within 1 km of my block?", "acceptedAnswer": {"@type": "Answer", "text": "The block card lists primary schools within 1 km and 1–2 km, measured in a straight line from the block. MOE's P1 registration uses SLA's measurement from the home address to the school boundary, so GoSG Map flags any school within about 100 m of the 1 km or 2 km line; check those on OneMap before you register."}}, {"@type": "Question", "name": "Where do I park when visiting an HDB block?", "acceptedAnswer": {"@type": "Answer", "text": "GoSG Map shows the HDB car parks that serve the block, nearest first, with type, free parking hours, night parking, height limit and live free lots from data.gov.sg when you're online."}}, {"@type": "Question", "name": "How do I tell a Grab driver or delivery rider where to drop off?", "acceptedAnswer": {"@type": "Answer", "text": "Open your block and tap Share: it sends the address, the nearest car park and MRT exit, and a pin that opens in Apple Maps or Google Maps. Stand at the right gate first to pin the exact spot."}}, {"@type": "Question", "name": "Does GoSG Map show lift lobbies and letter boxes?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lift lobby and letter-box positions aren't in any public data, so the app never guesses. You can add your own notes; they stay on your phone unless you choose to share them."}}, {"@type": "Question", "name": "Recent HDB resale prices for a block: where can I see them?", "acceptedAnswer": {"@type": "Answer", "text": "On the block card: the median price by flat type over the last 24 months, a monthly trend for the street and the latest registered sales, from HDB resale data on data.gov.sg. If the block has fewer than 3 sales, the street is used instead."}}, {"@type": "Question", "name": "Is GoSG Map an official HDB app?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's an independent app by Best Apps Club, not affiliated with HDB or any government agency. It uses government open data under the Singapore Open Data Licence, with attribution in the app."}}, {"@type": "Question", "name": "Is GoSG Map free? Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the block finder is free and works offline: blocks, search and directions are built in. Live car park lots, the weather and Look Around need internet. GoSG Map Plus is an optional subscription for delivery runs over 6 stops, unlimited downloaded areas and saved places, and GPX export."}}, {"@type": "Question", "name": "What happened to Lorong?", "acceptedAnswer": {"@type": "Answer", "text": "It's the same app, renamed GoSG Map in version 1.3 when the HDB block finder was added. Offline maps of Singapore and 60+ cities are still there."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Best Apps Club", "item": "https://gosgapps.com/"}, {"@type": "ListItem", "position": 2, "name": "GoSG Map", "item": "https://gosgapps.com/map/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://gosgapps.com/map/", "name": "GoSG Map – Find any HDB block by postal code in Singapore", "inLanguage": "en", "dateModified": "2026-12-03", "about": {"@id": "https://gosgapps.com/map/#app"}, "isPartOf": {"@type": "WebSite", "@id": "https://gosgapps.com/#site", "url": "https://gosgapps.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://gosgapps.com/#org", "name": "Best Apps Club", "url": "https://gosgapps.com/", "email": "bestappsclub@gmail.com", "sameAs": ["https://apps.apple.com/developer/id1632188995"]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-153BDPCC9N"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-153BDPCC9N',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="./"><img src="img/icon.jpg" alt="" width="30" height="30"> GoSG Map</a>
+  <nav><a href="#features">Features</a><a href="#glance">At a glance</a><a href="#faq">FAQ</a><a href="../">All apps</a>
+  <a class="get" href="https://apps.apple.com/sg/app/id6840488990?pt=127920570&amp;ct=gosg-map-page-nav">Get the app</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap grid2">
+  <div>
+    <p class="eyebrow">GoSG Map · HDB Block Finder</p>
+    <h1>Find the right HDB block,<br><em>not the one next to it.</em></h1>
+    <p class="lead">Type “Blk 406 AMK Ave 10” or just 560406. The map flies to that block, with every block number labelled across the estate, the car park that serves it, its live free lots and the nearest MRT exit.</p>
+    <div class="cta"><a class="badge" href="https://apps.apple.com/sg/app/id6840488990?pt=127920570&amp;ct=gosg-map-page-hero" aria-label="GoSG Map – Download on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.65.8-3.33.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.54zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><span class="note">Free · iPhone &amp; iPad · No account</span></div><p class="updated">Version 1.3 with these features is rolling out; the App Store may still show version 1.1 as Lorong: Offline Maps &amp; GPS.</p>
+    <div class="chips"><span>Every HDB block</span><span>Postal code search</span><span>Live car park lots</span><span>Drop-off pin</span></div>
+    <p class="summary" id="summary"><b>GoSG Map: HDB Block Finder</b> (formerly Lorong) is a free iPhone and iPad app by Best Apps Club that finds any HDB block in Singapore by block number and street or by its 6-digit postal code. Each block card shows the year built, remaining lease, recent registered resale prices, the HDB car parks that serve it with live free lots, the nearest bus stop and MRT exit, and primary schools within 1 km and 2 km. Data from data.gov.sg and OpenStreetMap; works offline. It is an independent app, not affiliated with HDB or any government agency.</p>
+    <p class="updated">Last updated: <time datetime="2026-12-03">2026-12-03</time></p>
+  </div>
+  <div class="phones"><img src="img/s6.jpg" alt="GoSG Map: the map of Singapore built into the app" width="720" height="1565"><img src="img/s4.jpg" alt="Searching the map in GoSG Map" width="720" height="1565"></div>
+</div></section>
+
+<section class="ops"><div class="wrap">
+  <b>For</b><span>Delivery riders</span><span>Grab &amp; taxi drivers</span><span>Visitors</span><span>New residents</span><span>Flat hunters</span>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <p class="eyebrow">Features</p><h2>The last 100 metres of an HDB estate, sorted</h2>
+  <div class="row"><div><p class="eyebrow">Search</p><h3>Type the block, or just the postal code.</h3><p>“Blk 123 Tampines St 11”, “123A rivervale”, “#05-12 blk 406 amk ave 10” or 560406 all work, including short forms like AMK, CCK and TPY. Zoom into any estate and every block number is printed on the map, in 3D.</p></div><img src="img/s4.jpg" alt="Search in GoSG Map" width="720" height="1565" loading="lazy"></div><div class="row flip"><div><p class="eyebrow">Block card</p><h3>Everything about the block, on one card.</h3><p>Address and postal code (tap to copy), year built, storeys and flats, remaining lease, recent registered resale prices, primary schools within 1 km and 1–2 km, and essentials nearby: hawker centre, supermarket, CHAS clinic, polyclinic and park, with walking minutes. Online, Look Around shows the street.</p></div><figure class="mock" aria-label="Example block card for Blk 406 Ang Mo Kio Ave 10">
+<p class="mq"><span>⌕</span> 560406</p>
+<p class="mt">Blk 406 Ang Mo Kio Ave 10</p>
+<p class="ms">Singapore 560406 · built 1978 · 12 storeys · 220 flats</p>
+<dl>
+<dt>Lease</dt><dd>Ends 2078 (lease from 1979)</dd>
+<dt>Car park</dt><dd>A39 surface, 100 m · live free lots when online</dd>
+<dt>MRT</dt><dd>Ang Mo Kio exit A, 930 m</dd>
+<dt>Primary schools ≤ 1 km</dt><dd>Townsville, Teck Ghee</dd>
+<dt>1–2 km</dt><dd>Jing Shan, CHIJ Our Lady of Good Counsel, Catholic High and 5 more</dd>
+</dl>
+<figcaption>Example from the app's bundled data.gov.sg open data (December 2026). School distances are straight-line from the block.</figcaption>
+</figure></div><div class="row"><div><p class="eyebrow">Parking &amp; drop-off</p><h3>Where to stop, and a pin to send.</h3><p>See the HDB car parks that serve the block (multi-storey or surface, free parking, night parking, height limit) with live free lots. Then share the address, car park and a pin that opens in Apple Maps or Google Maps, or stand at the right gate and pin the exact drop-off spot.</p></div><figure class="mock share" aria-label="Example drop-off message shared from GoSG Map">
+<p class="mt">Message to your rider or driver</p>
+<pre>Blk 406 Ang Mo Kio Avenue 10, Singapore 560406
+Car park: A39 (surface), 100 m from the block
+Nearest MRT: Ang Mo Kio exit A, 930 m
+Drop-off pin: https://maps.apple.com/?ll=…
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=…
+Shared from GoSG Map</pre>
+<figcaption>Your own notes (lift lobby, letter boxes) are added only if you choose to.</figcaption>
+</figure></div><div class="row flip"><div><p class="eyebrow">Delivery run</p><h3>Several drops? Get the best order.</h3><p>Add blocks or postal codes and tap Best order: the visiting order is worked out on your phone in a moment, then walk or drive stop to stop with voice guidance. Free for up to 6 stops.</p></div><img src="img/s5.jpg" alt="Turn-by-turn guidance between stops" width="720" height="1565" loading="lazy"></div><div class="row"><div><p class="eyebrow">Still a full offline map</p><h3>Works in Airplane Mode.</h3><p>Singapore is built in: blocks, search, walking and driving directions all work with no signal, in basements and lift lobbies. Download other cities before a trip abroad.</p></div><img src="img/s1.jpg" alt="Downloading cities for offline use" width="720" height="1565" loading="lazy"></div>
+</div></section>
+
+<section class="more-grid"><div class="wrap">
+  <h2>And places to go</h2>
+  <div class="grid4"><div class="f"><i>🌳</i><h3>Parks and playgrounds</h3><p>Parks, nature playgardens and playgrounds from NParks and OpenStreetMap.</p></div><div class="f"><i>🌧️</i><h3>Rain-aware ideas</h3><p>An idea card checks NEA's 2-hour forecast: rain nearby means indoor picks.</p></div><div class="f"><i>🍜</i><h3>Hawker centres</h3><p>Plus libraries, community clubs, sports centres and heritage sites.</p></div><div class="f"><i>📝</i><h3>Your own notes</h3><p>Lift lobby and letter-box notes, kept only on your phone.</p></div></div>
+</div></section>
+
+<section><div class="wrap narrow">
+  <p class="eyebrow">Privacy</p><h2>Your notes and location stay on your phone.</h2>
+  <p class="lead dark">No account, no ads, no tracking. Block data is built into the app; only live car park lots, the weather and Look Around use the internet, and none of them send your location to us. Notes are shared only when you tap Share.</p>
+</div></section>
+
+<section id="glance" class="more-grid"><div class="wrap">
+  <h2>At a glance</h2>
+  <dl class="glance"><dt>Developer</dt><dd>Best Apps Club (<a href="https://apps.apple.com/developer/id1632188995">App Store developer page</a>)</dd><dt>Price</dt><dd>Free · free, including the block finder; optional GoSG Map Plus subscription for delivery runs over 6 stops, unlimited downloaded areas and saved places, and GPX export</dd><dt>Devices</dt><dd>iPhone and iPad, iOS 17 or later</dd><dt>Languages</dt><dd>English</dd><dt>Coverage</dt><dd>13,221 HDB blocks with official positions and postal codes, 2,276 HDB car parks, 613 MRT/LRT exits, 177 primary schools</dd><dt>Data sources</dt><dd>HDB, LTA, MOE, MOH, NEA, NParks, NHB, STB, NLB, PA and SportSG datasets from <a href="https://data.gov.sg/">data.gov.sg</a>, under the <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence v1.0</a>; map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL)</dd><dt>Not affiliated</dt><dd>An independent app; not affiliated with HDB or any government agency</dd><dt>Limits</dt><dd>Lift lobbies and letter boxes aren't in any public data, so they're never drawn. P1 distances are straight-line estimates; resale prices are a monthly snapshot</dd><dt>Formerly</dt><dd>Lorong: Offline Maps &amp; GPS (same app, renamed in version 1.3)</dd><dt>Coming in 1.3</dt><dd>Some features above arrive in version 1.3; the App Store may still show version 1.1 under its earlier name (Lorong: Offline Maps &amp; GPS) until it is released</dd><dt>Current version</dt><dd>1.1 (2026-11-30)</dd><dt>Last updated</dt><dd>2026-12-03</dd></dl>
+</div></section>
+
+<section id="faq"><div class="wrap narrow">
+  <h2>Common questions</h2><details><summary>How do I find an HDB block by postal code?</summary><p>Every HDB block has its own 6-digit postal code. In GoSG Map, type it (for example 560406) and the map flies to that block and shows its number, address, car parks and nearest MRT exit. You can also type the block and street, like “Blk 406 AMK Ave 10”.</p></details><details><summary>How do I check the remaining lease of my HDB block?</summary><p>Open the block in GoSG Map: the card shows the month the lease ends and the years left, worked out from the remaining lease recorded in HDB's registered resale transactions on data.gov.sg. It's shown for the 9,700+ blocks with a resale since 2017. For your own flat, the official figure is in your HDB account on the HDB website.</p></details><details><summary>Which primary schools are within 1 km of my block?</summary><p>The block card lists primary schools within 1 km and 1–2 km, measured in a straight line from the block. MOE's P1 registration uses SLA's measurement from the home address to the school boundary, so GoSG Map flags any school within about 100 m of the 1 km or 2 km line; check those on OneMap before you register.</p></details><details><summary>Where do I park when visiting an HDB block?</summary><p>GoSG Map shows the HDB car parks that serve the block, nearest first, with type, free parking hours, night parking, height limit and live free lots from data.gov.sg when you're online.</p></details><details><summary>How do I tell a Grab driver or delivery rider where to drop off?</summary><p>Open your block and tap Share: it sends the address, the nearest car park and MRT exit, and a pin that opens in Apple Maps or Google Maps. Stand at the right gate first to pin the exact spot.</p></details><details><summary>Does GoSG Map show lift lobbies and letter boxes?</summary><p>No. Lift lobby and letter-box positions aren't in any public data, so the app never guesses. You can add your own notes; they stay on your phone unless you choose to share them.</p></details><details><summary>Recent HDB resale prices for a block: where can I see them?</summary><p>On the block card: the median price by flat type over the last 24 months, a monthly trend for the street and the latest registered sales, from HDB resale data on data.gov.sg. If the block has fewer than 3 sales, the street is used instead.</p></details><details><summary>Is GoSG Map an official HDB app?</summary><p>No. It's an independent app by Best Apps Club, not affiliated with HDB or any government agency. It uses government open data under the Singapore Open Data Licence, with attribution in the app.</p></details><details><summary>Is GoSG Map free? Does it work offline?</summary><p>Yes, the block finder is free and works offline: blocks, search and directions are built in. Live car park lots, the weather and Look Around need internet. GoSG Map Plus is an optional subscription for delivery runs over 6 stops, unlimited downloaded areas and saved places, and GPX export.</p></details><details><summary>What happened to Lorong?</summary><p>It's the same app, renamed GoSG Map in version 1.3 when the HDB block finder was added. Offline maps of Singapore and 60+ cities are still there.</p></details>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>More apps from Best Apps Club</h2><a href="../">All apps →</a></div>
+  <div class="cards"><a class="card" href="../bus/"><small>Singapore · Transport</small><b>GoSG Bus</b><span>Live arrival times for every bus stop in Singapore, from LTA data. Free, no ads.</span></a><a class="card" href="../neighbour/"><small>Singapore · Your town</small><b>GoSG Neighbour</b><span>Today in your HDB town: weather, PSI, hawker closures and MRT status, from official data.</span></a><a class="card" href="../explore/"><small>Singapore · Days out</small><b>GoSG Explore</b><span>Stamps at 37 places from the Zoo to Pulau Ubin, and snap-to-identify for animals and plants.</span></a><a class="card" href="../psle/"><small>Singapore · Education</small><b>PSLE Guide</b><span>Which secondary schools are safe, likely or a reach for a PSLE score. Free web tool.</span></a></div>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <img src="img/icon.jpg" alt="GoSG Map icon" class="bigicon" width="84" height="84"><h2>Find the block. Send the pin.</h2><a class="badge" href="https://apps.apple.com/sg/app/id6840488990?pt=127920570&amp;ct=gosg-map-page-bottom" aria-label="GoSG Map – Download on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.65.8-3.33.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.32-3.54zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+</div></section>
+</main>
+
+<footer><div class="wrap cols">
+  <div><b>GoSG Map</b><p>Find any HDB block in Singapore by Blk number or postal code. Not affiliated with HDB or any government agency.</p><p class="updated">Last updated: <time datetime="2026-12-03">2026-12-03</time></p></div>
+  <div><b>Product</b><a href="#features">Features</a><a href="#glance">At a glance</a><a href="#faq">FAQ</a><a href="https://apps.apple.com/sg/app/id6840488990?pt=127920570&amp;ct=gosg-map-page-footer">App Store</a></div>
+  <div><b>Help</b><a href="https://bestappsclub.github.io/application/lorong/support.html">Support</a><a href="mailto:bestappsclub@gmail.com">Contact</a><a href="../">All apps</a></div>
+  <div><b>Legal</b><a href="https://bestappsclub.github.io/application/lorong/privacy.html">Privacy policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></div>
+</div><div class="wrap fine">© 2026 Best Apps Club · Contains information from data.gov.sg under the Singapore Open Data Licence v1.0 · Map data © OpenStreetMap contributors</div></footer>
+</body>
+</html>

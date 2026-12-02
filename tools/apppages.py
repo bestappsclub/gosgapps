@@ -2,7 +2,7 @@
 """Build the per-app landing pages (/<slug>/index.html + og-card) from tools/apps_content.py.
 
 Usage:  python3 tools/apppages.py            # all apps
-        python3 tools/apppages.py mezo lorong
+        python3 tools/apppages.py mezo map
 
 Live facts (price, rating, version, languages) come from the iTunes lookup API at build time,
 so the page never claims a price or rating the App Store does not show.
@@ -96,7 +96,8 @@ def fetch_shots(a, f):
 
 def store_url(a, ct):
     region = f"{a['store']}/" if a.get("store") else ""
-    return f"https://apps.apple.com/{region}app/id{a['id']}?pt={PT}&amp;ct=web-{a['slug']}{('-' + ct) if ct else ''}"
+    base = a.get("ct_base") or f"web-{a['slug']}"
+    return f"https://apps.apple.com/{region}app/id{a['id']}?pt={PT}&amp;ct={base}{('-' + ct) if ct else ''}"
 
 
 def lang_list(codes, t, lang):
@@ -187,7 +188,7 @@ def build(a, f):
 
     app_ld = {
         "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": url + "#app",
-        "name": a["name"], "alternateName": f["store_name"],
+        "name": a["name"], "alternateName": a.get("alternate", f["store_name"]),
         "operatingSystem": f"iOS {f['minos']} or later", "applicationCategory": a["category"],
         "offers": {"@type": "Offer", "price": f"{f['price']:.2f}".rstrip("0").rstrip(".") if f["price"] else "0",
                    "priceCurrency": f["currency"]},
@@ -219,14 +220,20 @@ def build(a, f):
 
     rows = []
     for k, (eb, h3, p, img, alt) in enumerate(a["rows"]):
-        rows.append(f'<div class="row{" flip" if k % 2 else ""}"><div><p class="eyebrow">{eb}</p><h3>{h3}</h3><p>{p}</p></div>'
-                    f'<img src="img/{img}" alt="{esc(alt)}" width="720" height="1565" loading="lazy"></div>')
+        # img is a screenshot file name, or {"html": ...} for an HTML illustration (e.g. an example card)
+        media = (f'<img src="img/{img}" alt="{esc(alt)}" width="720" height="1565" loading="lazy">' if isinstance(img, str)
+                 else img["html"])
+        rows.append(f'<div class="row{" flip" if k % 2 else ""}"><div><p class="eyebrow">{eb}</p><h3>{h3}</h3><p>{p}</p></div>{media}</div>')
     cards = "".join(f'<div class="f"><i>{e}</i><h3>{h}</h3><p>{p}</p></div>' for e, h, p in a["cards"])
     faq = "".join(f"<details><summary>{q}</summary><p>{ans}</p></details>" for q, ans in a["faq"])
     glance = [(t["dev"], f'Best Apps Club (<a href="{DEV_URL}">App Store developer page</a>)' if lang == "en" else f'Best Apps Club（<a href="{DEV_URL}">App Store 开发者页面</a>）'),
               (t["price"], price_txt + (f" · {price_note}" if price_note else "")),
               (t["devices"], devices_full), (t["langs"], langs)]
     glance += a.get("facts", [])
+    # Page describes a version still in review: say so until the App Store shows it.
+    pending = a.get("min_version") and tuple(map(int, f["version"].split("."))) < tuple(map(int, a["min_version"].split(".")))
+    if pending:
+        glance.append(("Coming in " + a["min_version"], f'Some features above arrive in version {a["min_version"]}; the App Store may still show version {f["version"]} under its earlier name ({esc(f["store_name"])}) until it is released'))
     glance += [(t["version"], f'{f["version"]}' + (f" ({f['released']})" if f["released"] else ""))]
     if rating_txt:
         glance.append((t["rating"], rating_txt))
@@ -247,6 +254,7 @@ def build(a, f):
     hl = "zh-Hans" if lang == "zh" else "en"
     title = a["title"]
     upd = f'{t["updated"]}: <time datetime="{TODAY}">{TODAY}</time>'
+    pending_note = (f'<p class="updated">Version {a["min_version"]} with these features is rolling out; the App Store may still show version {f["version"]} as {esc(f["store_name"])}.</p>' if pending else "")
 
     out = f"""<!doctype html>
 <html lang="{hl}">
@@ -308,7 +316,7 @@ body{{background:var(--bg)}}
     <p class="eyebrow">{a['eyebrow']}</p>
     <h1>{a['h1']}</h1>
     <p class="lead">{a['lead']}</p>
-    <div class="cta">{badge('hero')}<span class="note">{a['cta_note']}</span></div>
+    <div class="cta">{badge('hero')}<span class="note">{a['cta_note']}</span></div>{pending_note}
     <div class="chips">{chips}</div>
     <p class="summary" id="summary">{a['summary']}</p>
     <p class="updated">{upd}</p>

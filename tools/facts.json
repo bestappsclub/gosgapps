@@ -26,8 +26,8 @@
   "store_name": "24 Math Master",
   "version": "1.2"
  },
- "lorong": {
-  "currency": "USD",
+ "map": {
+  "currency": "SGD",
   "fprice": "Free",
   "langs": [
    "EN"

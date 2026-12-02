@@ -17,11 +17,12 @@ EXISTING = {
     "psle": dict(name="PSLE Guide", kicker="Singapore · Education", blurb="Which secondary schools are safe, likely or a reach for a PSLE score. Free web tool."),
     "oldground": dict(name="Oldground", kicker="Travel · Audio guide", blurb="Drop a pin anywhere and hear the history that happened right there."),
     "lookoo": dict(name="Lookoo", kicker="Kids · Languages", blurb="Kids point the camera at things and hear their names in 7 languages."),
+    "neighbour": dict(name="GoSG Neighbour", kicker="Singapore · Your town", blurb="Today in your HDB town: weather, PSI, hawker closures and MRT status, from official data."),
     "pocketgb": dict(name="PocketGB", kicker="Utilities · Storage", blurb="Free iPhone storage cleaner for similar photos, screenshots and big videos."),
 }
 
 # Newsfold, Prank ScareBox and MovieBox are deliberately not listed on gosgapps.com (user decision 2026-12-03).
-ORDER = ["wannianli", "videoflow", "mezo", "passportphoto", "upword", "lorong",
+ORDER = ["wannianli", "videoflow", "mezo", "passportphoto", "upword", "map",
          "spotlens", "notebuddy", "tapewell", "phonics", "24math"]
 
 APPS = {}
@@ -270,51 +271,97 @@ APPS["upword"] = dict(
     og_title="Upword\nThe Bible, verse by verse", og_sub="KJV · WEB · 和合本 · Offline audio\nFree for iPhone",
 )
 
-# ---------------------------------------------------------------- Lorong
-APPS["lorong"] = dict(
-    slug="lorong", id=6840488990, store=None, name="Lorong", legal="lorong", has_terms=False,
-    category="TravelApplication", kicker="Singapore · Offline maps", blurb="Offline maps and directions; Singapore built in, with postal and bus stop codes.",
-    theme=theme("#1f6f96", bg="#ffffff", soft="#e8f2f6", ink="#10202a", muted="#52636d", line="#d7e7ee", shadow="rgba(10,60,90,.16)"),
-    title="Lorong – Offline map of Singapore & 60+ cities, with GPS",
-    desc="Offline map for iPhone: Singapore built in, 60+ cities to download, offline search with SG postal and bus stop codes, turn-by-turn directions.",
-    eyebrow="Offline maps &amp; GPS",
-    h1="A map that works<br><em>when your signal doesn't.</em>",
-    lead="Download a city before you go. Streets, places, search and walking and driving directions all work in Airplane Mode, underground, on hikes and abroad. Singapore is built in.",
+# ---------------------------------------------------------------- GoSG Map (formerly Lorong)
+# Page at /map/; /lorong/ is a redirect page because App Store Connect's marketing URL still points there.
+# The example block card uses real values from the app's bundled open data (sg-blocks.json, built 2026-12-02).
+_MAP_CARD = """<figure class="mock" aria-label="Example block card for Blk 406 Ang Mo Kio Ave 10">
+<p class="mq"><span>⌕</span> 560406</p>
+<p class="mt">Blk 406 Ang Mo Kio Ave 10</p>
+<p class="ms">Singapore 560406 · built 1978 · 12 storeys · 220 flats</p>
+<dl>
+<dt>Lease</dt><dd>Ends 2078 (lease from 1979)</dd>
+<dt>Car park</dt><dd>A39 surface, 100 m · live free lots when online</dd>
+<dt>MRT</dt><dd>Ang Mo Kio exit A, 930 m</dd>
+<dt>Primary schools ≤ 1 km</dt><dd>Townsville, Teck Ghee</dd>
+<dt>1–2 km</dt><dd>Jing Shan, CHIJ Our Lady of Good Counsel, Catholic High and 5 more</dd>
+</dl>
+<figcaption>Example from the app's bundled data.gov.sg open data (December 2026). School distances are straight-line from the block.</figcaption>
+</figure>"""
+_MAP_SHARE = """<figure class="mock share" aria-label="Example drop-off message shared from GoSG Map">
+<p class="mt">Message to your rider or driver</p>
+<pre>Blk 406 Ang Mo Kio Avenue 10, Singapore 560406
+Car park: A39 (surface), 100 m from the block
+Nearest MRT: Ang Mo Kio exit A, 930 m
+Drop-off pin: https://maps.apple.com/?ll=…
+Google Maps: https://www.google.com/maps/search/?api=1&amp;query=…
+Shared from GoSG Map</pre>
+<figcaption>Your own notes (lift lobby, letter boxes) are added only if you choose to.</figcaption>
+</figure>"""
+_DGS = '<a href="https://data.gov.sg/">data.gov.sg</a>'
+_SODL = '<a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence v1.0</a>'
+APPS["map"] = dict(
+    slug="map", id=6840488990, store="sg", ct_base="gosg-map-page", name="GoSG Map", legal="lorong", has_terms=False,
+    alternate=["GoSG Map: HDB Block Finder", "Lorong: Offline Maps & GPS"], min_version="1.3",
+    category="NavigationApplication", kicker="Singapore · HDB blocks", blurb="Find any HDB block by Blk number or postal code: car parks with live lots, lease, resale prices and schools nearby.",
+    theme=theme("#2f7a1b", bg="#ffffff", soft="#eef6ea", ink="#122012", muted="#55654f", line="#dbe8d5", shadow="rgba(30,70,20,.14)"),
+    title="GoSG Map – Find any HDB block by postal code in Singapore",
+    desc="Type a Blk number or postal code and land on the right HDB block: car parks with live lots, remaining lease, resale prices, schools within 1 km. Free.",
+    eyebrow="GoSG Map · HDB Block Finder",
+    h1="Find the right HDB block,<br><em>not the one next to it.</em>",
+    lead="Type “Blk 406 AMK Ave 10” or just 560406. The map flies to that block, with every block number labelled across the estate, the car park that serves it, its live free lots and the nearest MRT exit.",
     cta_note="Free · iPhone &amp; iPad · No account",
-    chips=["Singapore built in", "60+ cities", "Turn-by-turn offline", "No ads"],
-    summary="<b>Lorong: Offline Maps &amp; GPS</b> is a free iPhone and iPad map app by Best Apps Club that works without mobile data: Singapore is built in, 60+ cities or any area can be downloaded, and search and walking and driving directions with voice guidance work offline. Map data from OpenStreetMap. Free covers Singapore plus 3 areas; Lorong Plus adds unlimited areas.",
-    hero=["s6.jpg", "s5.jpg"], hero_alt=["Lorong offline map of Singapore", "Offline turn-by-turn directions"],
-    ops=["Works offline", "Singapore built in", "Postal codes", "Bus stop codes", "OpenStreetMap"],
-    features_eyebrow="Features", features_h2="Download once. Navigate anywhere.",
+    chips=["Every HDB block", "Postal code search", "Live car park lots", "Drop-off pin"],
+    summary="<b>GoSG Map: HDB Block Finder</b> (formerly Lorong) is a free iPhone and iPad app by Best Apps Club that finds any HDB block in Singapore by block number and street or by its 6-digit postal code. Each block card shows the year built, remaining lease, recent registered resale prices, the HDB car parks that serve it with live free lots, the nearest bus stop and MRT exit, and primary schools within 1 km and 2 km. Data from data.gov.sg and OpenStreetMap; works offline. It is an independent app, not affiliated with HDB or any government agency.",
+    hero=["s6.jpg", "s4.jpg"], hero_alt=["GoSG Map: the map of Singapore built into the app", "Searching the map in GoSG Map"],
+    ops=["For", "Delivery riders", "Grab &amp; taxi drivers", "Visitors", "New residents", "Flat hunters"],
+    features_eyebrow="Features", features_h2="The last 100 metres of an HDB estate, sorted",
     rows=[
-        ("Singapore", "Ready from the first launch.", "The whole of Singapore is built in, including search by postal code and bus stop code, so it works on day one with no download.", "s6.jpg", "Lorong map of Singapore"),
-        ("60+ cities", "Pick a city, or draw your own area.", "Download from 60+ popular cities, or exactly the area on your screen, before a trip or a hike.", "s1.jpg", "Choosing cities to download for offline use"),
-        ("Offline search", "Places, roads and addresses.", "Search every area you've downloaded with no signal. Online, you can also search Apple Maps for anywhere.", "s4.jpg", "Offline search results"),
-        ("Directions", "Turn-by-turn, no data needed.", "Walking and driving directions with voice guidance and automatic rerouting, all offline.", "s5.jpg", "Turn-by-turn navigation offline"),
-        ("Satellite", "Satellite and Hybrid when online.", "Switch to Apple's satellite or hybrid imagery when you have internet. The standard map works offline.", "s3.jpg", "Satellite map view"),
+        ("Search", "Type the block, or just the postal code.", "“Blk 123 Tampines St 11”, “123A rivervale”, “#05-12 blk 406 amk ave 10” or 560406 all work, including short forms like AMK, CCK and TPY. Zoom into any estate and every block number is printed on the map, in 3D.", "s4.jpg", "Search in GoSG Map"),
+        ("Block card", "Everything about the block, on one card.", "Address and postal code (tap to copy), year built, storeys and flats, remaining lease, recent registered resale prices, primary schools within 1 km and 1–2 km, and essentials nearby: hawker centre, supermarket, CHAS clinic, polyclinic and park, with walking minutes. Online, Look Around shows the street.", {"html": _MAP_CARD}, "Example block card"),
+        ("Parking &amp; drop-off", "Where to stop, and a pin to send.", "See the HDB car parks that serve the block (multi-storey or surface, free parking, night parking, height limit) with live free lots. Then share the address, car park and a pin that opens in Apple Maps or Google Maps, or stand at the right gate and pin the exact drop-off spot.", {"html": _MAP_SHARE}, "Example drop-off message"),
+        ("Delivery run", "Several drops? Get the best order.", "Add blocks or postal codes and tap Best order: the visiting order is worked out on your phone in a moment, then walk or drive stop to stop with voice guidance. Free for up to 6 stops.", "s5.jpg", "Turn-by-turn guidance between stops"),
+        ("Still a full offline map", "Works in Airplane Mode.", "Singapore is built in: blocks, search, walking and driving directions all work with no signal, in basements and lift lobbies. Download other cities before a trip abroad.", "s1.jpg", "Downloading cities for offline use"),
     ],
+    cards_h2="And places to go",
     cards=[
-        ("✈️", "Abroad without roaming", "Keep data off and still find your way."),
-        ("🚇", "Underground", "Works in MRT tunnels and basements."),
-        ("⭐", "Saved places", "Keep your places; 30 free, unlimited with Plus."),
-        ("🌙", "Light and dark map", "A clean, map-first design."),
+        ("🌳", "Parks and playgrounds", "Parks, nature playgardens and playgrounds from NParks and OpenStreetMap."),
+        ("🌧️", "Rain-aware ideas", "An idea card checks NEA's 2-hour forecast: rain nearby means indoor picks."),
+        ("🍜", "Hawker centres", "Plus libraries, community clubs, sports centres and heritage sites."),
+        ("📝", "Your own notes", "Lift lobby and letter-box notes, kept only on your phone."),
     ],
-    privacy=("Your location never leaves your phone.", "No account, no ads, no tracking. Lorong works out your position and routes on the phone."),
-    price_note="free with Singapore + 3 areas and 30 saved places; optional Lorong Plus subscription for unlimited areas and GPX export",
-    facts=[("Map data", "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors; tiles by OpenFreeMap / OpenMapTiles"), ("Limits", "No live traffic, transit times, opening hours or reviews; satellite needs internet")],
+    privacy=("Your notes and location stay on your phone.", "No account, no ads, no tracking. Block data is built into the app; only live car park lots, the weather and Look Around use the internet, and none of them send your location to us. Notes are shared only when you tap Share."),
+    price_note="free, including the block finder; optional GoSG Map Plus subscription for delivery runs over 6 stops, unlimited downloaded areas and saved places, and GPX export",
+    facts=[
+        ("Coverage", "13,221 HDB blocks with official positions and postal codes, 2,276 HDB car parks, 613 MRT/LRT exits, 177 primary schools"),
+        ("Data sources", f"HDB, LTA, MOE, MOH, NEA, NParks, NHB, STB, NLB, PA and SportSG datasets from {_DGS}, under the {_SODL}; map data © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors (ODbL)"),
+        ("Not affiliated", "An independent app; not affiliated with HDB or any government agency"),
+        ("Limits", "Lift lobbies and letter boxes aren't in any public data, so they're never drawn. P1 distances are straight-line estimates; resale prices are a monthly snapshot"),
+        ("Formerly", "Lorong: Offline Maps &amp; GPS (same app, renamed in version 1.3)"),
+    ],
     faq=[
-        ("Is there an offline map of Singapore for iPhone?", "Yes. Lorong has Singapore built in from the first launch, with offline search by place, road, postal code and bus stop code, and offline walking and driving directions."),
-        ("How do I use maps without data when travelling?", "Before the trip, open Lorong and download the city (60+ to choose from) or the area on screen. Then search and directions work in Airplane Mode."),
-        ("Can Lorong do turn-by-turn navigation offline?", "Yes, for walking and driving, with voice guidance and automatic rerouting."),
-        ("What can't an offline map do?", "No live traffic or tolls, no bus or train arrival times, no opening hours or reviews. A downloaded area keeps the data from the day you downloaded it. For live bus times in Singapore use <a href=\"../bus/\">GoSG Bus</a>."),
-        ("Is Lorong free?", "Yes: Singapore plus 3 downloaded areas and 30 saved places are free. Lorong Plus adds unlimited areas, unlimited saved places and GPX export."),
-        ("Where does the map data come from?", "OpenStreetMap contributors, with tiles from OpenFreeMap / OpenMapTiles."),
+        ("How do I find an HDB block by postal code?", "Every HDB block has its own 6-digit postal code. In GoSG Map, type it (for example 560406) and the map flies to that block and shows its number, address, car parks and nearest MRT exit. You can also type the block and street, like “Blk 406 AMK Ave 10”."),
+        ("How do I check the remaining lease of my HDB block?", "Open the block in GoSG Map: the card shows the month the lease ends and the years left, worked out from the remaining lease recorded in HDB's registered resale transactions on data.gov.sg. It's shown for the 9,700+ blocks with a resale since 2017. For your own flat, the official figure is in your HDB account on the HDB website."),
+        ("Which primary schools are within 1 km of my block?", "The block card lists primary schools within 1 km and 1–2 km, measured in a straight line from the block. MOE's P1 registration uses SLA's measurement from the home address to the school boundary, so GoSG Map flags any school within about 100 m of the 1 km or 2 km line; check those on OneMap before you register."),
+        ("Where do I park when visiting an HDB block?", "GoSG Map shows the HDB car parks that serve the block, nearest first, with type, free parking hours, night parking, height limit and live free lots from data.gov.sg when you're online."),
+        ("How do I tell a Grab driver or delivery rider where to drop off?", "Open your block and tap Share: it sends the address, the nearest car park and MRT exit, and a pin that opens in Apple Maps or Google Maps. Stand at the right gate first to pin the exact spot."),
+        ("Does GoSG Map show lift lobbies and letter boxes?", "No. Lift lobby and letter-box positions aren't in any public data, so the app never guesses. You can add your own notes; they stay on your phone unless you choose to share them."),
+        ("Recent HDB resale prices for a block: where can I see them?", "On the block card: the median price by flat type over the last 24 months, a monthly trend for the street and the latest registered sales, from HDB resale data on data.gov.sg. If the block has fewer than 3 sales, the street is used instead."),
+        ("Is GoSG Map an official HDB app?", "No. It's an independent app by Best Apps Club, not affiliated with HDB or any government agency. It uses government open data under the Singapore Open Data Licence, with attribution in the app."),
+        ("Is GoSG Map free? Does it work offline?", "Yes, the block finder is free and works offline: blocks, search and directions are built in. Live car park lots, the weather and Look Around need internet. GoSG Map Plus is an optional subscription for delivery runs over 6 stops, unlimited downloaded areas and saved places, and GPX export."),
+        ("What happened to Lorong?", "It's the same app, renamed GoSG Map in version 1.3 when the HDB block finder was added. Offline maps of Singapore and 60+ cities are still there."),
     ],
-    related=["bus", "explore", "oldground"],
-    final="Download the map. Leave the signal behind.",
-    footer="Offline maps and GPS for Singapore and 60+ cities. Map data © OpenStreetMap contributors.",
-    credit="Map data © OpenStreetMap contributors",
-    og_title="Lorong\nOffline maps & GPS", og_sub="Singapore built in · 60+ cities\nFree for iPhone",
+    related=["bus", "neighbour", "explore", "psle"],
+    final="Find the block. Send the pin.",
+    footer="Find any HDB block in Singapore by Blk number or postal code. Not affiliated with HDB or any government agency.",
+    credit="Contains information from data.gov.sg under the Singapore Open Data Licence v1.0 · Map data © OpenStreetMap contributors",
+    css=(".mock{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 14px;max-width:340px;width:100%;justify-self:center;font-size:14px}"
+         ".row.flip .mock{order:-1}.mock .mq{background:var(--surface2);border-radius:12px;padding:8px 12px;color:var(--muted);margin-bottom:12px}"
+         ".mock .mq span{margin-right:6px}.mock .mt{font-weight:700;font-size:17px;color:var(--text)}.mock .ms{color:var(--muted);margin:2px 0 10px;font-size:13px}"
+         ".mock dl{border-top:1px solid var(--line);padding-top:6px}.mock dt{font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-top:8px}.mock dd{color:var(--muted)}"
+         ".mock pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--surface2);border-radius:12px;padding:12px;margin-top:10px;color:var(--text)}"
+         ".mock figcaption{font-size:12px;color:var(--muted);margin-top:10px}.row .mock p{font-size:inherit;max-width:none}.row:has(.mock){grid-template-columns:1fr 320px}.row.flip:has(.mock){grid-template-columns:320px 1fr}"
+         "@media (max-width:880px){.row .mock{order:0!important}}"),
+    og_title="GoSG Map\nHDB Block Finder", og_sub="Blk number or postal code · car parks\nlease · schools · Free for iPhone",
 )
 
 # ---------------------------------------------------------------- Spotlens

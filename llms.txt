@@ -1,6 +1,6 @@
 # GoSG apps by Best Apps Club
 
-> gosgapps.com is the home of the apps made by Best Apps Club, an independent developer in Singapore: the GoSG apps for Singapore (live bus arrival times, days out, public and school holidays, PSLE school choices, offline maps) and everyday iPhone apps (Chinese lunar calendar, measuring tools, voice notes, voice recorder, Bible, phonics, maths game and more). Each app page has an 'In short' summary, a facts list with price, platforms, languages and data sources, and an FAQ. Prices and ratings on each page are taken from the App Store on the 'Last updated' date.
+> gosgapps.com is the home of the apps made by Best Apps Club, an independent developer in Singapore: the GoSG apps for Singapore (live bus arrival times, days out, public and school holidays, PSLE school choices, an HDB block finder) and everyday iPhone apps (Chinese lunar calendar, measuring tools, voice notes, voice recorder, Bible, phonics, maths game and more). Each app page has an 'In short' summary, a facts list with price, platforms, languages and data sources, and an FAQ. Prices and ratings on each page are taken from the App Store on the 'Last updated' date.
 
 Contact: bestappsclub@gmail.com. App Store developer page: https://apps.apple.com/developer/id1632188995
 
@@ -11,7 +11,7 @@ Contact: bestappsclub@gmail.com. App Store developer page: https://apps.apple.co
 - [GoSG Explore](https://gosgapps.com/explore/): Family days out in Singapore: stamps at 37 places from Singapore Zoo to Pulau Ubin, snap-to-identify animals and plants. Free to start, iPhone.
 - [GoSG Holiday](https://gosgapps.com/holiday/): Singapore public holidays (MOM) and MOE school holidays for 2026–2027 with countdown, long weekends and add-to-calendar. Free web page and iPhone app.
 - [PSLE Guide](https://gosgapps.com/psle/): Free web tool: enter a child's four PSLE ALs to see which Singapore secondary schools are safe, likely or a reach, with every school's cut-off point. English and Chinese.
-- [Lorong](https://gosgapps.com/lorong/): Lorong: Offline Maps & GPS is a free iPhone and iPad map app by Best Apps Club that works without mobile data: Singapore is built in, 60+ cities or any area can be downloaded, and search and walking and driving directions with voice guidance work offline. Map data from OpenStreetMap. Free covers Singapore plus 3 areas; Lorong Plus adds unlimited areas.
+- [GoSG Map](https://gosgapps.com/map/): GoSG Map: HDB Block Finder (formerly Lorong) is a free iPhone and iPad app that finds any HDB block in Singapore by block number and street or by 6-digit postal code. Block card: year built, remaining lease, recent registered resale prices, the HDB car parks that serve it with live free lots, nearest bus stop and MRT exit, primary schools within 1 km and 2 km, nearby essentials, and a shareable drop-off pin for Grab drivers and delivery riders. Also a delivery-run planner, places to go (rain-aware) and offline maps. Data from data.gov.sg (Singapore Open Data Licence) and OpenStreetMap. Not affiliated with HDB or any government agency.
 - [GoSG for ChatGPT](https://gosgapps.com/chatgpt/): ChatGPT app for live Singapore bus times, bus stops and public/school holidays.
 
 ## Other apps
