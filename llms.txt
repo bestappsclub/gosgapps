@@ -37,6 +37,7 @@ Contact: bestappsclub@gmail.com. App Store developer page: https://apps.apple.co
 
 - [Singapore bus guides](https://gosgapps.com/bus/guides/): how to check bus times, the last bus, Causeway cameras, widgets.
 - [Live bus times](https://gosgapps.com/bus/bus-times.html): search any Singapore bus stop for live arrivals in the browser.
+- [3D bus map](https://gosgapps.com/bus/live/): a 3D map of Singapore with simulated buses moving along every real bus route; plays in the browser.
 - [Days-out guides](https://gosgapps.com/explore/guides/): Singapore Zoo vs Night Safari, rainy days with kids, Pulau Ubin, free places for families.
 - [Long weekends 2027](https://gosgapps.com/holiday/long-weekends-2027.html) and [school holidays 2027](https://gosgapps.com/holiday/school-holidays-2027.html).
 

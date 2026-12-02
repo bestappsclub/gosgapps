@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Every Singapore bus in 3D – GoSG Bus live map demo</title>
+<meta name="description" content="Fly over Singapore in 3D and watch 5,000 buses move along 600+ real bus routes. Tap any stop for arrival times. Runs in your browser, no install.">
+<link rel="canonical" href="https://gosgapps.com/bus/live/">
+<meta name="apple-itunes-app" content="app-id=6758246086">
+<meta name="theme-color" content="#232838">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GoSG Bus">
+<meta property="og:url" content="https://gosgapps.com/bus/live/">
+<meta property="og:locale" content="en_SG">
+<meta property="og:title" content="Every Singapore bus in 3D">
+<meta property="og:description" content="Fly over the island and watch 5,000 buses move along the real routes. Tap a stop for arrival times. Plays in your browser.">
+<meta property="og:image" content="https://gosgapps.com/bus/live/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Every Singapore bus in 3D">
+<meta name="twitter:description" content="Fly over the island and watch 5,000 buses move along the real routes. Plays in your browser.">
+<meta name="twitter:image" content="https://gosgapps.com/bus/live/og.jpg">
+<link rel="icon" href="../img/icon.jpg">
+<link rel="preconnect" href="https://tiles.openfreemap.org">
+<link rel="preload" href="data/routes.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="live.css">
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js" } }</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Every Singapore bus in 3D – GoSG Bus live map demo","url":"https://gosgapps.com/bus/live/","description":"A 3D map of Singapore with simulated buses moving along every real bus route. Made by Best Apps Club, the makers of GoSG Bus.","isPartOf":{"@id":"https://gosgapps.com/#org"},"about":{"@type":"SoftwareApplication","name":"GoSG Bus","operatingSystem":"iOS","applicationCategory":"TravelApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"SGD"},"url":"https://gosgapps.com/bus/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Best Apps Club","item":"https://gosgapps.com/"},{"@type":"ListItem","position":2,"name":"GoSG Bus","item":"https://gosgapps.com/bus/"},{"@type":"ListItem","position":3,"name":"3D live map","item":"https://gosgapps.com/bus/live/"}]}}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-153BDPCC9N"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-153BDPCC9N',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<div id="map" aria-label="3D map of Singapore with moving buses"></div>
+<div id="veil"><div><img src="../img/icon.jpg" alt="" width="64" height="64"><p>Loading 5,000 buses…</p></div></div>
+
+<header class="top panel">
+  <a class="brand" href="../"><img src="../img/icon.jpg" alt="" width="28" height="28"><span><b>GoSG Bus</b> <em>3D</em></span></a>
+  <div class="seg" role="group" aria-label="Look">
+    <button data-theme-btn="evening">Evening</button><button data-theme-btn="day">Day</button><button data-theme-btn="night">Night</button>
+  </div>
+  <div class="search">
+    <input id="search" type="search" placeholder="Bus number or stop, e.g. 190, Orchard" autocomplete="off" aria-label="Search bus or stop">
+    <ul id="results"></ul>
+  </div>
+  <div class="tools">
+    <button id="replay">Replay flyover</button><button id="ride">Ride a bus</button>
+    <span id="speed" hidden></span>
+  </div>
+</header>
+
+<section id="card" class="panel" hidden></section>
+
+<footer class="cta panel">
+  <a class="get" href="https://apps.apple.com/sg/app/id6758246086?ct=threads-live" data-cta="bar">
+    <img src="../img/icon.jpg" alt="" width="40" height="40">
+    <span><b>Get GoSG Bus — free</b><small>Live arrivals · no ads · no subscription</small></span>
+  </a>
+  <p class="fine"><span id="count"></span> · Buses here are <b>simulated</b> on real LTA routes; the app shows live LTA times. <a href="../">About GoSG Bus</a></p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
