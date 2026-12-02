@@ -1,0 +1,111 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Best Apps Club//GoSG Holiday//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Singapore school holidays 2027 (JC & MI)
+X-WR-TIMEZONE:Asia/Singapore
+BEGIN:VEVENT
+UID:sch-j-2027-02-09-school-off-in-lieu-chinese-new-year@gosgapps.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:School off-in-lieu (Chinese New Year)
+DESCRIPTION:MOE JC/MI holiday. Source: https://www.moe.gov.sg/news/press-r
+ eleases/20260714-school-terms-and-holidays-for-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-j-2027-03-13-march-holidays@gosgapps.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270322
+SUMMARY:March holidays
+DESCRIPTION:MOE JC/MI holiday. Source: https://www.moe.gov.sg/news/press-r
+ eleases/20260714-school-terms-and-holidays-for-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-j-2027-05-03-school-off-in-lieu-labour-day@gosgapps.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:School off-in-lieu (Labour Day)
+DESCRIPTION:MOE JC/MI holiday. Source: https://www.moe.gov.sg/news/press-r
+ eleases/20260714-school-terms-and-holidays-for-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-j-2027-05-29-june-holidays@gosgapps.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270628
+SUMMARY:June holidays
+DESCRIPTION:MOE JC/MI holiday. Source: https://www.moe.gov.sg/news/press-r
+ eleases/20260714-school-terms-and-holidays-for-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-j-2027-07-05-youth-day-school-holiday-youth-day-is-sun-4-jul@gosga
+ pps.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:Youth Day school holiday (Youth Day is Sun 4 Jul)
+DESCRIPTION:MOE JC/MI holiday. Source: https://www.moe.gov.sg/news/press-r
+ eleases/20260714-school-terms-and-holidays-for-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-j-2027-08-10-day-after-national-day@gosgapps.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
+SUMMARY:Day after National Day
+DESCRIPTION:MOE JC/MI holiday. Source: https://www.moe.gov.sg/news/press-r
+ eleases/20260714-school-terms-and-holidays-for-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-j-2027-09-03-teachers-day@gosgapps.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:Teachers' Day
+DESCRIPTION:MOE JC/MI holiday. Source: https://www.moe.gov.sg/news/press-r
+ eleases/20260714-school-terms-and-holidays-for-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-j-2027-09-04-september-holidays@gosgapps.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270913
+SUMMARY:September holidays
+DESCRIPTION:MOE JC/MI holiday. Source: https://www.moe.gov.sg/news/press-r
+ eleases/20260714-school-terms-and-holidays-for-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-j-2027-11-27-year-end-holidays-jc1-mi1-mi2-jc2-and-mi3-after-a-lev
+ els-end@gosgapps.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20280101
+SUMMARY:Year-end holidays (JC1\, MI1\, MI2\; JC2 and MI3 after A-Levels en
+ d)
+DESCRIPTION:MOE JC/MI holiday. Source: https://www.moe.gov.sg/news/press-r
+ eleases/20260714-school-terms-and-holidays-for-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sch-j-2027-12-27-school-off-in-lieu-christmas@gosgapps.com
+DTSTAMP:20261203T000000Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
+SUMMARY:School off-in-lieu (Christmas)
+DESCRIPTION:MOE JC/MI holiday. Source: https://www.moe.gov.sg/news/press-r
+ eleases/20260714-school-terms-and-holidays-for-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

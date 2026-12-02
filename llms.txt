@@ -39,7 +39,9 @@ Contact: bestappsclub@gmail.com. App Store developer page: https://apps.apple.co
 - [Live bus times](https://gosgapps.com/bus/bus-times.html): search any Singapore bus stop for live arrivals in the browser.
 - [3D bus map](https://gosgapps.com/bus/live/): a 3D map of Singapore with simulated buses moving along every real bus route; plays in the browser.
 - [Days-out guides](https://gosgapps.com/explore/guides/): Singapore Zoo vs Night Safari, rainy days with kids, Pulau Ubin, free places for families.
+- [Singapore public holidays 2027](https://gosgapps.com/holiday/2027/): all 11 public holidays from MOM (announced 18 Jun 2026), which fall on weekends, the 5 long weekends, a computed leave planner (1 to 5 days of leave), MOE 2027 school terms for primary, secondary and JC/MI, and .ics calendar files.
 - [Long weekends 2027](https://gosgapps.com/holiday/long-weekends-2027.html) and [school holidays 2027](https://gosgapps.com/holiday/school-holidays-2027.html).
+- [2027年万年历](https://gosgapps.com/wannianli/2027/)（中文）：2027年丁未羊年，春节2月6日；中国大陆2027年放假安排（国务院办公厅通知）、传统节日、二十四节气时间。[2027年黄道吉日一览表](https://gosgapps.com/wannianli/2027/jiri/)：结婚、搬家入宅、开业、出行吉日，按月分页（/wannianli/2027/jiri/2027-01/ 至 2027-12/），按传统黄历推算，仅供民俗参考。[2027年生肖](https://gosgapps.com/wannianli/2027/shengxiao/)：属羊出生年份与年龄对照。
 
 ## Optional
 
