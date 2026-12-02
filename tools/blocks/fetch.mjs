@@ -55,9 +55,11 @@ const keys = new Set(st.blocks.map((b) => b[0].toLowerCase() + "|" + streetKey(b
 const mi = (ym) => { const [y, m] = ym.split("-").map(Number); return y * 12 + m - 1; };
 const latest = rows.reduce((m, r) => (/^\d{4}-\d\d$/.test(r.month) ? Math.max(m, mi(r.month)) : m), 0);
 const nowMI = mi(new Date().toISOString().slice(0, 7));
+const ymOf = (x) => `${Math.floor(x / 12)}-${String((x % 12) + 1).padStart(2, "0")}`;
+console.log(`downloaded ${(text.length / 1048576).toFixed(1)} MB, ${rows.length} rows, months ${rows[0]?.month} → ${ymOf(latest)} (today ${ymOf(nowMI)})`);
 const problems = [];
 if (rows.length < 200000) problems.push(`only ${rows.length} rows`);
-if (nowMI - latest > 3) problems.push(`latest month ${latest} is stale`);
+if (nowMI - latest > 3) problems.push(`latest month ${ymOf(latest)} is more than 3 months old`);
 for (const c of ["month", "flat_type", "block", "street_name", "storey_range", "floor_area_sqm", "lease_commence_date", "remaining_lease", "resale_price"]) {
   if (!(c in (rows[0] || {}))) problems.push(`missing column ${c}`);
 }
