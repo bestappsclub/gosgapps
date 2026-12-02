@@ -1,0 +1,44 @@
+# GoSG apps by Best Apps Club
+
+> gosgapps.com is the home of the apps made by Best Apps Club, an independent developer in Singapore: the GoSG apps for Singapore (live bus arrival times, days out, public and school holidays, PSLE school choices, offline maps) and everyday iPhone apps (Chinese lunar calendar, measuring tools, voice notes, voice recorder, Bible, phonics, maths game and more). Each app page has an 'In short' summary, a facts list with price, platforms, languages and data sources, and an FAQ. Prices and ratings on each page are taken from the App Store on the 'Last updated' date.
+
+Contact: bestappsclub@gmail.com. App Store developer page: https://apps.apple.com/developer/id1632188995
+
+## Singapore apps
+
+- [GoSG Bus](https://gosgapps.com/bus/): Live arrival times for every bus stop in Singapore from official LTA DataMall data; widgets, leave-now alerts, Apple Watch. Free, no ads. iPhone, iPad; Android beta.
+- [GoSG Explore](https://gosgapps.com/explore/): Family days out in Singapore: stamps at 37 places from Singapore Zoo to Pulau Ubin, snap-to-identify animals and plants. Free to start, iPhone.
+- [GoSG Holiday](https://gosgapps.com/holiday/): Singapore public holidays (MOM) and MOE school holidays for 2026–2027 with countdown, long weekends and add-to-calendar. Free web page and iPhone app.
+- [PSLE Guide](https://gosgapps.com/psle/): Free web tool: enter a child's four PSLE ALs to see which Singapore secondary schools are safe, likely or a reach, with every school's cut-off point. English and Chinese.
+- [Lorong](https://gosgapps.com/lorong/): Lorong: Offline Maps & GPS is a free iPhone and iPad map app by Best Apps Club that works without mobile data: Singapore is built in, 60+ cities or any area can be downloaded, and search and walking and driving directions with voice guidance work offline. Map data from OpenStreetMap. Free covers Singapore plus 3 areas; Lorong Plus adds unlimited areas.
+- [GoSG for ChatGPT](https://gosgapps.com/chatgpt/): ChatGPT app for live Singapore bus times, bus stops and public/school holidays.
+
+## Other apps
+
+- [Oldground](https://gosgapps.com/oldground/): Audio history guide: drop a pin anywhere and hear what happened there, from Wikipedia and Wikidata, in 17 languages. Free to start, iPhone; Android beta.
+- [Lookoo](https://gosgapps.com/lookoo/): Kids point the camera at objects and hear their names in 7 languages. 3 snaps free; Pro subscription. iPhone.
+- [PocketGB](https://gosgapps.com/pocketgb/): Free iPhone storage cleaner for similar photos, blurry shots, screenshots and big videos; on-device, no subscription.
+- [万年历 (Calendar & Lunar)](https://gosgapps.com/wannianli/): 万年历（App Store 名称 Calendar & Lunar · 万年历）是 Best Apps Club 开发的免费 iPhone / iPad 日历 App，适合同时过公历和农历的家庭：农历阳历对照、黄历宜忌、节气、中国大陆和新加坡等地的公众假期、家人农历生日提醒和天气。无广告，无需账号。
+- [Video Flow](https://gosgapps.com/videoflow/): Video Flow is a free iPhone and iPad browser for the video websites you already use, made by Best Apps Club. It blocks ads and trackers on video pages and adds Picture in Picture, background audio, AirPlay, a sleep timer and tabs that remember your place. No account; history stays on your phone. A small ad on the start page can be removed with an optional subscription.
+- [MovieBox](https://gosgapps.com/moviebox/): MovieBox: Movie & TV Tracker is a free iPhone and iPad app by Best Apps Club that helps you decide what to watch: where each title streams in your country, a watchlist with release-day and new-episode reminders, trailers, cast and ratings for millions of titles, and AI picks. It is a tracker, not a streaming service: it doesn't play movies.
+- [Mezo](https://gosgapps.com/mezo/): Mezo: Tape Measure & Ruler is a paid iPhone and iPad app by Best Apps Club with 35 measuring tools: AR tape measure and room area, on-screen ruler, bubble level, compass, height of trees and buildings, sound and light meters, and a paint, tile and wallpaper calculator. One price on the App Store; readings stay on the phone. Measurements are approximate.
+- [Prank ScareBox](https://gosgapps.com/scarebox/): Prank ScareBox: Bugs & Sounds is a paid iPhone and iPad prank app by Best Apps Club with three harmless scare scenes (Bug Swarm, Cracked Screen, Spider Drop), a GOTCHA! reveal card and a 12-sound prank board. One price, no ads, no in-app purchases, works offline and collects nothing. It never changes the phone's real screen, settings or files.
+- [PassportPic](https://gosgapps.com/passportphoto/): PassportPic (Passport Photo ID IC Maker) is a free iPhone and iPad app by Best Apps Club for passport, IC and visa photos. It removes the background on the phone, sizes the photo to the country standard (Singapore passport and IC 35x45 mm, US 2x2 inch, China, India, ICAO and more), checks head size and background, and makes 4x6 inch print sheets. Photos are never uploaded.
+- [Upword](https://gosgapps.com/upword/): Upword: Bible Verse by Verse is a free iPhone and iPad Bible app by Best Apps Club that shows Scripture one verse per screen, with daily verses, a study page, offline audio and offline search. Translations: KJV, World English Bible, Chinese Union Version (Simplified and Traditional), Reina-Valera 1909 and Martin 1744. The whole Bible is free; an optional Pro adds unlimited AI study.
+- [Spotlens](https://gosgapps.com/spotlens/): Spotlens: Identify Anything is an iPhone app by Best Apps Club that identifies plants, flowers, trees, insects, animals, mushrooms, coins, trading cards, antiques and everyday objects from one photo, with names, an honest confidence level, key facts, care and safety notes. 3 free scans a day with no account; Spotlens Pro removes the daily limit.
+- [Newsfold](https://gosgapps.com/newsfold/): Newsfold (on the App Store as AI RSS lite) is a free RSS and Atom reader for iPhone and iPad by Best Apps Club. Add any feed or search popular sources, read in a clean reader view and save articles for later. No account, no ads and no subscriptions; everything is stored on your device.
+- [NoteBuddy](https://gosgapps.com/notebuddy/): NoteBuddy: Voice to Text Notes is an iPhone app by Best Apps Club that turns speech into organised notes: transcription runs on the iPhone, then you get a summary, action items and tags. Notes made on your iPhone are free and unlimited with no time limit; NoteBuddy Pro adds 3 hours of cloud AI notes a day plus photo and link notes. No account needed.
+- [Tapewell](https://gosgapps.com/tapewell/): Tapewell: Voice Recorder is a free iPhone and iPad voice recorder by Best Apps Club. Recording is unlimited and crash-safe: audio is written as you record, so a crash, dead battery or force-quit still leaves a playable file. Free includes background recording, bookmarks, trim, search and M4A sharing; Tapewell Pro adds on-device transcripts, volume boost and WAV export. No ads, no account, no network requests.
+- [Phonics Explorer](https://gosgapps.com/phonics/): Phonics Explorer: Learn to Read is an iPhone and iPad phonics app by Best Apps Club for children in K1, K2 and P1. Each day it builds a 5-minute lesson from the child's progress: one new sound, review, word building and one sentence, plus 21 decodable stories with read-along. Groups 1 and 2 are free forever; a one-time Full Unlock opens groups 3 to 7. No ads, no account.
+- [24 Math Master](https://gosgapps.com/24math/): 24 Math Master is a free iPhone and iPad version of the classic 24 game by Best Apps Club: combine four numbers with +, −, × and ÷ to make exactly 24, using each number once. 500+ handcrafted puzzles across 5 levels, Practice, Timed and Challenge modes, hints and undo. Works offline, no account. For ages 6 and up.
+
+## Guides and data pages
+
+- [Singapore bus guides](https://gosgapps.com/bus/guides/): how to check bus times, the last bus, Causeway cameras, widgets.
+- [Live bus times](https://gosgapps.com/bus/bus-times.html): search any Singapore bus stop for live arrivals in the browser.
+- [Days-out guides](https://gosgapps.com/explore/guides/): Singapore Zoo vs Night Safari, rainy days with kids, Pulau Ubin, free places for families.
+- [Long weekends 2027](https://gosgapps.com/holiday/long-weekends-2027.html) and [school holidays 2027](https://gosgapps.com/holiday/school-holidays-2027.html).
+
+## Optional
+
+- [Sitemap](https://gosgapps.com/sitemap.xml)

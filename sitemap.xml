@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://gosgapps.com/</loc><lastmod>2026-11-26</lastmod><priority>1.0</priority></url>
-  <url><loc>https://gosgapps.com/bus/</loc><lastmod>2026-11-26</lastmod><priority>0.9</priority></url>
-  <url><loc>https://gosgapps.com/explore/</loc><lastmod>2026-11-26</lastmod><priority>0.9</priority></url>
-  <url><loc>https://gosgapps.com/holiday/</loc><lastmod>2026-11-26</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority></url>
+  <url><loc>https://gosgapps.com/bus/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/explore/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/holiday/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://gosgapps.com/bus/bus-times.html</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://gosgapps.com/bus/guides/</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://gosgapps.com/bus/guides/best-sg-bus-app.html</loc><lastmod>2026-11-26</lastmod><priority>0.6</priority></url>
@@ -26,10 +26,24 @@
   <url><loc>https://gosgapps.com/explore/guides/free-places-singapore-families.html</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
   <url><loc>https://gosgapps.com/holiday/long-weekends-2027.html</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://gosgapps.com/holiday/school-holidays-2027.html</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://gosgapps.com/chatgpt/</loc><lastmod>2026-11-26</lastmod><priority>0.5</priority></url>
-  <url><loc>https://gosgapps.com/oldground/</loc><lastmod>2026-11-27</lastmod><priority>0.9</priority></url>
-  <url><loc>https://gosgapps.com/lookoo/</loc><lastmod>2026-11-27</lastmod><priority>0.9</priority></url>
-  <url><loc>https://gosgapps.com/pocketgb/</loc><lastmod>2026-11-27</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/chatgpt/</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
+  <url><loc>https://gosgapps.com/oldground/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/lookoo/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/pocketgb/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/wannianli/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/videoflow/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/moviebox/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/mezo/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/scarebox/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/passportphoto/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/upword/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/lorong/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/spotlens/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/newsfold/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/notebuddy/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/tapewell/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/phonics/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://gosgapps.com/24math/</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <!-- psle:start -->
   <url><loc>https://gosgapps.com/psle/</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://gosgapps.com/psle/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gosgapps.com/psle/zh/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://gosgapps.com/psle/"/></url>
   <url><loc>https://gosgapps.com/psle/schools/</loc><lastmod>2026-11-29</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://gosgapps.com/psle/schools/"/><xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gosgapps.com/psle/zh/schools/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://gosgapps.com/psle/schools/"/></url>

@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Rebuild the homepage app grid (Singapore apps / Other apps) and its JSON-LD graph.
+
+Hand-written cards for the older pages stay in index.html; cards for the generated pages
+(tools/apps_content.py) are rebuilt here. Run after tools/apppages.py.
+"""
+import json, os, re, sys
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from apps_content import APPS  # noqa: E402
+
+SITE = "https://gosgapps.com"
+DEV_URL = "https://apps.apple.com/developer/id1632188995"
+LEGAL = "https://bestappsclub.github.io/application/"
+TODAY = date.today().isoformat()
+
+SG = ["bus", "explore", "holiday", "psle", "lorong", "lessonreel"]
+OTHER = ["wannianli", "oldground", "videoflow", "moviebox", "mezo", "notebuddy", "tapewell", "spotlens",
+         "passportphoto", "upword", "phonics", "24math", "lookoo", "pocketgb", "wayglobe", "scarebox", "newsfold"]
+
+# Live on the App Store since 2026-12 (lookup returns it), no landing page yet.
+LESSONREEL = """    <article class="app">
+      <a href="https://apps.apple.com/sg/app/id6840586079?ct=gosg-home&amp;pt=127920570" aria-label="Lessonreel on the App Store"><img src="lessonreel/icon.jpg" alt="Lessonreel icon" width="72" height="72" loading="lazy"></a>
+      <div>
+        <h2><a href="https://apps.apple.com/sg/app/id6840586079?ct=gosg-home&amp;pt=127920570">Lessonreel</a></h2>
+        <p>Learn a Chinese idiom (成语) or a science idea in 60 seconds: short animated lessons in Chinese and English, each ending with a one-question quiz. For primary and secondary students. Free, no ads, no account.</p>
+        <div class="links">
+          <a class="get" href="https://apps.apple.com/sg/app/id6840586079?ct=gosg-home&amp;pt=127920570">Get on the App Store</a>
+        </div>
+      </div>
+    </article>"""
+
+
+def store(a):
+    region = f"{a['store']}/" if a.get("store") else ""
+    return f"https://apps.apple.com/{region}app/id{a['id']}?ct=gosg-home&amp;pt=127920570"
+
+
+def card(a):
+    s = a["slug"]
+    name = a["name"] if a.get("lang") != "zh" else "万年历 Calendar &amp; Lunar"
+    blurb = a["blurb"] if a.get("lang") != "zh" else "农历阳历对照、黄历宜忌、节气、家人农历生日提醒和天气。A free Chinese lunar calendar with family birthday reminders."
+    legal = LEGAL + a["legal"] + "/"
+    return f"""    <article class="app">
+      <a href="{s}/" aria-label="{name}"><img src="{s}/img/icon.jpg" alt="{name} icon" width="72" height="72" loading="lazy"></a>
+      <div>
+        <h2><a href="{s}/">{name}</a></h2>
+        <p>{blurb}</p>
+        <div class="links">
+          <a class="get" href="{store(a)}">Get on the App Store</a>
+          <a href="{s}/">More</a>
+          <a href="{legal}support.html">Support</a>
+          <a href="{legal}privacy.html">Privacy</a>
+        </div>
+      </div>
+    </article>"""
+
+
+def main():
+    p = os.path.join(ROOT, "index.html")
+    html = open(p).read()
+    m = re.search(r'  <main class="apps">\n(.*?)\n  </main>', html, re.S)
+    body = m.group(1)
+    old = {}
+    for art in re.findall(r"    <article class=\"app\">.*?</article>", body, re.S):
+        if "bus/img/icon" in art: old["bus"] = art
+        elif "explore/img/icon" in art: old["explore"] = art
+        elif "holiday/img/icon" in art: old["holiday"] = art
+        elif "psle/icon" in art: old["psle"] = art
+        elif "oldground/img/icon" in art: old["oldground"] = art
+        elif "wayglobe/icon" in art: old["wayglobe"] = art
+        elif "lookoo/img/icon" in art: old["lookoo"] = art
+        elif "pocketgb/img/icon" in art: old["pocketgb"] = art
+        elif "lessonreel/icon" in art: old["lessonreel"] = art
+        elif 'data-gen' in art: pass
+    old["lessonreel"] = LESSONREEL
+
+    def get(s):
+        return card(APPS[s]).replace('<article class="app">', '<article class="app" data-gen>', 1) if s in APPS else old[s]
+
+    new_body = ('    <h2 class="group" id="singapore">Singapore apps</h2>\n' + "\n".join(get(s) for s in SG) +
+                '\n    <h2 class="group" id="more">Other apps</h2>\n' + "\n".join(get(s) for s in OTHER))
+    html = html[:m.start(1)] + new_body + html[m.end(1):]
+
+    # JSON-LD graph
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    g = json.loads(m.group(1))
+    graph = [x for x in g["@graph"] if x.get("@type") in ("Organization", "WebSite") or x.get("name") not in
+             [APPS[s]["name"] for s in APPS] + ["Lessonreel"]]
+    for x in graph:
+        if x.get("@type") == "Organization":
+            x["name"] = "Best Apps Club"
+            x["alternateName"] = "GoSG"
+            sa = x.setdefault("sameAs", [])
+            if DEV_URL not in sa:
+                sa.insert(0, DEV_URL)
+        if x.get("@type") == "WebSite":
+            x["name"] = "GoSG apps by Best Apps Club"
+        if x.get("name") == "Wayglobe":
+            x["url"] = "https://bestappsclub.github.io/wayglobe/"
+    graph.append({"@type": "MobileApplication", "name": "Lessonreel", "operatingSystem": "iOS",
+                  "applicationCategory": "EducationalApplication", "url": "https://apps.apple.com/sg/app/id6840586079",
+                  "downloadUrl": "https://apps.apple.com/sg/app/id6840586079",
+                  "description": "One-minute animated lessons on Chinese idioms and science for students, in Chinese and English, each ending with a quick-check question.",
+                  "image": f"{SITE}/lessonreel/icon.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SGD"},
+                  "publisher": {"@id": f"{SITE}/#org"}})
+    facts = json.load(open(os.path.join(ROOT, "tools", "facts.json")))
+    for s in SG + OTHER:
+        if s in APPS:
+            f = facts[s]
+            a = APPS[s]
+            region = f"{a['store']}/" if a.get("store") else ""
+            graph.append({"@type": "MobileApplication", "@id": f"{SITE}/{s}/#app", "name": a["name"], "operatingSystem": "iOS",
+                          "applicationCategory": a["category"], "url": f"{SITE}/{s}/",
+                          "downloadUrl": f"https://apps.apple.com/{region}app/id{a['id']}",
+                          "description": re.sub(r"<[^>]+>", "", a["blurb"]), "image": f"{SITE}/{s}/img/og-card.jpg",
+                          "offers": {"@type": "Offer", "price": str(f["price"]) if f["price"] else "0", "priceCurrency": f["currency"]},
+                          **({"aggregateRating": {"@type": "AggregateRating", "ratingValue": round(f["rating"], 1), "ratingCount": f["rcount"]}} if f["rcount"] else {}),
+                          "publisher": {"@id": f"{SITE}/#org"}})
+    g["@graph"] = graph
+    html = html[:m.start(1)] + json.dumps(g, ensure_ascii=False) + html[m.end(1):]
+
+    if ".group{" not in html:
+        html = html.replace("</style>", ".group{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin:18px 0 0}\n</style>", 1)
+    open(p, "w").write(html)
+    print("home: %d SG + %d other cards" % (len(SG), len(OTHER)))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,56 @@
+{
+ "bus": {
+  "currency": "SGD",
+  "minos": "17.0",
+  "price": 0.0,
+  "rating": 5,
+  "rcount": 10,
+  "store_name": "GoSG: SG Bus Timing & Arrival",
+  "version": "2.3"
+ },
+ "explore": {
+  "currency": "SGD",
+  "minos": "26.0",
+  "price": 0.0,
+  "rating": 5,
+  "rcount": 1,
+  "store_name": "GoSG Explore: Zoo & Gardens",
+  "version": "1.2"
+ },
+ "holiday": {
+  "currency": "SGD",
+  "minos": "17.0",
+  "price": 0.0,
+  "rating": 5,
+  "rcount": 1,
+  "store_name": "GoSG: Holiday",
+  "version": "1.0"
+ },
+ "lookoo": {
+  "currency": "USD",
+  "minos": "17.0",
+  "price": 0.0,
+  "rating": 5,
+  "rcount": 1,
+  "store_name": "Lookoo",
+  "version": "1.4"
+ },
+ "oldground": {
+  "currency": "USD",
+  "minos": "18.0",
+  "price": 0.0,
+  "rating": 0,
+  "rcount": 0,
+  "store_name": "Oldground: History Near You",
+  "version": "2.1"
+ },
+ "pocketgb": {
+  "currency": "USD",
+  "minos": "17.0",
+  "price": 0.0,
+  "rating": 5,
+  "rcount": 4,
+  "store_name": "PocketGB: Storage Cleaner",
+  "version": "1.8"
+ }
+}
