@@ -44,10 +44,20 @@
   }
 
   // First/last bus: "service|dir|wdFirst|wdLast|satFirst|satLast|sunFirst|sunLast", times HHMM.
+  // One Firestore read per hours_XX document per page load (it changes at most daily); the live
+  // refresh every 20 s only calls getbusarrivals. (It used to re-read this document every refresh.)
+  const hoursDocs = new Map();
+  function hoursDoc(prefix) {
+    if (!hoursDocs.has(prefix)) {
+      hoursDocs.set(prefix, fetch(HOURS + prefix).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .catch((e) => { hoursDocs.delete(prefix); throw e; }));
+    }
+    return hoursDocs.get(prefix);
+  }
   async function hours(code) {
     try {
-      const r = await fetch(HOURS + code.slice(0, 2));
-      const rows = (await r.json()).fields?.h?.mapValue?.fields?.[code]?.arrayValue?.values || [];
+      const doc = await hoursDoc(code.slice(0, 2));
+      const rows = doc.fields?.h?.mapValue?.fields?.[code]?.arrayValue?.values || [];
       const day = new Date(Date.now() + 8 * 3600e3).getUTCDay();           // Singapore time
       const col = day === 0 ? 6 : day === 6 ? 4 : 2;
       const out = {};
