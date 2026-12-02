@@ -169,7 +169,7 @@ def build(a, f):
     t = T[lang]
     slug = a["slug"]
     url = f"{SITE}/{slug}/"
-    legal = LEGAL + a["legal"] + "/"
+    legal = a.get("legal_url") or LEGAL + a["legal"] + "/"  # GoSG apps: gosgapps.com/<slug>/ (shared/gosg-brand)
     terms = legal + "terms.html" if a.get("has_terms") else APPLE_EULA
     th = a["theme"]
     if f["price"] == 0:

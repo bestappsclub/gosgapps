@@ -300,7 +300,7 @@ Shared from GoSG Map</pre>
 _DGS = '<a href="https://data.gov.sg/">data.gov.sg</a>'
 _SODL = '<a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence v1.0</a>'
 APPS["map"] = dict(
-    slug="map", id=6840488990, store="sg", ct_base="gosg-map-page", name="GoSG Map", legal="lorong", has_terms=False,
+    slug="map", id=6840488990, store="sg", ct_base="gosg-map-page", name="GoSG Map", legal="lorong", legal_url="https://gosgapps.com/map/", has_terms=True,
     alternate=["GoSG Map: HDB Block Finder", "Lorong: Offline Maps & GPS"], min_version="1.3",
     category="NavigationApplication", kicker="Singapore · HDB blocks", blurb="Find any HDB block by Blk number or postal code: car parks with live lots, lease, resale prices and schools nearby.",
     theme=theme("#2f7a1b", bg="#ffffff", soft="#eef6ea", ink="#122012", muted="#55654f", line="#dbe8d5", shadow="rgba(30,70,20,.14)"),

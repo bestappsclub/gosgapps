@@ -20,7 +20,27 @@ TODAY = date.today().isoformat()
 EXCLUDED = ["MovieBox", "Prank ScareBox", "Newsfold"]
 RENAMED = ["Lorong"]  # old JSON-LD names of apps whose page moved (Lorong -> GoSG Map at /map/)
 
-SG = ["bus", "neighbour", "explore", "holiday", "psle", "map", "lessonreel"]
+SG = ["bus", "map", "explore", "holiday", "neighbour", "psle", "lessonreel"]
+
+# GoSG family (shared/gosg-brand in ExploreMeApp): same card for all five, family order Bus, Map, Explore,
+# Holiday, Neighbour; h2 = home-screen name, kicker = the store name's keyword phrase; Support/Privacy on gosgapps.com.
+GOSG = {
+    "bus": dict(name="GoSG Bus", id="6758246086", kicker="SG Bus Timing &amp; Arrival",
+                blurb="Live bus arrivals for every stop in Singapore from LTA data, the MRT map with station exits, leave-now alerts, widgets and Apple Watch.",
+                extra=[("bus/bus-times.html", "Live bus times on the web")]),
+    "map": dict(name="GoSG Map", id="6840488990", kicker="HDB Block Finder",
+                blurb="Find any HDB block by Blk number or postal code: the car parks that serve it with live free lots, remaining lease, resale prices and schools within 1 km. Works offline.",
+                extra=[]),
+    "explore": dict(name="GoSG Explore", id="6837199347", kicker="SG Attractions",
+                    blurb="Collect a stamp at 37 places around Singapore, from the Zoo and Gardens by the Bay to Pulau Ubin. Snap an animal or plant to find out what it is, then replay your day on a map.",
+                    extra=[("explore/guides/", "Days-out guides")]),
+    "holiday": dict(name="GoSG Holiday", id="6839470526", kicker="SG Public &amp; School Holidays",
+                    blurb="Singapore public holidays and MOE school holidays for 2026 and 2027, with a countdown, long weekends, reminders and home-screen widgets.",
+                    extra=[("holiday/2027/", "2027 holidays"), ("holiday/long-weekends-2027.html", "Long weekends 2027")]),
+    "neighbour": dict(name="GoSG Neighbour", id="6836602787", kicker="HDB Town Today",
+                      blurb="Today in your HDB town: weather, PSI, hawker centre closures, dengue clusters and MRT status near you, from official data. Then ask your neighbours, anonymously.",
+                      extra=[("neighbour/#towns", "27 towns today")]),
+}
 OTHER = ["wannianli", "oldground", "videoflow", "mezo", "notebuddy", "tapewell", "spotlens",
          "passportphoto", "upword", "phonics", "24math", "lookoo", "pocketgb", "wayglobe"]
 
@@ -36,6 +56,33 @@ LESSONREEL = """    <article class="app">
       </div>
     </article>"""
 
+
+
+def gosg_card(slug):
+    a = GOSG[slug]
+    if slug == "neighbour":
+        cfg = json.load(open(os.path.join(ROOT, "tools", "neighbour", "config.json")))
+        live = cfg.get("live")
+    else:
+        live = True
+    store_url = f"https://apps.apple.com/sg/app/id{a['id']}?ct=gosg-home&amp;pt=127920570"
+    get = (f'<a class="get" href="{store_url}">Get on the App Store</a>' if live
+           else '<span class="get" aria-disabled="true">Coming soon to the App Store</span>')
+    extra = "".join(f'\n          <a href="{h}">{t}</a>' for h, t in a["extra"])
+    return f"""    <article class="app" data-gosg="{slug}">
+      <a href="{slug}/" aria-label="{a['name']}"><img src="{slug}/img/icon.jpg" alt="{a['name']} icon" width="72" height="72" loading="lazy"></a>
+      <div>
+        <h2><a href="{slug}/">{a['name']}</a></h2>
+        <p class="kicker">{a['kicker']}</p>
+        <p>{a['blurb']}</p>
+        <div class="links">
+          {get}
+          <a href="{slug}/">More</a>{extra}
+          <a href="{slug}/support.html">Support</a>
+          <a href="{slug}/privacy.html">Privacy</a>
+        </div>
+      </div>
+    </article>"""
 
 
 def neighbour_card():
@@ -102,6 +149,8 @@ def main():
     old["neighbour"] = neighbour_card()
 
     def get(s):
+        if s in GOSG:
+            return gosg_card(s)
         return card(APPS[s]).replace('<article class="app">', '<article class="app" data-gen>', 1) if s in APPS else old[s]
 
     new_body = ('    <h2 class="group" id="singapore">Singapore apps</h2>\n' + "\n".join(get(s) for s in SG) +
@@ -146,6 +195,8 @@ def main():
     g["@graph"] = graph
     html = html[:m.start(1)] + json.dumps(g, ensure_ascii=False) + html[m.end(1):]
 
+    if ".kicker{" not in html:
+        html = html.replace("</style>", ".app p.kicker{margin:-2px 0 6px;font-size:14px;font-weight:600;color:var(--deep)}\n</style>", 1)
     if ".group{" not in html:
         html = html.replace("</style>", ".group{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin:18px 0 0}\n</style>", 1)
     open(p, "w").write(html)
