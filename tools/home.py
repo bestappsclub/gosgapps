@@ -16,9 +16,12 @@ DEV_URL = "https://apps.apple.com/developer/id1632188995"
 LEGAL = "https://bestappsclub.github.io/application/"
 TODAY = date.today().isoformat()
 
+# Not listed on gosgapps.com (user decision 2026-12-03); also dropped from the JSON-LD graph.
+EXCLUDED = ["MovieBox", "Prank ScareBox", "Newsfold"]
+
 SG = ["bus", "neighbour", "explore", "holiday", "psle", "lorong", "lessonreel"]
-OTHER = ["wannianli", "oldground", "videoflow", "moviebox", "mezo", "notebuddy", "tapewell", "spotlens",
-         "passportphoto", "upword", "phonics", "24math", "lookoo", "pocketgb", "wayglobe", "scarebox", "newsfold"]
+OTHER = ["wannianli", "oldground", "videoflow", "mezo", "notebuddy", "tapewell", "spotlens",
+         "passportphoto", "upword", "phonics", "24math", "lookoo", "pocketgb", "wayglobe"]
 
 # Live on the App Store since 2026-12 (lookup returns it), no landing page yet.
 LESSONREEL = """    <article class="app">
@@ -108,7 +111,7 @@ def main():
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     g = json.loads(m.group(1))
     graph = [x for x in g["@graph"] if x.get("@type") in ("Organization", "WebSite") or x.get("name") not in
-             [APPS[s]["name"] for s in APPS] + ["Lessonreel"]]
+             [APPS[s]["name"] for s in APPS] + ["Lessonreel"] + EXCLUDED]
     for x in graph:
         if x.get("@type") == "Organization":
             x["name"] = "Best Apps Club"

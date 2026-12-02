@@ -70,41 +70,6 @@
   "store_name": "Mezo: Tape Measure & Ruler",
   "version": "1.7"
  },
- "moviebox": {
-  "currency": "USD",
-  "fprice": "Free",
-  "langs": [
-   "DE",
-   "EN",
-   "ES",
-   "FR",
-   "JA",
-   "KO",
-   "PT",
-   "ZH"
-  ],
-  "minos": "17.0",
-  "price": 0.0,
-  "rating": 0,
-  "rcount": 0,
-  "released": "2026-11-27",
-  "store_name": "MovieBox: Movie & TV Tracker",
-  "version": "1.3"
- },
- "newsfold": {
-  "currency": "USD",
-  "fprice": "Free",
-  "langs": [
-   "EN"
-  ],
-  "minos": "17.0",
-  "price": 0.0,
-  "rating": 0,
-  "rcount": 0,
-  "released": "2026-11-11",
-  "store_name": "AI RSS lite",
-  "version": "1.1"
- },
  "notebuddy": {
   "currency": "USD",
   "fprice": "Free",
@@ -162,20 +127,6 @@
   "released": "2026-12-01",
   "store_name": "Phonics Explorer Learn to Read",
   "version": "2.0"
- },
- "scarebox": {
-  "currency": "USD",
-  "fprice": "$9.99",
-  "langs": [
-   "EN"
-  ],
-  "minos": "17.0",
-  "price": 9.99,
-  "rating": 3,
-  "rcount": 1,
-  "released": "2026-12-01",
-  "store_name": "Prank ScareBox: Bugs & Sounds",
-  "version": "1.2"
  },
  "spotlens": {
   "currency": "USD",

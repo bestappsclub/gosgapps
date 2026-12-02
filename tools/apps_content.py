@@ -20,8 +20,9 @@ EXISTING = {
     "pocketgb": dict(name="PocketGB", kicker="Utilities · Storage", blurb="Free iPhone storage cleaner for similar photos, screenshots and big videos."),
 }
 
-ORDER = ["wannianli", "videoflow", "moviebox", "mezo", "scarebox", "passportphoto", "upword", "lorong",
-         "spotlens", "newsfold", "notebuddy", "tapewell", "phonics", "24math"]
+# Newsfold, Prank ScareBox and MovieBox are deliberately not listed on gosgapps.com (user decision 2026-12-03).
+ORDER = ["wannianli", "videoflow", "mezo", "passportphoto", "upword", "lorong",
+         "spotlens", "notebuddy", "tapewell", "phonics", "24math"]
 
 APPS = {}
 
@@ -126,56 +127,10 @@ APPS["videoflow"] = dict(
         ("Do I need an account?", "No. There is no sign-up, and your history and lists stay on your iPhone."),
         ("Which languages does it support?", "English plus 19 more, including Arabic, Chinese, Hindi, Indonesian, Japanese, Spanish, Thai and Vietnamese."),
     ],
-    related=["moviebox", "newsfold", "pocketgb"],
+    related=["mezo", "tapewell", "pocketgb"],
     final="Watch more. See less clutter.",
     footer="A calm, private browser for the video sites you already use. Video Flow is not affiliated with any video site.",
     og_title="Video Flow\nWatch without the clutter", og_sub="Shields · Picture in Picture · Background audio\nFree for iPhone and iPad",
-)
-
-# ---------------------------------------------------------------- MovieBox
-APPS["moviebox"] = dict(
-    slug="moviebox", id=6761518397, store="us", name="MovieBox", legal="movieBox", has_terms=True,
-    category="EntertainmentApplication", kicker="Entertainment · Tracker", blurb="Where every movie and show streams, a watchlist with release reminders, and AI picks.",
-    theme=theme("#c2185b", bg="#ffffff", soft="#fbeef4", ink="#1a1022", muted="#5f5368", line="#f1dfe8", shadow="rgba(90,20,70,.16)"),
-    title="MovieBox – Movie & TV tracker: where to watch, watchlist",
-    desc="See where every movie and TV show streams in your country, keep a watchlist and get release-day reminders. Free movie and TV tracker for iPhone.",
-    eyebrow="Movie &amp; TV show tracker",
-    h1="What to watch,<br><em>and where to watch it.</em>",
-    lead="See where every movie and show streams in your country, save titles to your watchlist, and get a reminder on release day and when new episodes come out.",
-    cta_note="Free · iPhone &amp; iPad · US App Store",
-    chips=["Where to watch", "Watchlist", "Release reminders", "Ask AI"],
-    summary="<b>MovieBox: Movie &amp; TV Tracker</b> is a free iPhone and iPad app by Best Apps Club that helps you decide what to watch: where each title streams in your country, a watchlist with release-day and new-episode reminders, trailers, cast and ratings for millions of titles, and AI picks. It is a tracker, not a streaming service: it doesn't play movies.",
-    hero=["s1.jpg", "s2.jpg"], hero_alt=["MovieBox home with trending movies and shows", "Where to watch: streaming services for a title"],
-    ops=["Millions of titles", "TMDB", "JustWatch", "Trailers", "Cast", "Ratings"],
-    features_eyebrow="Features", features_h2="Decide faster. Never miss a release.",
-    rows=[
-        ("Discover", "What's new on your services.", "Trending titles and what's new on the streaming services you use, with trailers, cast, seasons and age ratings.", "s1.jpg", "MovieBox discover screen"),
-        ("Where to watch", "Every service, in your country.", "Open any movie or show to see where it streams, rents or sells in your country, from JustWatch data.", "s2.jpg", "Where to watch a title, by streaming service"),
-        ("Ask AI", "“Something cosy for tonight, under 2 hours.”", "Ask in plain words and get suggestions you can save straight to your watchlist.", "s3.jpg", "Ask AI for a movie suggestion"),
-        ("Tonight's pick", "Let your watchlist choose.", "Can't decide? MovieBox picks tonight's title from your own watchlist, with a spoiler-free summary.", "s4.jpg", "Tonight's pick from the watchlist"),
-        ("Watchlist", "Reminders on release day.", "Save titles and get a reminder when a movie comes out or a new episode drops. Up Next also lives in a Home Screen widget.", "s5.jpg", "MovieBox watchlist"),
-    ],
-    cards=[
-        ("💬", "Community reviews", "Reviews with spoiler tags, so you only see what you want."),
-        ("📺", "TV seasons", "Seasons and episodes, with reminders for new ones."),
-        ("🧩", "Up Next widget", "Your next title on the Home Screen."),
-        ("🌐", "9 languages", "English, Chinese (Simplified and Traditional), French, German, Japanese, Korean, Portuguese and Spanish."),
-    ],
-    privacy=("Your watchlist is yours.", "MovieBox needs no account to browse and keep a watchlist. Read how data is handled in the privacy policy linked below."),
-    facts=[("Data sources", "Movie and TV data from <a href=\"https://www.themoviedb.org/\">TMDB</a>; streaming availability from <a href=\"https://www.justwatch.com/\">JustWatch</a>. Not endorsed or certified by TMDB."), ("Availability", "US App Store")],
-    faq=[
-        ("How do I find where a movie is streaming?", "Search the title in MovieBox and open it: the Where to watch section lists the services that stream, rent or sell it in your country, from JustWatch data."),
-        ("Is MovieBox a streaming app?", "No. MovieBox is a tracker: it tells you where to watch and reminds you about releases, but it doesn't play movies or shows. It isn't related to other apps or sites called “Movie Box”."),
-        ("Is MovieBox free?", "Yes, it's free on the App Store."),
-        ("Can it remind me when a new episode comes out?", "Yes. Save a show to your watchlist and MovieBox reminds you when new episodes come out, and on release day for movies."),
-        ("Where does the movie data come from?", "Titles, cast and ratings come from TMDB; streaming availability comes from JustWatch."),
-        ("Is it available outside the US?", "Right now MovieBox is on the US App Store."),
-    ],
-    related=["videoflow", "newsfold", "spotlens"],
-    final="Pick tonight's movie in a minute.",
-    footer="A movie and TV show tracker. Movie and TV data from TMDB, streaming data from JustWatch.",
-    credit="Movie and TV data: TMDB · Streaming data: JustWatch",
-    og_title="MovieBox\nWhat to watch, and where", og_sub="Where to watch · Watchlist · Reminders\nFree for iPhone",
 )
 
 # ---------------------------------------------------------------- Mezo
@@ -224,52 +179,6 @@ APPS["mezo"] = dict(
     final="Measure it before you buy it.",
     footer="35 measuring tools in one app. Measurements are approximate.",
     og_title="Mezo\n35 measuring tools", og_sub="Tape measure · Level · Paint & tile calculator\nFor iPhone and iPad",
-)
-
-# ---------------------------------------------------------------- ScareBox
-APPS["scarebox"] = dict(
-    slug="scarebox", id=6761260890, store=None, name="Prank ScareBox", legal="PrankApp", has_terms=True,
-    category="EntertainmentApplication", kicker="Entertainment · Pranks", blurb="Harmless phone pranks: fake bugs, a cracked screen, a spider drop and a prank sound board.",
-    theme=theme("#2f9e1a", bg="#ffffff", soft="#eef9e6", ink="#14200f", muted="#56634f", line="#dcefcf", shadow="rgba(30,80,10,.16)"),
-    title="Prank ScareBox – Bug prank, cracked screen & prank sounds",
-    desc="Harmless iPhone pranks: bugs crawling on the screen, a fake cracked screen, a spider drop and 12 prank sounds. No ads, no subscription.",
-    eyebrow="Harmless phone pranks",
-    h1="Hand them the phone.<br><em>Watch them jump.</em>",
-    lead="Bugs scurry over the screen, the glass “shatters”, a spider drops on a thread. Then a big GOTCHA! tells them it was all a joke.",
-    cta_note="iPhone &amp; iPad · One price · Works offline",
-    chips=["3 prank scenes", "12 prank sounds", "No ads", "No subscription"],
-    summary="<b>Prank ScareBox: Bugs &amp; Sounds</b> is a paid iPhone and iPad prank app by Best Apps Club with three harmless scare scenes (Bug Swarm, Cracked Screen, Spider Drop), a GOTCHA! reveal card and a 12-sound prank board. One price, no ads, no in-app purchases, works offline and collects nothing. It never changes the phone's real screen, settings or files.",
-    hero=["s1.jpg", "s3.jpg"], hero_alt=["Bug Swarm: cockroaches on the live camera view", "Spider Drop: a spider hanging on a silk thread"],
-    ops=["Prank kindly", "Bug Swarm", "Cracked Screen", "Spider Drop", "Sound board"],
-    features_eyebrow="Three prank scenes", features_h2="Set it up. Act natural.",
-    rows=[
-        ("Bug Swarm", "Cockroaches. On their screen.", "Cockroaches, spiders and ants scurry over the live camera view, a photo or a black screen. They stop, turn and dart like real insects. Squish them, they come back.", "s1.jpg", "Bug Swarm prank with insects on the screen"),
-        ("Cracked Screen", "Their first touch “breaks” it.", "A crunch, a jolt and spreading cracks. Every tap cracks it more. The real screen is fine.", "s2.jpg", "Fake cracked screen prank"),
-        ("Spider Drop", "A hairy spider on a thread.", "It drops from the top, bounces, sways and twitches its legs. Poke it and it jumps up, then drops lower.", "s3.jpg", "Spider Drop prank"),
-        ("Gotcha!", "Then tell them it was you.", "A reveal screen signed with your name shows how long they were fooled. Share the Gotcha card to the group chat.", "s4.jpg", "Gotcha reveal card"),
-        ("Sound board", "12 prank sounds.", "Air horn, fart, hair clipper, mosquito, glass smash, doorbell, scream, creaky door, alarm, thunder, boing and laser. Plays even with the silent switch on.", "s5.jpg", "Prank sound board"),
-    ],
-    cards=[
-        ("⏱️", "Timed start", "Now, after 5, 15 or 30 seconds, or on their first touch."),
-        ("🙈", "Looks normal", "Until it goes off, the screen looks completely normal."),
-        ("✂️", "Hair clipper", "Hold it near someone's head: it buzzes and vibrates."),
-        ("🤫", "Sneaky delay", "Tap, hide the phone, walk away. Goes off in 5 s, 15 s or 1 minute."),
-    ],
-    privacy=("Nothing is recorded or collected.", "ScareBox works offline, needs no account and collects nothing. Every sound and effect is made by the app itself. It never touches your phone's settings, files or real screen."),
-    price_note="no ads, no subscriptions, no in-app purchases",
-    facts=[("Age", "Harmless fun for friends and family")],
-    faq=[
-        ("Is there a prank app that makes bugs crawl on the screen?", "Yes. Prank ScareBox's Bug Swarm scene puts cockroaches, spiders and ants on the live camera view, a photo or a black screen. Tap to squish them."),
-        ("Does the cracked screen prank damage the phone?", "No. It's an animation with sound and vibration. ScareBox never touches the real screen, settings or files."),
-        ("How do I stop the prank?", "There are no buttons on screen. Hold any corner for a second to end it."),
-        ("Does it have ads or in-app purchases?", "No. One price, no ads, no subscriptions and no in-app purchases."),
-        ("Does it work offline?", "Yes, everything works offline with no account."),
-        ("Does the sound board play on silent?", "Yes, the prank sounds play even with the silent switch on."),
-    ],
-    related=["24math", "mezo", "spotlens"],
-    final="Prank kindly. Laugh loudly.",
-    footer="Harmless pranks for friends and family. Nothing is recorded or collected.",
-    og_title="Prank ScareBox\nWatch them jump", og_sub="Bugs · Cracked screen · Spider drop · Sounds\nFor iPhone and iPad",
 )
 
 # ---------------------------------------------------------------- PassportPic
@@ -355,7 +264,7 @@ APPS["upword"] = dict(
         ("Can I listen to the Bible offline?", "Yes. Download the natural reading voice once and it works offline; every system voice works too."),
         ("Does it need an account?", "No. Saves and notes stay on your iPhone."),
     ],
-    related=["notebuddy", "newsfold", "tapewell"],
+    related=["notebuddy", "tapewell", "wannianli"],
     final="A few minutes of Scripture, every day.",
     footer="The Bible, verse by verse. Free, no ads, no account.",
     og_title="Upword\nThe Bible, verse by verse", og_sub="KJV · WEB · 和合本 · Offline audio\nFree for iPhone",
@@ -452,47 +361,6 @@ APPS["spotlens"] = dict(
     og_title="Spotlens\nIdentify anything", og_sub="Plants · Insects · Mushrooms · Coins\nFree to try on iPhone",
 )
 
-# ---------------------------------------------------------------- Newsfold
-APPS["newsfold"] = dict(
-    slug="newsfold", id=6761257840, store="us", name="Newsfold", legal="rssReader", has_terms=True,
-    category="NewsApplication", kicker="Reading · RSS", blurb="A free, private RSS reader: your feeds in one ad-free inbox.",
-    theme=theme("#a63a22", bg="#fffdfa", soft="#f8ece6", ink="#22140f", muted="#665750", line="#efdfd7", shadow="rgba(110,40,20,.15)"),
-    title="Newsfold (AI RSS lite) – Free RSS reader for iPhone, no ads",
-    desc="Free RSS and Atom reader for iPhone and iPad: add any feed, read in a clean reader view, save for later. No account, no ads, stored on device.",
-    eyebrow="RSS reader for iPhone",
-    h1="All your feeds.<br><em>One quiet inbox.</em>",
-    lead="Blogs, news sites and podcasts in one clean, ad-free inbox. Every article opens in a reader view right inside the app.",
-    cta_note="Free · iPhone &amp; iPad · No account",
-    chips=["RSS &amp; Atom", "Reader view", "No ads", "Free forever"],
-    summary="<b>Newsfold</b> (on the App Store as <b>AI RSS lite</b>) is a free RSS and Atom reader for iPhone and iPad by Best Apps Club. Add any feed or search popular sources, read in a clean reader view and save articles for later. No account, no ads and no subscriptions; everything is stored on your device.",
-    hero=["s1.jpg", "s2.jpg"], hero_alt=["Unread articles grouped by Today", "Feeds list with Hacker News"],
-    ops=["Reads", "RSS", "Atom", "Blogs", "News sites", "Podcasts"],
-    features_eyebrow="Features", features_h2="Reading, without the noise",
-    rows=[
-        ("Inbox", "Today, Yesterday, Earlier.", "New articles grouped by day, with an unread filter and a badge when new ones arrive.", "s1.jpg", "Newsfold unread inbox"),
-        ("Feeds", "Add any feed in seconds.", "Paste any RSS or Atom URL, or search thousands of popular sources by topic or publisher. Unlimited feeds.", "s2.jpg", "Newsfold feeds list"),
-    ],
-    cards=[
-        ("📖", "Reader view", "Articles open clean inside the app, or in Safari."),
-        ("⭐", "Save for later", "Saved articles stay even after the cache clears."),
-        ("🔄", "Auto-refresh", "Every 15, 30 or 60 minutes, or by hand."),
-        ("🌗", "Dark mode", "Fast, native, light and dark."),
-    ],
-    privacy=("What you read is your business.", "Everything is stored on your device with Apple's SwiftData. No account, no sign-in, and no reading data sent to our servers."),
-    facts=[("Name", "Listed on the App Store as “AI RSS lite”"), ("Availability", "US App Store")],
-    faq=[
-        ("What is a good free RSS reader for iPhone?", "Newsfold (AI RSS lite on the App Store) is free with no ads and no subscriptions: unlimited RSS and Atom feeds, a reader view and save-for-later, with everything stored on your device."),
-        ("Do I need an account to use it?", "No. There's no sign-in and nothing is synced to a server."),
-        ("How do I add a feed?", "Tap +, then paste the site's RSS or Atom URL, or search by topic or publisher."),
-        ("Why is it called AI RSS lite on the App Store?", "That's its current App Store name; the app is being renamed Newsfold."),
-        ("Does it work on iPad?", "Yes, on iPhone and iPad."),
-    ],
-    related=["notebuddy", "moviebox", "videoflow"],
-    final="Your reading, in one place.",
-    footer="A free, private RSS reader for iPhone and iPad.",
-    og_title="Newsfold\nAll your feeds, one inbox", og_sub="RSS & Atom · Reader view · No ads\nFree for iPhone",
-)
-
 # ---------------------------------------------------------------- NoteBuddy
 APPS["notebuddy"] = dict(
     slug="notebuddy", id=6759379770, store=None, name="NoteBuddy", legal="VoiceNotes", has_terms=True,
@@ -533,7 +401,7 @@ APPS["notebuddy"] = dict(
         ("Is my recording uploaded?", "Transcription runs on your iPhone. AI features such as rewrite and Ask AI use a cloud AI service, or Apple Intelligence on supported devices."),
         ("What does Pro add?", "3 hours of AI notes per day, photo-to-note and link summaries. Monthly or yearly; you can also bring your own AI key instead."),
     ],
-    related=["tapewell", "newsfold", "upword"],
+    related=["tapewell", "upword", "pocketgb"],
     final="Say it once. Keep it organised.",
     footer="Voice to text notes with summaries and to-dos. Transcription runs on your iPhone.",
     og_title="NoteBuddy\nJust talk, get notes", og_sub="Transcript · Summary · To-dos\nFree for iPhone",
@@ -578,7 +446,7 @@ APPS["tapewell"] = dict(
         ("Can I transcribe recordings?", "Yes, with Tapewell Pro. Transcripts are made on your device in many languages."),
         ("Where are my recordings stored?", "On your device, in the Files app, so you can move them anywhere."),
     ],
-    related=["notebuddy", "pocketgb", "newsfold"],
+    related=["notebuddy", "pocketgb", "mezo"],
     final="Record it once. Keep it for good.",
     footer="A voice recorder that never loses a recording. No ads, no account.",
     og_title="Tapewell\nNothing gets lost", og_sub="Unlimited · Crash-safe · No ads\nFree voice recorder for iPhone",
