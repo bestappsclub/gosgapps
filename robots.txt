@@ -44,3 +44,4 @@ Allow: /
 Sitemap: https://gosgapps.com/sitemap.xml
 Sitemap: https://gosgapps.com/sitemap-bus.xml
 Sitemap: https://gosgapps.com/sitemap-wannianli.xml
+Sitemap: https://gosgapps.com/sitemap-neighbour.xml

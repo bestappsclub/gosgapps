@@ -1,0 +1,2215 @@
+{
+ "osmDate": "2026-11-17",
+ "busUpdated": "2026-11-23",
+ "towns": [
+  {
+   "slug": "ang-mo-kio",
+   "name": "Ang Mo Kio",
+   "zh": "宏茂桥",
+   "lat": 1.3691,
+   "lng": 103.8454,
+   "radius": 2200,
+   "lines": [
+    "NSL",
+    "TEL"
+   ],
+   "polyclinic": {
+    "name": "Ang Mo Kio Polyclinic",
+    "lat": 1.37433,
+    "lng": 103.84566,
+    "d": 582
+   },
+   "busStops": [
+    {
+     "code": "54009",
+     "name": "Ang Mo Kio Int",
+     "road": "Ang Mo Kio Ave 8",
+     "services": 19
+    },
+    {
+     "code": "54391",
+     "name": "Aft Ang Mo Kio Int",
+     "road": "Ang Mo Kio Ave 8",
+     "services": 4
+    },
+    {
+     "code": "55509",
+     "name": "Yio Chu Kang Int",
+     "road": "Ang Mo Kio Ave 8",
+     "services": 14
+    },
+    {
+     "code": "53009",
+     "name": "Bishan Int",
+     "road": "Bishan St 13",
+     "services": 12
+    },
+    {
+     "code": "54399",
+     "name": "Bef Ang Mo Kio Stn Exit B",
+     "road": "Ang Mo Kio Ave 8",
+     "services": 5
+    },
+    {
+     "code": "54261",
+     "name": "Aft Ang Mo Kio Stn Exit A",
+     "road": "Ang Mo Kio Ave 3",
+     "services": 13
+    },
+    {
+     "code": "54269",
+     "name": "Opp Ang Mo Kio Stn",
+     "road": "Ang Mo Kio Ave 3",
+     "services": 11
+    },
+    {
+     "code": "54189",
+     "name": "Mayflower Stn Exit 5",
+     "road": "Ang Mo Kio Ave 4",
+     "services": 9
+    },
+    {
+     "code": "54181",
+     "name": "Mayflower Stn Exit 6",
+     "road": "Ang Mo Kio Ave 4",
+     "services": 9
+    },
+    {
+     "code": "54199",
+     "name": "Bef Mayflower Stn Exit 3",
+     "road": "Ang Mo Kio Ave 4",
+     "services": 7
+    }
+   ],
+   "busStopCount": 219,
+   "nearby": [
+    "bishan",
+    "serangoon",
+    "toa-payoh",
+    "hougang",
+    "sengkang"
+   ]
+  },
+  {
+   "slug": "bedok",
+   "name": "Bedok",
+   "zh": "勿洛",
+   "lat": 1.3236,
+   "lng": 103.9273,
+   "radius": 2400,
+   "lines": [
+    "EWL",
+    "DTL",
+    "TEL"
+   ],
+   "polyclinic": {
+    "name": "Bedok Polyclinic",
+    "lat": 1.32694,
+    "lng": 103.93161,
+    "d": 606
+   },
+   "busStops": [
+    {
+     "code": "84009",
+     "name": "Bedok Int",
+     "road": "Bedok Nth Dr",
+     "services": 39
+    },
+    {
+     "code": "84039",
+     "name": "Bedok Stn Exit A",
+     "road": "New Upp Changi Rd",
+     "services": 14
+    },
+    {
+     "code": "84031",
+     "name": "Bedok Stn Exit B",
+     "road": "New Upp Changi Rd",
+     "services": 15
+    },
+    {
+     "code": "83329",
+     "name": "Opp Kembangan Stn",
+     "road": "Jln Kembangan",
+     "services": 2
+    },
+    {
+     "code": "83321",
+     "name": "Kembangan Stn",
+     "road": "Jln Kembangan",
+     "services": 2
+    },
+    {
+     "code": "93031",
+     "name": "Siglap Stn/Opp Victoria Sch",
+     "road": "Marine Parade Rd",
+     "services": 10
+    },
+    {
+     "code": "93039",
+     "name": "Siglap Stn/Laguna Park",
+     "road": "Marine Parade Rd",
+     "services": 15
+    },
+    {
+     "code": "83062",
+     "name": "Kembangan Stn",
+     "road": "Sims Ave East",
+     "services": 10
+    },
+    {
+     "code": "84201",
+     "name": "Bedok Resvr Stn Exit A",
+     "road": "Bedok Nth Ave 3",
+     "services": 8
+    },
+    {
+     "code": "84539",
+     "name": "Bedok Nth Stn Exit B",
+     "road": "Bedok Nth Rd",
+     "services": 6
+    }
+   ],
+   "busStopCount": 251,
+   "nearby": [
+    "marine-parade",
+    "tampines",
+    "geylang",
+    "pasir-ris",
+    "hougang"
+   ]
+  },
+  {
+   "slug": "bishan",
+   "name": "Bishan",
+   "zh": "碧山",
+   "lat": 1.3526,
+   "lng": 103.8352,
+   "radius": 1600,
+   "lines": [
+    "NSL",
+    "CCL"
+   ],
+   "polyclinic": {
+    "name": "Ang Mo Kio Polyclinic",
+    "lat": 1.37433,
+    "lng": 103.84566,
+    "d": 2681
+   },
+   "busStops": [
+    {
+     "code": "53051",
+     "name": "Upp Thomson Stn Exit 5",
+     "road": "Upp Thomson Rd",
+     "services": 10
+    },
+    {
+     "code": "53059",
+     "name": "Upp Thomson Stn Exit 2",
+     "road": "Upp Thomson Rd",
+     "services": 10
+    },
+    {
+     "code": "53121",
+     "name": "Marymount Stn",
+     "road": "Marymount Rd",
+     "services": 6
+    },
+    {
+     "code": "53129",
+     "name": "Opp Marymount Stn",
+     "road": "Marymount Rd",
+     "services": 3
+    },
+    {
+     "code": "53341",
+     "name": "Bright Hill Stn Exit 2",
+     "road": "Sin Ming Ave",
+     "services": 3
+    },
+    {
+     "code": "53349",
+     "name": "Bright Hill Stn Exit 1",
+     "road": "Sin Ming Ave",
+     "services": 3
+    },
+    {
+     "code": "53239",
+     "name": "Opp Bishan Stn",
+     "road": "Bishan Rd",
+     "services": 11
+    },
+    {
+     "code": "53231",
+     "name": "Bishan Stn",
+     "road": "Bishan Rd",
+     "services": 11
+    }
+   ],
+   "busStopCount": 85,
+   "nearby": [
+    "ang-mo-kio",
+    "toa-payoh",
+    "serangoon",
+    "bukit-timah",
+    "kallang-whampoa"
+   ]
+  },
+  {
+   "slug": "bukit-batok",
+   "name": "Bukit Batok",
+   "zh": "武吉巴督",
+   "lat": 1.359,
+   "lng": 103.7637,
+   "radius": 2000,
+   "lines": [
+    "NSL"
+   ],
+   "polyclinic": {
+    "name": "Bukit Batok Polyclinic",
+    "lat": 1.35205,
+    "lng": 103.74784,
+    "d": 1925
+   },
+   "busStops": [
+    {
+     "code": "43009",
+     "name": "Bt Batok Int",
+     "road": "Bt Batok Ctrl",
+     "services": 18
+    },
+    {
+     "code": "43279",
+     "name": "Aft Hillview Stn",
+     "road": "Hillview Rd",
+     "services": 6
+    },
+    {
+     "code": "42991",
+     "name": "Bef Hillview Stn Exit B",
+     "road": "Upp Bt Timah Rd",
+     "services": 2
+    },
+    {
+     "code": "43829",
+     "name": "Aft Hume Stn Exit 2",
+     "road": "Hume Ave",
+     "services": 1
+    },
+    {
+     "code": "43821",
+     "name": "Bef Hume Stn Exit 2",
+     "road": "Hume Ave",
+     "services": 4
+    },
+    {
+     "code": "43061",
+     "name": "Hillview Stn Exit B",
+     "road": "Upp Bt Timah Rd",
+     "services": 10
+    },
+    {
+     "code": "43069",
+     "name": "Hillview Stn Exit A",
+     "road": "Upp Bt Timah Rd",
+     "services": 8
+    },
+    {
+     "code": "43041",
+     "name": "Hume Stn Exit 1",
+     "road": "Upp Bt Timah Rd",
+     "services": 9
+    },
+    {
+     "code": "43049",
+     "name": "Opp Hume Stn Exit 1",
+     "road": "Upp Bt Timah Rd",
+     "services": 7
+    },
+    {
+     "code": "43091",
+     "name": "Opp Cashew Stn",
+     "road": "Upp Bt Timah Rd",
+     "services": 8
+    }
+   ],
+   "busStopCount": 135,
+   "nearby": [
+    "bukit-panjang",
+    "choa-chu-kang",
+    "jurong-east",
+    "tengah",
+    "clementi"
+   ]
+  },
+  {
+   "slug": "bukit-merah",
+   "name": "Bukit Merah",
+   "zh": "红山",
+   "lat": 1.2819,
+   "lng": 103.8239,
+   "radius": 2200,
+   "lines": [
+    "EWL",
+    "NEL",
+    "CCL",
+    "TEL"
+   ],
+   "polyclinic": {
+    "name": "Bukit Merah Polyclinic",
+    "lat": 1.28369,
+    "lng": 103.81702,
+    "d": 790
+   },
+   "busStops": [
+    {
+     "code": "10009",
+     "name": "Bt Merah Int",
+     "road": "Bt Merah Ctrl",
+     "services": 16
+    },
+    {
+     "code": "10499",
+     "name": "Kampong Bahru Ter",
+     "road": "Spooner Rd",
+     "services": 9
+    },
+    {
+     "code": "10049",
+     "name": "Opp Kampong Bahru Ter",
+     "road": "Kg Bahru Rd",
+     "services": 16
+    },
+    {
+     "code": "10041",
+     "name": "Bef Kampong Bahru Ter",
+     "road": "Kg Bahru Rd",
+     "services": 16
+    },
+    {
+     "code": "14009",
+     "name": "HarbourFront Int",
+     "road": "Seah Im Rd",
+     "services": 10
+    },
+    {
+     "code": "14121",
+     "name": "Opp HarbourFront Int",
+     "road": "Telok Blangah Rd",
+     "services": 12
+    },
+    {
+     "code": "10161",
+     "name": "Opp Tiong Bahru Stn/Plaza",
+     "road": "Tiong Bahru Rd",
+     "services": 12
+    },
+    {
+     "code": "10169",
+     "name": "Tiong Bahru Stn/Plaza",
+     "road": "Tiong Bahru Rd",
+     "services": 13
+    },
+    {
+     "code": "10201",
+     "name": "Opp Redhill Stn",
+     "road": "Tiong Bahru Rd",
+     "services": 6
+    },
+    {
+     "code": "10209",
+     "name": "Redhill Stn",
+     "road": "Tiong Bahru Rd",
+     "services": 8
+    }
+   ],
+   "busStopCount": 220,
+   "nearby": [
+    "central-area",
+    "queenstown",
+    "kallang-whampoa",
+    "bukit-timah",
+    "toa-payoh"
+   ]
+  },
+  {
+   "slug": "bukit-panjang",
+   "name": "Bukit Panjang",
+   "zh": "武吉班让",
+   "lat": 1.3774,
+   "lng": 103.7719,
+   "radius": 1800,
+   "lines": [
+    "DTL",
+    "BPL"
+   ],
+   "polyclinic": {
+    "name": "Bukit Panjang Polyclinic and Senja Nursing Home",
+    "lat": 1.38292,
+    "lng": 103.76044,
+    "d": 1414
+   },
+   "busStops": [
+    {
+     "code": "45009",
+     "name": "Bt Panjang Int",
+     "road": "Petir Rd",
+     "services": 16
+    },
+    {
+     "code": "44229",
+     "name": "Bef Pending Stn",
+     "road": "Pending Rd",
+     "services": 11
+    },
+    {
+     "code": "44221",
+     "name": "Opp Pending Stn",
+     "road": "Pending Rd",
+     "services": 9
+    },
+    {
+     "code": "44321",
+     "name": "Opp Bangkit Stn",
+     "road": "Bt Panjang Ring Rd",
+     "services": 5
+    },
+    {
+     "code": "44329",
+     "name": "Bangkit Stn",
+     "road": "Bt Panjang Ring Rd",
+     "services": 6
+    },
+    {
+     "code": "44201",
+     "name": "Aft Petir Stn",
+     "road": "Petir Rd",
+     "services": 6
+    },
+    {
+     "code": "44209",
+     "name": "Opp Petir Stn",
+     "road": "Petir Rd",
+     "services": 6
+    },
+    {
+     "code": "44779",
+     "name": "Opp Fajar Stn",
+     "road": "Fajar Rd",
+     "services": 3
+    },
+    {
+     "code": "44771",
+     "name": "Fajar Stn",
+     "road": "Fajar Rd",
+     "services": 4
+    },
+    {
+     "code": "44859",
+     "name": "Opp Bt Panjang Stn",
+     "road": "Petir Rd",
+     "services": 1
+    }
+   ],
+   "busStopCount": 111,
+   "nearby": [
+    "bukit-batok",
+    "choa-chu-kang",
+    "tengah",
+    "jurong-east",
+    "bukit-timah"
+   ]
+  },
+  {
+   "slug": "bukit-timah",
+   "name": "Bukit Timah",
+   "zh": "武吉知马",
+   "lat": 1.3294,
+   "lng": 103.8021,
+   "radius": 2200,
+   "lines": [
+    "DTL",
+    "CCL",
+    "TEL"
+   ],
+   "polyclinic": {
+    "name": "Queenstown Polyclinic",
+    "lat": 1.29845,
+    "lng": 103.80108,
+    "d": 3443
+   },
+   "busStops": [
+    {
+     "code": "41081",
+     "name": "Sixth Ave Stn",
+     "road": "Bt Timah Rd",
+     "services": 11
+    },
+    {
+     "code": "42019",
+     "name": "Opp Sixth Ave Stn",
+     "road": "Dunearn Rd",
+     "services": 11
+    },
+    {
+     "code": "41051",
+     "name": "Tan Kah Kee Stn",
+     "road": "Bt Timah Rd",
+     "services": 11
+    },
+    {
+     "code": "41069",
+     "name": "Opp Tan Kah Kee Stn",
+     "road": "Dunearn Rd",
+     "services": 11
+    },
+    {
+     "code": "11111",
+     "name": "Farrer Rd Stn Exit B",
+     "road": "Farrer Rd",
+     "services": 9
+    },
+    {
+     "code": "11119",
+     "name": "Farrer Rd Stn Exit A",
+     "road": "Farrer Rd",
+     "services": 9
+    },
+    {
+     "code": "41021",
+     "name": "Botanic Gdns Stn",
+     "road": "Bt Timah Rd",
+     "services": 8
+    },
+    {
+     "code": "41029",
+     "name": "Opp Botanic Gdns Stn",
+     "road": "Dunearn Rd",
+     "services": 8
+    },
+    {
+     "code": "11419",
+     "name": "Holland V Stn Exit A",
+     "road": "Holland Ave",
+     "services": 4
+    }
+   ],
+   "busStopCount": 64,
+   "nearby": [
+    "queenstown",
+    "clementi",
+    "bishan",
+    "bukit-batok",
+    "bukit-merah"
+   ]
+  },
+  {
+   "slug": "central-area",
+   "name": "Central Area",
+   "zh": "中区",
+   "lat": 1.2868,
+   "lng": 103.8545,
+   "radius": 2000,
+   "lines": [
+    "NSL",
+    "EWL",
+    "NEL",
+    "CCL",
+    "DTL",
+    "TEL"
+   ],
+   "polyclinic": {
+    "name": "Outram Polyclinic",
+    "lat": 1.27991,
+    "lng": 103.83817,
+    "d": 1970
+   },
+   "busStops": [
+    {
+     "code": "03239",
+     "name": "Shenton Way Ter",
+     "road": "Shenton Way",
+     "services": 9
+    },
+    {
+     "code": "01109",
+     "name": "Queen St Ter",
+     "road": "Queen St",
+     "services": 1
+    },
+    {
+     "code": "02029",
+     "name": "Aft Esplanade Stn Exit D",
+     "road": "Esplanade Dr",
+     "services": 7
+    },
+    {
+     "code": "03031",
+     "name": "Raffles Pl Stn Exit F",
+     "road": "Robinson Rd",
+     "services": 17
+    },
+    {
+     "code": "04168",
+     "name": "Aft City Hall Stn Exit B",
+     "road": "Nth Bridge Rd",
+     "services": 10
+    },
+    {
+     "code": "04167",
+     "name": "City Hall Stn Exit B",
+     "road": "Nth Bridge Rd",
+     "services": 7
+    },
+    {
+     "code": "03511",
+     "name": "Aft Bayfront Stn Exit E",
+     "road": "Bayfront Ave",
+     "services": 13
+    },
+    {
+     "code": "03509",
+     "name": "Bayfront Stn Exit B/MBS",
+     "road": "Bayfront Ave",
+     "services": 17
+    },
+    {
+     "code": "02089",
+     "name": "Promenade Stn/Pan Pacific",
+     "road": "Raffles Blvd",
+     "services": 15
+    },
+    {
+     "code": "03519",
+     "name": "Bayfront Stn Exit A",
+     "road": "Bayfront Ave",
+     "services": 17
+    }
+   ],
+   "busStopCount": 176,
+   "nearby": [
+    "kallang-whampoa",
+    "bukit-merah",
+    "toa-payoh",
+    "geylang",
+    "marine-parade"
+   ]
+  },
+  {
+   "slug": "choa-chu-kang",
+   "name": "Choa Chu Kang",
+   "zh": "蔡厝港",
+   "lat": 1.384,
+   "lng": 103.747,
+   "radius": 2000,
+   "lines": [
+    "NSL",
+    "BPL"
+   ],
+   "polyclinic": {
+    "name": "Choa Chu Kang Polyclinic",
+    "lat": 1.38246,
+    "lng": 103.75091,
+    "d": 467
+   },
+   "busStops": [
+    {
+     "code": "44009",
+     "name": "Choa Chu Kang Int",
+     "road": "Choa Chu Kang Loop",
+     "services": 20
+    },
+    {
+     "code": "44989",
+     "name": "Gali Batu Ter",
+     "road": "Jln Gali Batu",
+     "services": 2
+    },
+    {
+     "code": "45009",
+     "name": "Bt Panjang Int",
+     "road": "Petir Rd",
+     "services": 16
+    },
+    {
+     "code": "44539",
+     "name": "Lot 1/Choa Chu Kang Stn",
+     "road": "Choa Chu Kang Ave 4",
+     "services": 11
+    },
+    {
+     "code": "44531",
+     "name": "Opp Choa Chu Kang Stn",
+     "road": "Choa Chu Kang Ave 4",
+     "services": 10
+    },
+    {
+     "code": "44451",
+     "name": "Bef South View Stn",
+     "road": "Choa Chu Kang Way",
+     "services": 8
+    },
+    {
+     "code": "44459",
+     "name": "Opp South View Stn",
+     "road": "Choa Chu Kang Way",
+     "services": 8
+    },
+    {
+     "code": "44141",
+     "name": "Phoenix Stn",
+     "road": "Choa Chu Kang Rd",
+     "services": 13
+    },
+    {
+     "code": "44149",
+     "name": "Opp Phoenix Stn",
+     "road": "Choa Chu Kang Rd",
+     "services": 13
+    },
+    {
+     "code": "45321",
+     "name": "Yew Tee Stn",
+     "road": "Choa Chu Kang Dr",
+     "services": 6
+    }
+   ],
+   "busStopCount": 170,
+   "nearby": [
+    "tengah",
+    "bukit-panjang",
+    "bukit-batok",
+    "jurong-east",
+    "jurong-west"
+   ]
+  },
+  {
+   "slug": "clementi",
+   "name": "Clementi",
+   "zh": "金文泰",
+   "lat": 1.3162,
+   "lng": 103.7649,
+   "radius": 1800,
+   "lines": [
+    "EWL"
+   ],
+   "polyclinic": {
+    "name": "Clementi Polyclinic",
+    "lat": 1.3127,
+    "lng": 103.76562,
+    "d": 397
+   },
+   "busStops": [
+    {
+     "code": "17009",
+     "name": "Clementi Int",
+     "road": "Clementi Ave 3",
+     "services": 16
+    },
+    {
+     "code": "17171",
+     "name": "Clementi Stn Exit A/Mall",
+     "road": "C'wealth Ave West",
+     "services": 18
+    },
+    {
+     "code": "17179",
+     "name": "Clementi Stn Exit B",
+     "road": "C'wealth Ave West",
+     "services": 12
+    },
+    {
+     "code": "19031",
+     "name": "Dover Stn Exit A",
+     "road": "C'wealth Ave West",
+     "services": 7
+    },
+    {
+     "code": "19039",
+     "name": "Dover Stn Exit B",
+     "road": "C'wealth Ave West",
+     "services": 7
+    }
+   ],
+   "busStopCount": 110,
+   "nearby": [
+    "jurong-east",
+    "queenstown",
+    "bukit-timah",
+    "bukit-batok",
+    "jurong-west"
+   ]
+  },
+  {
+   "slug": "geylang",
+   "name": "Geylang",
+   "zh": "芽笼",
+   "lat": 1.3201,
+   "lng": 103.8918,
+   "radius": 2000,
+   "lines": [
+    "EWL",
+    "CCL",
+    "DTL"
+   ],
+   "polyclinic": {
+    "name": "Geylang Polyclinic",
+    "lat": 1.31957,
+    "lng": 103.88731,
+    "d": 503
+   },
+   "busStops": [
+    {
+     "code": "82009",
+     "name": "Eunos Int",
+     "road": "Eunos Rd 2",
+     "services": 13
+    },
+    {
+     "code": "82061",
+     "name": "Eunos Stn/Int",
+     "road": "Sims Ave",
+     "services": 23
+    },
+    {
+     "code": "80289",
+     "name": "Sims Pl Ter",
+     "road": "Sims Pl",
+     "services": 3
+    },
+    {
+     "code": "81111",
+     "name": "Paya Lebar Stn Exit B",
+     "road": "Paya Lebar Rd",
+     "services": 13
+    },
+    {
+     "code": "81119",
+     "name": "Paya Lebar Stn Exit C",
+     "road": "Paya Lebar Rd",
+     "services": 12
+    },
+    {
+     "code": "81129",
+     "name": "Paya Lebar Stn Exit D",
+     "road": "Paya Lebar Rd",
+     "services": 11
+    },
+    {
+     "code": "70259",
+     "name": "MacPherson Stn Exit B",
+     "road": "Paya Lebar Rd",
+     "services": 13
+    },
+    {
+     "code": "70251",
+     "name": "MacPherson Stn Exit C",
+     "road": "Paya Lebar Rd",
+     "services": 10
+    },
+    {
+     "code": "70201",
+     "name": "Opp MacPherson Stn Exit D",
+     "road": "Circuit Rd",
+     "services": 9
+    },
+    {
+     "code": "70379",
+     "name": "Opp MacPherson Stn Exit A",
+     "road": "Circuit Link",
+     "services": 7
+    }
+   ],
+   "busStopCount": 186,
+   "nearby": [
+    "marine-parade",
+    "kallang-whampoa",
+    "bedok",
+    "toa-payoh",
+    "hougang"
+   ]
+  },
+  {
+   "slug": "hougang",
+   "name": "Hougang",
+   "zh": "后港",
+   "lat": 1.3612,
+   "lng": 103.8863,
+   "radius": 2200,
+   "lines": [
+    "NEL"
+   ],
+   "polyclinic": {
+    "name": "Hougang Polyclinic",
+    "lat": 1.3699,
+    "lng": 103.8891,
+    "d": 1016
+   },
+   "busStops": [
+    {
+     "code": "64009",
+     "name": "Hougang Ctrl Int",
+     "road": "Hougang Ctrl",
+     "services": 23
+    },
+    {
+     "code": "64549",
+     "name": "Opp Hougang Ctrl Int",
+     "road": "Hougang Ctrl",
+     "services": 8
+    },
+    {
+     "code": "64541",
+     "name": "Hougang Ctrl Int",
+     "road": "Hougang Ctrl",
+     "services": 6
+    },
+    {
+     "code": "66009",
+     "name": "Serangoon Int",
+     "road": "S'goon Ave 2",
+     "services": 11
+    },
+    {
+     "code": "63031",
+     "name": "Kovan Stn Exit B",
+     "road": "Upp S'goon Rd",
+     "services": 13
+    },
+    {
+     "code": "63039",
+     "name": "Kovan Stn Exit C",
+     "road": "Upp S'goon Rd",
+     "services": 16
+    },
+    {
+     "code": "64381",
+     "name": "Hougang Stn Exit C",
+     "road": "Hougang Ave 10",
+     "services": 12
+    },
+    {
+     "code": "62189",
+     "name": "S'goon Stn Exit D/Blk 416",
+     "road": "Upp S'goon Rd",
+     "services": 3
+    },
+    {
+     "code": "66359",
+     "name": "S'goon Stn Exit C/Blk 201",
+     "road": "S'goon Ctrl",
+     "services": 13
+    },
+    {
+     "code": "66351",
+     "name": "S'goon Stn Exit E",
+     "road": "S'goon Ctrl",
+     "services": 9
+    }
+   ],
+   "busStopCount": 242,
+   "nearby": [
+    "serangoon",
+    "sengkang",
+    "toa-payoh",
+    "geylang",
+    "ang-mo-kio"
+   ]
+  },
+  {
+   "slug": "jurong-east",
+   "name": "Jurong East",
+   "zh": "裕廊东",
+   "lat": 1.3329,
+   "lng": 103.7436,
+   "radius": 1800,
+   "lines": [
+    "NSL",
+    "EWL"
+   ],
+   "polyclinic": {
+    "name": "Bukit Batok Polyclinic",
+    "lat": 1.35205,
+    "lng": 103.74784,
+    "d": 2181
+   },
+   "busStops": [
+    {
+     "code": "29009",
+     "name": "Jurong Town Hall Int",
+     "road": "Venture Dr",
+     "services": 8
+    },
+    {
+     "code": "28009",
+     "name": "Jurong East Int",
+     "road": "Jurong Gateway Rd",
+     "services": 20
+    },
+    {
+     "code": "28239",
+     "name": "Jurong Town Hall Int",
+     "road": "Jurong Town Hall Rd",
+     "services": 14
+    },
+    {
+     "code": "28211",
+     "name": "Bef Jurong East Stn",
+     "road": "Jurong Gateway Rd",
+     "services": 19
+    },
+    {
+     "code": "28349",
+     "name": "Opp Chinese Gdn Stn",
+     "road": "Boon Lay Way",
+     "services": 4
+    },
+    {
+     "code": "28341",
+     "name": "Chinese Gdn Stn",
+     "road": "Boon Lay Way",
+     "services": 4
+    }
+   ],
+   "busStopCount": 133,
+   "nearby": [
+    "clementi",
+    "bukit-batok",
+    "jurong-west",
+    "tengah",
+    "choa-chu-kang"
+   ]
+  },
+  {
+   "slug": "jurong-west",
+   "name": "Jurong West",
+   "zh": "裕廊西",
+   "lat": 1.3404,
+   "lng": 103.709,
+   "radius": 2400,
+   "lines": [
+    "EWL"
+   ],
+   "polyclinic": {
+    "name": "Pioneer Polyclinic",
+    "lat": 1.33855,
+    "lng": 103.69898,
+    "d": 1133
+   },
+   "busStops": [
+    {
+     "code": "22009",
+     "name": "Boon Lay Int",
+     "road": "Jurong West Ctrl 3",
+     "services": 35
+    },
+    {
+     "code": "28099",
+     "name": "Opp Lakeside Stn",
+     "road": "Boon Lay Way",
+     "services": 11
+    },
+    {
+     "code": "22521",
+     "name": "Pioneer Stn Exit A",
+     "road": "Jurong West St 63",
+     "services": 6
+    },
+    {
+     "code": "28091",
+     "name": "Lakeside Stn",
+     "road": "Boon Lay Way",
+     "services": 13
+    },
+    {
+     "code": "22529",
+     "name": "Pioneer Stn Exit B",
+     "road": "Jurong West St 63",
+     "services": 9
+    }
+   ],
+   "busStopCount": 275,
+   "nearby": [
+    "jurong-east",
+    "tengah",
+    "bukit-batok",
+    "choa-chu-kang",
+    "clementi"
+   ]
+  },
+  {
+   "slug": "kallang-whampoa",
+   "name": "Kallang/Whampoa",
+   "zh": "加冷/黄埔",
+   "lat": 1.315,
+   "lng": 103.863,
+   "radius": 1800,
+   "lines": [
+    "EWL",
+    "NEL",
+    "DTL"
+   ],
+   "polyclinic": {
+    "name": "Kallang Polyclinic And Long Term Care",
+    "lat": 1.31685,
+    "lng": 103.8588,
+    "d": 510
+   },
+   "busStops": [
+    {
+     "code": "80039",
+     "name": "Opp Lor 1 Geylang Ter",
+     "road": "Geylang Rd",
+     "services": 13
+    },
+    {
+     "code": "80009",
+     "name": "Lor 1 Geylang Ter",
+     "road": "Lor 1 Geylang",
+     "services": 9
+    },
+    {
+     "code": "01109",
+     "name": "Queen St Ter",
+     "road": "Queen St",
+     "services": 1
+    },
+    {
+     "code": "52499",
+     "name": "St. Michael's Ter",
+     "road": "Whampoa Rd",
+     "services": 8
+    },
+    {
+     "code": "60011",
+     "name": "Bendemeer Stn Exit A",
+     "road": "Kallang Bahru",
+     "services": 6
+    },
+    {
+     "code": "60019",
+     "name": "Bendemeer Stn Exit B",
+     "road": "Kallang Bahru",
+     "services": 6
+    },
+    {
+     "code": "60199",
+     "name": "Boon Keng Stn/Blk 22",
+     "road": "Boon Keng Rd",
+     "services": 3
+    },
+    {
+     "code": "60119",
+     "name": "Opp Boon Keng Stn",
+     "road": "Bendemeer Rd",
+     "services": 13
+    },
+    {
+     "code": "60121",
+     "name": "Boon Keng Stn/Blk 102",
+     "road": "S'goon Rd",
+     "services": 11
+    },
+    {
+     "code": "07211",
+     "name": "Aft Farrer Pk Stn Exit G",
+     "road": "S'goon Rd",
+     "services": 11
+    }
+   ],
+   "busStopCount": 156,
+   "nearby": [
+    "toa-payoh",
+    "geylang",
+    "central-area",
+    "serangoon",
+    "marine-parade"
+   ]
+  },
+  {
+   "slug": "marine-parade",
+   "name": "Marine Parade",
+   "zh": "马林百列",
+   "lat": 1.302,
+   "lng": 103.907,
+   "radius": 1600,
+   "lines": [
+    "TEL",
+    "CCL"
+   ],
+   "polyclinic": {
+    "name": "Marine Parade Polyclinic",
+    "lat": 1.30255,
+    "lng": 103.90776,
+    "d": 104
+   },
+   "busStops": [
+    {
+     "code": "92049",
+     "name": "Marine Pde Stn/Parkway Pde",
+     "road": "Marine Parade Rd",
+     "services": 19
+    },
+    {
+     "code": "92041",
+     "name": "Marine Pde Stn Exit 2",
+     "road": "Marine Parade Rd",
+     "services": 15
+    },
+    {
+     "code": "92059",
+     "name": "Marine Pde Stn Exit 6",
+     "road": "Marine Parade Rd",
+     "services": 21
+    },
+    {
+     "code": "92051",
+     "name": "Marine Pde Stn Exit 4",
+     "road": "Marine Parade Rd",
+     "services": 16
+    },
+    {
+     "code": "92139",
+     "name": "Opp Caltex Stn",
+     "road": "East Coast Rd",
+     "services": 8
+    },
+    {
+     "code": "92131",
+     "name": "Caltex Stn",
+     "road": "East Coast Rd",
+     "services": 7
+    },
+    {
+     "code": "92071",
+     "name": "Marine Terr Stn Exit 4",
+     "road": "Marine Parade Rd",
+     "services": 14
+    },
+    {
+     "code": "92079",
+     "name": "Marine Terr Stn Exit 1",
+     "road": "Marine Parade Rd",
+     "services": 12
+    },
+    {
+     "code": "82059",
+     "name": "Bef Tg Katong Stn Exit 3",
+     "road": "Tg Katong Rd Sth",
+     "services": 4
+    },
+    {
+     "code": "82051",
+     "name": "Aft Tg Katong Stn Exit 2",
+     "road": "Tg Katong Rd Sth",
+     "services": 3
+    }
+   ],
+   "busStopCount": 86,
+   "nearby": [
+    "geylang",
+    "bedok",
+    "kallang-whampoa",
+    "central-area",
+    "toa-payoh"
+   ]
+  },
+  {
+   "slug": "pasir-ris",
+   "name": "Pasir Ris",
+   "zh": "巴西立",
+   "lat": 1.3721,
+   "lng": 103.9474,
+   "radius": 2200,
+   "lines": [
+    "EWL"
+   ],
+   "polyclinic": {
+    "name": "Pasir Ris Polyclinic",
+    "lat": 1.37307,
+    "lng": 103.94843,
+    "d": 157
+   },
+   "busStops": [
+    {
+     "code": "77329",
+     "name": "Opp Pasir Ris Int/Polyclinic",
+     "road": "Pasir Ris Dr 8",
+     "services": 3
+    },
+    {
+     "code": "77031",
+     "name": "Opp Pasir Ris Int/Mall",
+     "road": "Pasir Ris Ctrl",
+     "services": 7
+    },
+    {
+     "code": "77321",
+     "name": "Pasir Ris Int/Polyclinic",
+     "road": "Pasir Ris Dr 8",
+     "services": 4
+    },
+    {
+     "code": "77039",
+     "name": "Pasir Ris Int/Mall",
+     "road": "Pasir Ris Ctrl",
+     "services": 10
+    },
+    {
+     "code": "77009",
+     "name": "Pasir Ris Int",
+     "road": "Pasir Ris Dr 3",
+     "services": 20
+    },
+    {
+     "code": "74009",
+     "name": "Tampines Nth Int",
+     "road": "Tampines St 62",
+     "services": 6
+    },
+    {
+     "code": "75019",
+     "name": "Tampines Concourse Int",
+     "road": "Tampines Concourse",
+     "services": 1
+    },
+    {
+     "code": "76149",
+     "name": "Opp Tampines Stn/Int",
+     "road": "Tampines Ave 4",
+     "services": 11
+    },
+    {
+     "code": "75009",
+     "name": "Tampines Int",
+     "road": "Tampines Ctrl 1",
+     "services": 32
+    },
+    {
+     "code": "76141",
+     "name": "Tampines Stn/Int",
+     "road": "Tampines Ave 4",
+     "services": 9
+    }
+   ],
+   "busStopCount": 235,
+   "nearby": [
+    "tampines",
+    "bedok",
+    "punggol",
+    "sengkang",
+    "hougang"
+   ]
+  },
+  {
+   "slug": "punggol",
+   "name": "Punggol",
+   "zh": "榜鹅",
+   "lat": 1.4043,
+   "lng": 103.902,
+   "radius": 2200,
+   "lines": [
+    "NEL",
+    "PLRT"
+   ],
+   "polyclinic": {
+    "name": "Punggol Polyclinic",
+    "lat": 1.40316,
+    "lng": 103.91317,
+    "d": 1248
+   },
+   "busStops": [
+    {
+     "code": "65009",
+     "name": "Punggol Int",
+     "road": "Punggol Pl",
+     "services": 25
+    },
+    {
+     "code": "65259",
+     "name": "Punggol Stn/Int",
+     "road": "Punggol Ctrl",
+     "services": 12
+    },
+    {
+     "code": "65219",
+     "name": "Opp Punggol Int",
+     "road": "Punggol Pl",
+     "services": 2
+    },
+    {
+     "code": "65211",
+     "name": "Bef Punggol Int",
+     "road": "Punggol Pl",
+     "services": 2
+    },
+    {
+     "code": "69009",
+     "name": "Punggol Coast Int",
+     "road": "Sentul Wk",
+     "services": 7
+    },
+    {
+     "code": "67009",
+     "name": "Sengkang Int",
+     "road": "Sengkang Sq",
+     "services": 14
+    },
+    {
+     "code": "67759",
+     "name": "Compassvale Int",
+     "road": "Compassvale Rd",
+     "services": 0
+    },
+    {
+     "code": "65251",
+     "name": "Punggol Stn/Waterway Pt",
+     "road": "Punggol Ctrl",
+     "services": 7
+    },
+    {
+     "code": "65141",
+     "name": "Aft Soo Teck Stn",
+     "road": "Punggol Way",
+     "services": 8
+    },
+    {
+     "code": "65601",
+     "name": "Sumang Stn Exit B",
+     "road": "Punggol Ctrl",
+     "services": 3
+    }
+   ],
+   "busStopCount": 203,
+   "nearby": [
+    "sengkang",
+    "hougang",
+    "pasir-ris",
+    "serangoon",
+    "tampines"
+   ]
+  },
+  {
+   "slug": "queenstown",
+   "name": "Queenstown",
+   "zh": "女皇镇",
+   "lat": 1.2942,
+   "lng": 103.7861,
+   "radius": 2000,
+   "lines": [
+    "EWL",
+    "CCL"
+   ],
+   "polyclinic": {
+    "name": "Queenstown Polyclinic",
+    "lat": 1.29845,
+    "lng": 103.80108,
+    "d": 1731
+   },
+   "busStops": [
+    {
+     "code": "16009",
+     "name": "Kent Ridge Ter",
+     "road": "Clementi Rd",
+     "services": 9
+    },
+    {
+     "code": "11379",
+     "name": "Buona Vista Ter",
+     "road": "Nth Buona Vista Rd",
+     "services": 9
+    },
+    {
+     "code": "16139",
+     "name": "Bef Kent Ridge Ter",
+     "road": "Clementi Rd",
+     "services": 3
+    },
+    {
+     "code": "16131",
+     "name": "Opp Kent Ridge Ter",
+     "road": "Clementi Rd",
+     "services": 4
+    },
+    {
+     "code": "11001",
+     "name": "Opp Ghim Moh Ter",
+     "road": "Ghim Moh Rd",
+     "services": 3
+    },
+    {
+     "code": "11009",
+     "name": "Ghim Moh Ter",
+     "road": "Ghim Moh Rd",
+     "services": 3
+    },
+    {
+     "code": "18339",
+     "name": "Opp Kent Ridge Stn Exit A",
+     "road": "Lower Kent Ridge Rd",
+     "services": 2
+    },
+    {
+     "code": "18331",
+     "name": "Kent Ridge Stn Exit A/NUH",
+     "road": "Lower Kent Ridge Rd",
+     "services": 1
+    },
+    {
+     "code": "15131",
+     "name": "Kent Ridge Stn",
+     "road": "Sth Buona Vista Rd",
+     "services": 3
+    },
+    {
+     "code": "15139",
+     "name": "Kent Ridge Stn Exit B",
+     "road": "Sth Buona Vista Rd",
+     "services": 5
+    }
+   ],
+   "busStopCount": 178,
+   "nearby": [
+    "clementi",
+    "bukit-timah",
+    "bukit-merah",
+    "jurong-east",
+    "bukit-batok"
+   ]
+  },
+  {
+   "slug": "sembawang",
+   "name": "Sembawang",
+   "zh": "三巴旺",
+   "lat": 1.4491,
+   "lng": 103.8185,
+   "radius": 2000,
+   "lines": [
+    "NSL"
+   ],
+   "polyclinic": {
+    "name": "Sembawang Polyclinic",
+    "lat": 1.44821,
+    "lng": 103.82282,
+    "d": 490
+   },
+   "busStops": [
+    {
+     "code": "58009",
+     "name": "Sembawang Int",
+     "road": "Sembawang Vista",
+     "services": 17
+    },
+    {
+     "code": "58241",
+     "name": "Sembawang Int/Opp Blk 315",
+     "road": "Sembawang Vista",
+     "services": 3
+    },
+    {
+     "code": "58251",
+     "name": "Sun Plaza/ Sembawang Stn",
+     "road": "Sembawang Dr",
+     "services": 12
+    },
+    {
+     "code": "58211",
+     "name": "Sembawang Stn",
+     "road": "Sembawang Way",
+     "services": 9
+    },
+    {
+     "code": "58219",
+     "name": "Opp Sembawang Stn",
+     "road": "Sembawang Way",
+     "services": 12
+    },
+    {
+     "code": "58151",
+     "name": "Bef Sembawang Stn",
+     "road": "Canberra Rd",
+     "services": 9
+    },
+    {
+     "code": "58549",
+     "name": "Canberra Stn",
+     "road": "Canberra Link",
+     "services": 8
+    },
+    {
+     "code": "58541",
+     "name": "Opp Canberra Stn",
+     "road": "Canberra Link",
+     "services": 9
+    }
+   ],
+   "busStopCount": 149,
+   "nearby": [
+    "yishun",
+    "woodlands",
+    "ang-mo-kio",
+    "bukit-panjang",
+    "punggol"
+   ]
+  },
+  {
+   "slug": "sengkang",
+   "name": "Sengkang",
+   "zh": "盛港",
+   "lat": 1.3868,
+   "lng": 103.8914,
+   "radius": 2200,
+   "lines": [
+    "NEL",
+    "SLRT"
+   ],
+   "polyclinic": {
+    "name": "Sengkang Polyclinic",
+    "lat": 1.39269,
+    "lng": 103.89411,
+    "d": 721
+   },
+   "busStops": [
+    {
+     "code": "63009",
+     "name": "Buangkok Int",
+     "road": "Sengkang Ctrl",
+     "services": 5
+    },
+    {
+     "code": "67009",
+     "name": "Sengkang Int",
+     "road": "Sengkang Sq",
+     "services": 14
+    },
+    {
+     "code": "67759",
+     "name": "Compassvale Int",
+     "road": "Compassvale Rd",
+     "services": 0
+    },
+    {
+     "code": "64549",
+     "name": "Opp Hougang Ctrl Int",
+     "road": "Hougang Ctrl",
+     "services": 8
+    },
+    {
+     "code": "64541",
+     "name": "Hougang Ctrl Int",
+     "road": "Hougang Ctrl",
+     "services": 6
+    },
+    {
+     "code": "64009",
+     "name": "Hougang Ctrl Int",
+     "road": "Hougang Ctrl",
+     "services": 23
+    },
+    {
+     "code": "65211",
+     "name": "Bef Punggol Int",
+     "road": "Punggol Pl",
+     "services": 2
+    },
+    {
+     "code": "67299",
+     "name": "Renjong Stn Exit A",
+     "road": "Sengkang East Ave",
+     "services": 4
+    },
+    {
+     "code": "67291",
+     "name": "Renjong Stn Exit B",
+     "road": "Sengkang East Ave",
+     "services": 2
+    },
+    {
+     "code": "67609",
+     "name": "Buangkok Stn Exit A",
+     "road": "Sengkang Ctrl",
+     "services": 6
+    }
+   ],
+   "busStopCount": 291,
+   "nearby": [
+    "punggol",
+    "hougang",
+    "serangoon",
+    "ang-mo-kio",
+    "pasir-ris"
+   ]
+  },
+  {
+   "slug": "serangoon",
+   "name": "Serangoon",
+   "zh": "实龙岗",
+   "lat": 1.3554,
+   "lng": 103.8679,
+   "radius": 1800,
+   "lines": [
+    "NEL",
+    "CCL"
+   ],
+   "polyclinic": {
+    "name": "Serangoon Polyclinic",
+    "lat": 1.35089,
+    "lng": 103.87416,
+    "d": 858
+   },
+   "busStops": [
+    {
+     "code": "66009",
+     "name": "Serangoon Int",
+     "road": "S'goon Ave 2",
+     "services": 11
+    },
+    {
+     "code": "68009",
+     "name": "Woodleigh Int",
+     "road": "Bidadari Pk Dr",
+     "services": 3
+    },
+    {
+     "code": "66391",
+     "name": "Lor Chuan Stn Exit A",
+     "road": "S'goon Ave 3",
+     "services": 2
+    },
+    {
+     "code": "66389",
+     "name": "S'goon Stn Exit F",
+     "road": "S'goon Ave 2",
+     "services": 6
+    },
+    {
+     "code": "66709",
+     "name": "Lor Chuan Stn Exit B",
+     "road": "Lor Chuan",
+     "services": 4
+    },
+    {
+     "code": "66399",
+     "name": "Opp Lor Chuan Stn Exit B",
+     "road": "S'goon Ave 3",
+     "services": 2
+    },
+    {
+     "code": "66381",
+     "name": "Opp S'goon Stn Exit F",
+     "road": "S'goon Ave 2",
+     "services": 4
+    },
+    {
+     "code": "66359",
+     "name": "S'goon Stn Exit C/Blk 201",
+     "road": "S'goon Ctrl",
+     "services": 13
+    },
+    {
+     "code": "66351",
+     "name": "S'goon Stn Exit E",
+     "road": "S'goon Ctrl",
+     "services": 9
+    },
+    {
+     "code": "62131",
+     "name": "S'Goon Stn Exit B",
+     "road": "Upp S'goon Rd",
+     "services": 12
+    }
+   ],
+   "busStopCount": 140,
+   "nearby": [
+    "hougang",
+    "toa-payoh",
+    "ang-mo-kio",
+    "bishan",
+    "sengkang"
+   ]
+  },
+  {
+   "slug": "tampines",
+   "name": "Tampines",
+   "zh": "淡滨尼",
+   "lat": 1.354,
+   "lng": 103.944,
+   "radius": 2600,
+   "lines": [
+    "EWL",
+    "DTL"
+   ],
+   "polyclinic": {
+    "name": "Tampines Polyclinic",
+    "lat": 1.35728,
+    "lng": 103.94586,
+    "d": 419
+   },
+   "busStops": [
+    {
+     "code": "75009",
+     "name": "Tampines Int",
+     "road": "Tampines Ctrl 1",
+     "services": 32
+    },
+    {
+     "code": "76141",
+     "name": "Tampines Stn/Int",
+     "road": "Tampines Ave 4",
+     "services": 9
+    },
+    {
+     "code": "76149",
+     "name": "Opp Tampines Stn/Int",
+     "road": "Tampines Ave 4",
+     "services": 11
+    },
+    {
+     "code": "75019",
+     "name": "Tampines Concourse Int",
+     "road": "Tampines Concourse",
+     "services": 1
+    },
+    {
+     "code": "74009",
+     "name": "Tampines Nth Int",
+     "road": "Tampines St 62",
+     "services": 6
+    },
+    {
+     "code": "77031",
+     "name": "Opp Pasir Ris Int/Mall",
+     "road": "Pasir Ris Ctrl",
+     "services": 7
+    },
+    {
+     "code": "77039",
+     "name": "Pasir Ris Int/Mall",
+     "road": "Pasir Ris Ctrl",
+     "services": 10
+    },
+    {
+     "code": "77329",
+     "name": "Opp Pasir Ris Int/Polyclinic",
+     "road": "Pasir Ris Dr 8",
+     "services": 3
+    },
+    {
+     "code": "77321",
+     "name": "Pasir Ris Int/Polyclinic",
+     "road": "Pasir Ris Dr 8",
+     "services": 4
+    },
+    {
+     "code": "77009",
+     "name": "Pasir Ris Int",
+     "road": "Pasir Ris Dr 3",
+     "services": 20
+    }
+   ],
+   "busStopCount": 349,
+   "nearby": [
+    "pasir-ris",
+    "bedok",
+    "hougang",
+    "sengkang",
+    "geylang"
+   ]
+  },
+  {
+   "slug": "tengah",
+   "name": "Tengah",
+   "zh": "登加",
+   "lat": 1.374,
+   "lng": 103.73,
+   "radius": 1600,
+   "lines": [],
+   "polyclinic": {
+    "name": "Tengah Polyclinic",
+    "lat": 1.36047,
+    "lng": 103.73893,
+    "d": 1802
+   },
+   "busStops": [
+    {
+     "code": "41009",
+     "name": "Tengah Int",
+     "road": "Tengah Blvd",
+     "services": 16
+    }
+   ],
+   "busStopCount": 51,
+   "nearby": [
+    "choa-chu-kang",
+    "bukit-batok",
+    "jurong-west",
+    "bukit-panjang",
+    "jurong-east"
+   ]
+  },
+  {
+   "slug": "toa-payoh",
+   "name": "Toa Payoh",
+   "zh": "大巴窑",
+   "lat": 1.3343,
+   "lng": 103.8563,
+   "radius": 1800,
+   "lines": [
+    "NSL",
+    "CCL",
+    "TEL"
+   ],
+   "polyclinic": {
+    "name": "Toa Payoh Polyclinic",
+    "lat": 1.33458,
+    "lng": 103.85891,
+    "d": 292
+   },
+   "busStops": [
+    {
+     "code": "52499",
+     "name": "St. Michael's Ter",
+     "road": "Whampoa Rd",
+     "services": 8
+    },
+    {
+     "code": "52009",
+     "name": "Toa Payoh Int",
+     "road": "Lor 6 Toa Payoh",
+     "services": 25
+    },
+    {
+     "code": "52189",
+     "name": "Toa Payoh Stn",
+     "road": "Lor 2 Toa Payoh",
+     "services": 6
+    },
+    {
+     "code": "52181",
+     "name": "Opp Toa Payoh Stn",
+     "road": "Lor 2 Toa Payoh",
+     "services": 5
+    },
+    {
+     "code": "52179",
+     "name": "Braddell Stn/Blk 106",
+     "road": "Lor 1 Toa Payoh",
+     "services": 4
+    },
+    {
+     "code": "52171",
+     "name": "Braddell Stn/Blk 107",
+     "road": "Lor 1 Toa Payoh",
+     "services": 4
+    },
+    {
+     "code": "61069",
+     "name": "Potong Pasir Stn Exit A",
+     "road": "Potong Pasir Ave 1",
+     "services": 2
+    },
+    {
+     "code": "52161",
+     "name": "Braddell Stn/Blk 111",
+     "road": "Lor 1 Toa Payoh",
+     "services": 3
+    },
+    {
+     "code": "60261",
+     "name": "Potong Pasir Stn Exit C",
+     "road": "Upp S'goon Rd",
+     "services": 11
+    },
+    {
+     "code": "60269",
+     "name": "Potong Pasir Stn Exit B",
+     "road": "Upp S'goon Rd",
+     "services": 11
+    }
+   ],
+   "busStopCount": 173,
+   "nearby": [
+    "kallang-whampoa",
+    "serangoon",
+    "bishan",
+    "ang-mo-kio",
+    "geylang"
+   ]
+  },
+  {
+   "slug": "woodlands",
+   "name": "Woodlands",
+   "zh": "兀兰",
+   "lat": 1.4382,
+   "lng": 103.789,
+   "radius": 2600,
+   "lines": [
+    "NSL",
+    "TEL"
+   ],
+   "polyclinic": {
+    "name": "Woodlands Polyclinic",
+    "lat": 1.43079,
+    "lng": 103.77523,
+    "d": 1738
+   },
+   "busStops": [
+    {
+     "code": "47009",
+     "name": "Woodlands Temp Int",
+     "road": "Woodlands Sq",
+     "services": 9
+    },
+    {
+     "code": "46009",
+     "name": "Woodlands Int",
+     "road": "Woodlands Sq",
+     "services": 38
+    },
+    {
+     "code": "46008",
+     "name": "Woodlands Int",
+     "road": "Woodlands Sq",
+     "services": 9
+    },
+    {
+     "code": "46639",
+     "name": "W'lands Stn Exit 4",
+     "road": "Woodlands Ave 2",
+     "services": 7
+    },
+    {
+     "code": "46631",
+     "name": "W'lands Stn Exit 5",
+     "road": "Woodlands Ave 2",
+     "services": 8
+    },
+    {
+     "code": "46339",
+     "name": "Bef W'lands Stn Exit 7",
+     "road": "Woodlands Ave 2",
+     "services": 6
+    },
+    {
+     "code": "46989",
+     "name": "W'lands Sth Stn Exit 1",
+     "road": "Woodlands Ave 1",
+     "services": 3
+    },
+    {
+     "code": "47201",
+     "name": "W'lands Nth Stn",
+     "road": "Nth Woodlands Dr",
+     "services": 3
+    },
+    {
+     "code": "46771",
+     "name": "Opp Admiralty Stn",
+     "road": "Woodlands Ave 7",
+     "services": 6
+    },
+    {
+     "code": "46981",
+     "name": "W'lands Sth Stn Exit 2",
+     "road": "Woodlands Ave 1",
+     "services": 4
+    }
+   ],
+   "busStopCount": 228,
+   "nearby": [
+    "sembawang",
+    "yishun",
+    "bukit-panjang",
+    "choa-chu-kang",
+    "bukit-batok"
+   ]
+  },
+  {
+   "slug": "yishun",
+   "name": "Yishun",
+   "zh": "义顺",
+   "lat": 1.4304,
+   "lng": 103.8354,
+   "radius": 2400,
+   "lines": [
+    "NSL"
+   ],
+   "polyclinic": {
+    "name": "Yishun Polyclinic",
+    "lat": 1.43052,
+    "lng": 103.83919,
+    "d": 422
+   },
+   "busStops": [
+    {
+     "code": "59009",
+     "name": "Yishun Int",
+     "road": "Yishun Ave 2",
+     "services": 33
+    },
+    {
+     "code": "59159",
+     "name": "Opp Yishun Stn Exit B",
+     "road": "Yishun Ave 5",
+     "services": 3
+    },
+    {
+     "code": "59072",
+     "name": "Yishun Stn Exit E",
+     "road": "Yishun Ave 2",
+     "services": 8
+    },
+    {
+     "code": "59079",
+     "name": "Yishun Stn",
+     "road": "Yishun Ave 2",
+     "services": 9
+    },
+    {
+     "code": "59073",
+     "name": "Opp Yishun Stn",
+     "road": "Yishun Ave 2",
+     "services": 13
+    },
+    {
+     "code": "59671",
+     "name": "Bef Yishun Stn",
+     "road": "Yishun Ave 2",
+     "services": 2
+    },
+    {
+     "code": "59561",
+     "name": "Opp Khatib Stn Exit D",
+     "road": "Yishun Ring Rd",
+     "services": 5
+    },
+    {
+     "code": "59569",
+     "name": "Khatib Stn Exit D",
+     "road": "Yishun Ring Rd",
+     "services": 7
+    },
+    {
+     "code": "58549",
+     "name": "Canberra Stn",
+     "road": "Canberra Link",
+     "services": 8
+    },
+    {
+     "code": "58541",
+     "name": "Opp Canberra Stn",
+     "road": "Canberra Link",
+     "services": 9
+    }
+   ],
+   "busStopCount": 195,
+   "nearby": [
+    "sembawang",
+    "woodlands",
+    "ang-mo-kio",
+    "sengkang",
+    "punggol"
+   ]
+  }
+ ]
+}

@@ -7,6 +7,7 @@ Contact: bestappsclub@gmail.com. App Store developer page: https://apps.apple.co
 ## Singapore apps
 
 - [GoSG Bus](https://gosgapps.com/bus/): Live arrival times for every bus stop in Singapore from official LTA DataMall data; widgets, leave-now alerts, Apple Watch. Free, no ads. iPhone, iPad; Android beta.
+- [GoSG Neighbour](https://gosgapps.com/neighbour/): Today in your HDB town: NEA weather, PSI, hawker centre closures, dengue clusters, MRT status and holidays for each of Singapore's 27 HDB towns, then ask neighbours anonymously. Free iPhone app, coming soon. Daily town pages: https://gosgapps.com/neighbour/town/<town>/ (for example https://gosgapps.com/neighbour/town/tampines/), rebuilt every morning from data.gov.sg.
 - [GoSG Explore](https://gosgapps.com/explore/): Family days out in Singapore: stamps at 37 places from Singapore Zoo to Pulau Ubin, snap-to-identify animals and plants. Free to start, iPhone.
 - [GoSG Holiday](https://gosgapps.com/holiday/): Singapore public holidays (MOM) and MOE school holidays for 2026–2027 with countdown, long weekends and add-to-calendar. Free web page and iPhone app.
 - [PSLE Guide](https://gosgapps.com/psle/): Free web tool: enter a child's four PSLE ALs to see which Singapore secondary schools are safe, likely or a reach, with every school's cut-off point. English and Chinese.

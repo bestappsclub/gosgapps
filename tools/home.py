@@ -16,7 +16,7 @@ DEV_URL = "https://apps.apple.com/developer/id1632188995"
 LEGAL = "https://bestappsclub.github.io/application/"
 TODAY = date.today().isoformat()
 
-SG = ["bus", "explore", "holiday", "psle", "lorong", "lessonreel"]
+SG = ["bus", "neighbour", "explore", "holiday", "psle", "lorong", "lessonreel"]
 OTHER = ["wannianli", "oldground", "videoflow", "moviebox", "mezo", "notebuddy", "tapewell", "spotlens",
          "passportphoto", "upword", "phonics", "24math", "lookoo", "pocketgb", "wayglobe", "scarebox", "newsfold"]
 
@@ -32,6 +32,25 @@ LESSONREEL = """    <article class="app">
       </div>
     </article>"""
 
+
+
+def neighbour_card():
+    """GoSG Neighbour: page built by tools/neighbour/build.mjs; the store link appears once config.json says live."""
+    cfg = json.load(open(os.path.join(ROOT, "tools", "neighbour", "config.json")))
+    get = (f'<a class="get" href="https://apps.apple.com/sg/app/id{cfg["appId"]}?ct=gosg-home&amp;pt=127920570">Get on the App Store</a>'
+           if cfg.get("live") else '<span class="get" aria-disabled="true">Coming soon to the App Store</span>')
+    return f"""    <article class="app">
+      <a href="neighbour/" aria-label="GoSG Neighbour"><img src="neighbour/img/icon.jpg" alt="GoSG Neighbour icon" width="72" height="72" loading="lazy"></a>
+      <div>
+        <h2><a href="neighbour/">GoSG Neighbour</a></h2>
+        <p>Today in your HDB town: weather, PSI, hawker centre closures, dengue clusters and MRT status near you, from official data. Then ask your neighbours, anonymously. Free, iPhone.</p>
+        <div class="links">
+          {get}
+          <a href="neighbour/">More</a>
+          <a href="neighbour/#towns">27 towns today</a>
+        </div>
+      </div>
+    </article>"""
 
 def store(a):
     region = f"{a['store']}/" if a.get("store") else ""
@@ -76,6 +95,7 @@ def main():
         elif "lessonreel/icon" in art: old["lessonreel"] = art
         elif 'data-gen' in art: pass
     old["lessonreel"] = LESSONREEL
+    old["neighbour"] = neighbour_card()
 
     def get(s):
         return card(APPS[s]).replace('<article class="app">', '<article class="app" data-gen>', 1) if s in APPS else old[s]
