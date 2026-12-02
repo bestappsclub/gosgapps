@@ -1,0 +1,52 @@
+# Refreshes the HDB block pages (/map/b/<postal>/) once a month with the latest registered resale
+# transactions and the remaining lease as of the new month.
+# Free: public repo, a few minutes a month. No secrets: the HDB resale dataset is anonymous data.gov.sg open data.
+# fetch.mjs validates the download and keeps last month's resale.json if anything looks wrong (the job then fails
+# and nothing is published); build.mjs refuses to write when its inputs look incomplete. Commits only on change.
+# Block positions, car parks, schools etc. come from tools/blocks/data/static.json, refreshed by hand on the Mac
+# with tools/blocks/prepare.mjs when GoSG Map's bundled data is rebuilt.
+name: HDB block pages (monthly)
+
+on:
+  schedule:
+    - cron: "17 1 3 * *"   # 09:17 SGT on the 3rd of each month
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: blocks-monthly
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch HDB resale data (data.gov.sg)
+        run: node tools/blocks/fetch.mjs
+      - name: Build block pages
+        run: node tools/blocks/build.mjs
+      - name: Commit and push if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "gosgapps-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A map/b tools/blocks/data
+          git add sitemap-blocks-*.xml
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -q -m "HDB block pages: monthly refresh $(TZ=Asia/Singapore date +%F)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 10
+          done
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Pages build request failed (the push may still trigger one)"

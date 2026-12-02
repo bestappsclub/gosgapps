@@ -351,6 +351,10 @@ APPS["map"] = dict(
         ("What happened to Lorong?", "It's the same app, renamed GoSG Map in version 1.3 when the HDB block finder was added. Offline maps of Singapore and 60+ cities are still there."),
     ],
     related=["bus", "neighbour", "explore", "psle"],
+    extra_cards=[("/map/b/", "Web · every HDB block", "Look up any HDB block", "A page for each of 13,221 blocks: lease, resale prices, car parks, MRT and schools.")],
+    extra_html=('<section id="lookup"><div class="wrap narrow"><p class="eyebrow">On the web</p><h2>Look up any HDB block</h2>'
+                '<p class="lead dark">Every HDB block has a page on this site: year built, remaining lease, recent resale prices, the car parks that serve it with live free lots, the nearest MRT exit and bus stop, and primary schools within 1 km and 2 km. '
+                'Try <a href="/map/b/560406/">Blk 406 Ang Mo Kio Ave 10</a>, or <a href="/map/b/">browse all blocks by town and street</a>.</p></div></section>'),
     final="Find the block. Send the pin.",
     footer="Find any HDB block in Singapore by Blk number or postal code. Not affiliated with HDB or any government agency.",
     credit="Contains information from data.gov.sg under the Singapore Open Data Licence v1.0 · Map data © OpenStreetMap contributors",
