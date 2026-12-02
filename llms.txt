@@ -34,6 +34,7 @@ Contact: bestappsclub@gmail.com. App Store developer page: https://apps.apple.co
 
 - [Singapore bus guides](https://gosgapps.com/bus/guides/): how to check bus times, the last bus, Causeway cameras, widgets.
 - [Live bus times](https://gosgapps.com/bus/bus-times.html): search any Singapore bus stop for live arrivals in the browser.
+- [Woodlands & Tuas checkpoint traffic now](https://gosgapps.com/bus/checkpoint/): live LTA traffic camera photos of the Woodlands Causeway and Tuas Second Link (from data.gov.sg, refreshed every 2 minutes in the browser), cross-border buses to JB (160, 170, 170X, 950, CW1 to CW7), typical quieter times to cross, checkpoint hours (both 24 hours) and the RTS Link status. No queue-time estimates.
 - [3D bus map](https://gosgapps.com/bus/live/): a 3D map of Singapore with simulated buses moving along every real bus route; plays in the browser.
 - [Days-out guides](https://gosgapps.com/explore/guides/): Singapore Zoo vs Night Safari, rainy days with kids, Pulau Ubin, free places for families.
 - [Singapore public holidays 2027](https://gosgapps.com/holiday/2027/): all 11 public holidays from MOM (announced 18 Jun 2026), which fall on weekends, the 5 long weekends, a computed leave planner (1 to 5 days of leave), MOE 2027 school terms for primary, secondary and JC/MI, and .ics calendar files.
