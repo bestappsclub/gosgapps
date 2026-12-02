@@ -39,8 +39,8 @@ PAGES = {
         related=["explore", "holiday", "map", "chatgpt"]),
     "explore": dict(
         file="explore/index.html", id=6837199347, store="sg", name="GoSG Explore",
-        title="GoSG Explore – Zoo, gardens & nature passport for Singapore",
-        desc="Collect stamps at 37 places in Singapore, from the Zoo to Pulau Ubin, and snap animals and plants to identify them. Free family app for iPhone.",
+        title="GoSG Explore: SG Attractions – kids stamp hunt",
+        desc="Singapore attractions, parks and nature trails for families: collect a stamp at 37 places and snap animals and plants to identify them. Free iPhone app.",
         summary="<b>GoSG Explore</b> is a free-to-start iPhone app by Best Apps Club for family days out in Singapore: collect a stamp at 37 places from Singapore Zoo, Bird Paradise and the Botanic Gardens to Pulau Ubin, snap an animal or plant to find out what it is, and replay the day on a map. Optional Pro adds more identifications. On the Singapore App Store.",
         facts=[("Price", "Free to start; optional Pro subscription for more identifications"), ("Platforms", "iPhone and iPad; Android in beta"),
                ("Places", "37 stamp places across Singapore"), ("Privacy", "Photos stay on the phone; only a photo you choose to identify is sent, and it isn't kept")],
