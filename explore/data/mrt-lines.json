@@ -1,0 +1,4506 @@
+{
+ "v": 1,
+ "built": "2026-12-03",
+ "note": "Stations, codes and colours from GoSG Bus (MRTNetwork.swift). best_exit = the LTA exit nearest the first walkable pick; metres are straight-line from that pick's nearest exit. Picks reference our datasets; text is original.",
+ "attribution": "Contains information from LTA MRT Station Exit, STB Tourist Attractions, NParks Parks and Nature Playgardens, NHB Historic Sites, NEA Hawker Centres accessed from data.gov.sg (Singapore Open Data Licence v1.0). Malls, markets, station Chinese names and exit landmarks © OpenStreetMap contributors (ODbL).",
+ "tags": {
+  "shop": "购物",
+  "food": "美食",
+  "photo": "拍照",
+  "kids": "亲子"
+ },
+ "lines": [
+  {
+   "id": "EW",
+   "name_en": "East-West Line",
+   "name_zh": "东西线（绿线）",
+   "colour": "#009645",
+   "stations": [
+    {
+     "code": "EW1",
+     "codes": [
+      "EW1"
+     ],
+     "name_en": "Pasir Ris",
+     "name_zh": "巴西立",
+     "lat": 1.372864,
+     "lng": 103.949235,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "White Sands",
+      "Pasir Ris Public Library"
+     ],
+     "tags": [
+      "kids",
+      "food"
+     ],
+     "tags_zh": [
+      "亲子",
+      "美食"
+     ],
+     "tip_zh": "东边尽头站，周末带娃去公园和海边骑车，回来吃熟食中心。",
+     "tip_en": "End of the line: parks and the seafront for a family weekend, hawker food on the way back.",
+     "picks": [
+      {
+       "name": "Pasir Ris Town Park",
+       "lat": 1.371689,
+       "lng": 103.952406,
+       "source": "NParks Parks",
+       "name_zh": "白沙镇公园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "A",
+       "metres": 370,
+       "walkable": true
+      },
+      {
+       "name": "White Sands",
+       "lat": 1.372725,
+       "lng": 103.949635,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "白沙购物中心",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 40,
+       "walkable": true
+      },
+      {
+       "name": "Playground @ Pasir Ris Central Hawker Centre",
+       "lat": 1.373397,
+       "lng": 103.952039,
+       "source": "OpenStreetMap playgrounds",
+       "name_zh": "白沙中央熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 310,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "EW2",
+     "codes": [
+      "EW2",
+      "DT32"
+     ],
+     "name_en": "Tampines",
+     "name_zh": "淡滨尼",
+     "lat": 1.354316,
+     "lng": 103.943782,
+     "best_exit": "C",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Tampines Mall",
+      "Century Square"
+     ],
+     "tags": [
+      "shop",
+      "food",
+      "kids"
+     ],
+     "tags_zh": [
+      "购物",
+      "美食",
+      "亲子"
+     ],
+     "tip_zh": "三个商场围着车站，东部居民的周末商圈；天地中心有熟食和室内活动。",
+     "tip_en": "Three malls around the station — the east's weekend hub — plus food and indoor activities at Our Tampines Hub.",
+     "picks": [
+      {
+       "name": "Tampines Mall Carpark",
+       "lat": 1.352786,
+       "lng": 103.944476,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "淡滨尼广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "C",
+       "metres": 80,
+       "walkable": true
+      },
+      {
+       "name": "Century Square Carpark",
+       "lat": 1.352696,
+       "lng": 103.943753,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "世纪广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "C",
+       "metres": 150,
+       "walkable": true
+      },
+      {
+       "name": "Hawker Centre @ Our Tampines Hub",
+       "lat": 1.353776,
+       "lng": 103.939899,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "淡滨尼天地熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "F",
+       "metres": 310,
+       "walkable": true
+      },
+      {
+       "name": "Sun Plaza Park",
+       "lat": 1.358555,
+       "lng": 103.94344,
+       "source": "NParks Parks",
+       "name_zh": "太阳广场公园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "E",
+       "metres": 310,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "EW5",
+     "codes": [
+      "EW5"
+     ],
+     "name_en": "Bedok",
+     "name_zh": "勿洛",
+     "lat": 1.323971,
+     "lng": 103.929411,
+     "best_exit": "B",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Bedok Mall",
+      "Djitsun Mall Bedok"
+     ],
+     "tags": [
+      "food",
+      "shop"
+     ],
+     "tags_zh": [
+      "美食",
+      "购物"
+     ],
+     "tip_zh": "出站就是熟食中心，地道的邻里早餐。",
+     "tip_en": "A hawker centre right by the station for a proper neighbourhood breakfast.",
+     "picks": [
+      {
+       "name": "Bedok Interchange Hawker Centre",
+       "lat": 1.324666,
+       "lng": 103.930568,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "勿洛转换站熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "B",
+       "metres": 110,
+       "walkable": true
+      },
+      {
+       "name": "Bedok Mall",
+       "lat": 1.32463,
+       "lng": 103.929581,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "勿洛购物中心",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "B",
+       "metres": 40,
+       "walkable": true
+      },
+      {
+       "name": "Bedok Town Square",
+       "lat": 1.324947,
+       "lng": 103.930272,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "勿洛市镇广场",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 100,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "EW8",
+     "codes": [
+      "EW8",
+      "CC9"
+     ],
+     "name_en": "Paya Lebar",
+     "name_zh": "巴耶利峇",
+     "lat": 1.317721,
+     "lng": 103.892441,
+     "best_exit": "E",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "SingPost Centre",
+      "PLQ 1 Office Tower",
+      "PLQ 2 Office Tower"
+     ],
+     "tags": [
+      "food",
+      "shop",
+      "photo"
+     ],
+     "tags_zh": [
+      "美食",
+      "购物",
+      "拍照"
+     ],
+     "tip_zh": "马来文化的芽笼士乃巴刹，周边店屋色彩很适合拍照；往南走就是加东。",
+     "tip_en": "Geylang Serai's Malay market and colourful shophouses; walk south towards Katong.",
+     "picks": [
+      {
+       "name": "Geylang Serai Market",
+       "lat": 1.316736,
+       "lng": 103.898228,
+       "source": "NEA Hawker Centres",
+       "name_zh": "芽笼士乃巴刹",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "E",
+       "metres": 580,
+       "walkable": true
+      },
+      {
+       "name": "Paya Lebar Square",
+       "lat": 1.318837,
+       "lng": 103.892586,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "巴耶利峇广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "B",
+       "metres": 70,
+       "walkable": true
+      },
+      {
+       "name": "Tanjong Katong Complex",
+       "lat": 1.316177,
+       "lng": 103.894084,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "丹戎加东商场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "F",
+       "metres": 180,
+       "walkable": true
+      },
+      {
+       "name": "Katong–Joo Chiat",
+       "lat": 1.31,
+       "lng": 103.903,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "katong",
+       "name_zh": "加东–如切",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "F",
+       "metres": 1380,
+       "walkable": false
+      }
+     ]
+    },
+    {
+     "code": "EW12",
+     "codes": [
+      "EW12",
+      "DT14"
+     ],
+     "name_en": "Bugis",
+     "name_zh": "武吉士",
+     "lat": 1.299914,
+     "lng": 103.856562,
+     "best_exit": "C",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Bugis Junction",
+      "Bugis Plus",
+      "Boulder Movement"
+     ],
+     "tags": [
+      "shop",
+      "food",
+      "photo"
+     ],
+     "tags_zh": [
+      "购物",
+      "美食",
+      "拍照"
+     ],
+     "tip_zh": "武吉士街小商品 + 观音堂一带，步行就到甘榜格南和哈芝巷。",
+     "tip_en": "Bargain stalls on Bugis Street, Albert Centre for lunch, and a short walk to Kampong Gelam.",
+     "picks": [
+      {
+       "name": "Bugis Junction Tower",
+       "lat": 1.299902,
+       "lng": 103.856019,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "白沙浮广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "C",
+       "metres": 40,
+       "walkable": true
+      },
+      {
+       "name": "Bugis Street Back Lane",
+       "lat": 1.300902,
+       "lng": 103.855028,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "武吉士街",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 110,
+       "walkable": true
+      },
+      {
+       "name": "Queen Street Blk 270 (Albert Centre)",
+       "lat": 1.301102,
+       "lng": 103.854116,
+       "source": "NEA Hawker Centres",
+       "name_zh": "亚峇街熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 200,
+       "walkable": true
+      },
+      {
+       "name": "Kampong Gelam",
+       "lat": 1.3023,
+       "lng": 103.8597,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "kampongglam",
+       "name_zh": "甘榜格南",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "F",
+       "metres": 410,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "EW13",
+     "codes": [
+      "NS25",
+      "EW13"
+     ],
+     "name_en": "City Hall",
+     "name_zh": "政府大厦",
+     "lat": 1.293206,
+     "lng": 103.852441,
+     "best_exit": "B",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Peninsula Plaza",
+      "Funan",
+      "Saint Andrew's Cathedral"
+     ],
+     "tags": [
+      "photo",
+      "shop"
+     ],
+     "tags_zh": [
+      "拍照",
+      "购物"
+     ],
+     "tip_zh": "殖民时期老建筑最集中的一站，雨天走地下通道去莱佛士城和滨海一带。",
+     "tip_en": "The densest cluster of colonial landmarks; on rainy days use the underground links to Raffles City and the bay.",
+     "picks": [
+      {
+       "name": "National Gallery Singapore",
+       "lat": 1.2903,
+       "lng": 103.8515,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "nationalgallery",
+       "name_zh": "新加坡国家美术馆",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 320,
+       "walkable": true
+      },
+      {
+       "name": "Raffles City Shopping Centre",
+       "lat": 1.293818,
+       "lng": 103.853482,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "莱佛士城",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 80,
+       "walkable": true
+      },
+      {
+       "name": "CHIJMES Singapore",
+       "lat": 1.295,
+       "lng": 103.85168,
+       "source": "STB Tourist Attractions",
+       "name_zh": "赞美广场",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "D",
+       "metres": 170,
+       "walkable": true
+      },
+      {
+       "name": "St. Andrew's Cathedral",
+       "lat": 1.292188,
+       "lng": 103.852193,
+       "source": "NHB Monuments",
+       "name_zh": "圣安德烈座堂",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 100,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "EW15",
+     "codes": [
+      "EW15"
+     ],
+     "name_en": "Tanjong Pagar",
+     "name_zh": "丹戎巴葛",
+     "lat": 1.276506,
+     "lng": 103.846433,
+     "best_exit": "G",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Amoy Street Food Centre",
+      "Telok Ayer Park",
+      "Telok Ayer Chinese Methodist Church"
+     ],
+     "tags": [
+      "food",
+      "photo"
+     ],
+     "tags_zh": [
+      "美食",
+      "拍照"
+     ],
+     "tip_zh": "中午上班族排队的熟食中心多，错开 12–13 点更轻松。",
+     "tip_en": "Office-crowd hawker centres; go before noon or after 1pm.",
+     "picks": [
+      {
+       "name": "Amoy Street Food Centre (Telok Ayer Food Centre)",
+       "lat": 1.279231,
+       "lng": 103.846619,
+       "source": "NEA Hawker Centres",
+       "name_zh": "厦门街熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "G",
+       "metres": 170,
+       "walkable": true
+      },
+      {
+       "name": "Tanjong Pagar Plaza Blk 6 (Blk 6 Tanjong Pagar Plaza Market and Food Centre)",
+       "lat": 1.276614,
+       "lng": 103.843162,
+       "source": "NEA Hawker Centres",
+       "name_zh": "丹戎巴葛广场熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 190,
+       "walkable": true
+      },
+      {
+       "name": "Red Dot Design Museum, Singapore",
+       "lat": 1.278,
+       "lng": 103.84572,
+       "source": "STB Tourist Attractions",
+       "name_zh": "红点设计博物馆",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "G",
+       "metres": 140,
+       "walkable": true
+      },
+      {
+       "name": "Guoco Tower",
+       "lat": 1.277038,
+       "lng": 103.845688,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "国浩大厦",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "I",
+       "metres": 70,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "EW17",
+     "codes": [
+      "EW17"
+     ],
+     "name_en": "Tiong Bahru",
+     "name_zh": "中峇鲁",
+     "lat": 1.286061,
+     "lng": 103.827244,
+     "best_exit": "B",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Tiong Bahru Plaza",
+      "Former PSB Academy Campus (Delta)",
+      "Confucius Mandarin Institute"
+     ],
+     "tags": [
+      "food",
+      "photo"
+     ],
+     "tags_zh": [
+      "美食",
+      "拍照"
+     ],
+     "tip_zh": "30 年代的流线型老组屋 + 咖啡店，市场楼上是熟食中心。",
+     "tip_en": "1930s streamline flats and cafés, with a hawker centre above the wet market.",
+     "picks": [
+      {
+       "name": "Tiong Bahru Market",
+       "lat": 1.284786,
+       "lng": 103.832182,
+       "source": "NEA Hawker Centres",
+       "name_zh": "中峇鲁巴刹",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "B",
+       "metres": 550,
+       "walkable": true
+      },
+      {
+       "name": "Tiong Bahru",
+       "lat": 1.2855,
+       "lng": 103.831,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "tiongbahru",
+       "name_zh": "中峇鲁老组屋区",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 400,
+       "walkable": true
+      },
+      {
+       "name": "Tiong Bahru Plaza",
+       "lat": 1.286433,
+       "lng": 103.827644,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "中峇鲁广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "B",
+       "metres": 20,
+       "walkable": true
+      },
+      {
+       "name": "Tiong Bahru Park",
+       "lat": 1.287617,
+       "lng": 103.824027,
+       "source": "NParks Parks",
+       "name_zh": "中峇鲁公园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "A",
+       "metres": 390,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "EW24",
+     "codes": [
+      "NS1",
+      "EW24"
+     ],
+     "name_en": "Jurong East",
+     "name_zh": "裕廊东",
+     "lat": 1.333211,
+     "lng": 103.742365,
+     "best_exit": "C",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "JEM",
+      "Jurong Health Services",
+      "JEM Tower"
+     ],
+     "tags": [
+      "shop",
+      "kids"
+     ],
+     "tags_zh": [
+      "购物",
+      "亲子"
+     ],
+     "tip_zh": "西部商场集中地，步行可到科学馆（周一通常休馆）。",
+     "tip_en": "The west's mall cluster, and a walk to the Science Centre (usually closed Mondays).",
+     "picks": [
+      {
+       "name": "JEM",
+       "lat": 1.332687,
+       "lng": 103.743213,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "JEM 商场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "C",
+       "metres": 50,
+       "walkable": true
+      },
+      {
+       "name": "Westgate",
+       "lat": 1.334389,
+       "lng": 103.742791,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "Westgate 商场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "D",
+       "metres": 110,
+       "walkable": true
+      },
+      {
+       "name": "Science Centre Singapore",
+       "lat": 1.333,
+       "lng": 103.736,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "sciencecentre",
+       "name_zh": "新加坡科学馆",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "A",
+       "metres": 650,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "EW25",
+     "codes": [
+      "EW25"
+     ],
+     "name_en": "Chinese Garden",
+     "name_zh": "裕华园",
+     "lat": 1.341996,
+     "lng": 103.732785,
+     "best_exit": "B",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [],
+     "tags": [
+      "photo",
+      "kids"
+     ],
+     "tags_zh": [
+      "拍照",
+      "亲子"
+     ],
+     "tip_zh": "湖边宝塔和石桥，往西走是裕廊湖花园的大草坪和戏水区。",
+     "tip_en": "Lakeside pagodas and bridges, then the lawns and water play of Jurong Lake Gardens.",
+     "picks": [
+      {
+       "name": "Chinese Garden Singapore",
+       "lat": 1.339,
+       "lng": 103.73,
+       "source": "STB Tourist Attractions",
+       "name_zh": "裕华园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 450,
+       "walkable": true
+      },
+      {
+       "name": "Jurong Lake Gardens",
+       "lat": 1.3383,
+       "lng": 103.728,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "juronglake",
+       "name_zh": "裕廊湖花园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "A",
+       "metres": 660,
+       "walkable": true
+      },
+      {
+       "name": "Yuhua Place Market & Food Center",
+       "lat": 1.345303,
+       "lng": 103.73162,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "裕华坊熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 330,
+       "walkable": true
+      }
+     ]
+    }
+   ],
+   "combos": [
+    {
+     "title_zh": "老街美食 city walk",
+     "title_en": "Old streets and hawker food",
+     "station_codes": [
+      "EW15",
+      "EW17"
+     ],
+     "desc_zh": "上午厦门街熟食中心，下午中峇鲁老组屋 + 咖啡店。",
+     "desc_en": "Amoy Street for lunch, then Tiong Bahru's old flats and cafés."
+    },
+    {
+     "title_zh": "东部马来文化半日",
+     "title_en": "Malay heritage half-day",
+     "station_codes": [
+      "EW8",
+      "EW12"
+     ],
+     "desc_zh": "芽笼士乃巴刹吃早餐，再去甘榜格南看苏丹回教堂。",
+     "desc_en": "Breakfast at Geylang Serai, then Sultan Mosque in Kampong Gelam."
+    },
+    {
+     "title_zh": "西部遛娃一天",
+     "title_en": "Family day in the west",
+     "station_codes": [
+      "EW24",
+      "EW25"
+     ],
+     "desc_zh": "科学馆玩一上午，下午去裕廊湖花园戏水。",
+     "desc_en": "Science Centre in the morning, Jurong Lake Gardens' water play after."
+    }
+   ]
+  },
+  {
+   "id": "NS",
+   "name_en": "North-South Line",
+   "name_zh": "南北线（红线）",
+   "colour": "#D42E12",
+   "stations": [
+    {
+     "code": "NS14",
+     "codes": [
+      "NS14"
+     ],
+     "name_en": "Khatib",
+     "name_zh": "卡迪",
+     "lat": 1.417404,
+     "lng": 103.832937,
+     "best_exit": null,
+     "best_exit_source": null,
+     "best_exit_landmarks": [],
+     "tags": [
+      "kids"
+     ],
+     "tags_zh": [
+      "亲子"
+     ],
+     "tip_zh": "去万态野生动物园的换乘站：出站转 M2 接驳巴士（只收卡或手机支付）。",
+     "tip_en": "Change here for Mandai: the M2 shuttle bus (card or phone payment only).",
+     "picks": [
+      {
+       "name": "Singapore Zoo",
+       "lat": 1.4043,
+       "lng": 103.793,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "zoo",
+       "name_zh": "新加坡动物园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "B",
+       "metres": 4640,
+       "walkable": false
+      },
+      {
+       "name": "River Wonders",
+       "lat": 1.4046,
+       "lng": 103.7899,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "riverwonders",
+       "name_zh": "河川生态园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "B",
+       "metres": 4960,
+       "walkable": false
+      },
+      {
+       "name": "Night Safari",
+       "lat": 1.4021,
+       "lng": 103.7881,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "nightsafari",
+       "name_zh": "夜间野生动物园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "B",
+       "metres": 5240,
+       "walkable": false
+      }
+     ]
+    },
+    {
+     "code": "NS16",
+     "codes": [
+      "NS16"
+     ],
+     "name_en": "Ang Mo Kio",
+     "name_zh": "宏茂桥",
+     "lat": 1.369618,
+     "lng": 103.849676,
+     "best_exit": "C",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Ang Mo Kio Hub",
+      "Ang Mo Kio Library",
+      "Centro"
+     ],
+     "tags": [
+      "food",
+      "shop"
+     ],
+     "tags_zh": [
+      "美食",
+      "购物"
+     ],
+     "tip_zh": "典型的组屋区生活：商场、熟食中心和公园都在走路范围。",
+     "tip_en": "Everyday HDB-town life: a mall, hawker food and a park, all walkable.",
+     "picks": [
+      {
+       "name": "Ang Mo Kio Hub",
+       "lat": 1.369321,
+       "lng": 103.848523,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "宏茂桥中心",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "C",
+       "metres": 90,
+       "walkable": true
+      },
+      {
+       "name": "Ang Mo Kio Ave 6 Blk 724 (Blk 724 Ang Mo Kio Market)",
+       "lat": 1.372173,
+       "lng": 103.84651,
+       "source": "NEA Hawker Centres",
+       "name_zh": "宏茂桥 724 熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "C",
+       "metres": 440,
+       "walkable": true
+      },
+      {
+       "name": "Ang Mo Kio Town Garden East",
+       "lat": 1.370571,
+       "lng": 103.850286,
+       "source": "NParks Parks",
+       "name_zh": "宏茂桥镇东公园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "D",
+       "metres": 90,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NS17",
+     "codes": [
+      "NS17",
+      "CC15"
+     ],
+     "name_en": "Bishan",
+     "name_zh": "碧山",
+     "lat": 1.350863,
+     "lng": 103.848692,
+     "best_exit": "E",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [],
+     "tags": [
+      "kids",
+      "shop"
+     ],
+     "tags_zh": [
+      "亲子",
+      "购物"
+     ],
+     "tip_zh": "商场楼顶有花园，附近游乐场适合遛娃。",
+     "tip_en": "A mall with a roof garden and playgrounds nearby.",
+     "picks": [
+      {
+       "name": "Junction 8 Roof Garden",
+       "lat": 1.350892,
+       "lng": 103.848634,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "第八站购物中心",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "E",
+       "metres": 30,
+       "walkable": true
+      },
+      {
+       "name": "Clockface Playground",
+       "lat": 1.350626,
+       "lng": 103.850479,
+       "source": "OpenStreetMap playgrounds",
+       "name_zh": "钟面游乐场",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "D",
+       "metres": 60,
+       "walkable": true
+      },
+      {
+       "name": "Kim San Leng Food Centre",
+       "lat": 1.349222,
+       "lng": 103.849911,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "金山岭咖啡店",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "D",
+       "metres": 210,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NS19",
+     "codes": [
+      "NS19"
+     ],
+     "name_en": "Toa Payoh",
+     "name_zh": "大巴窑",
+     "lat": 1.332741,
+     "lng": 103.847285,
+     "best_exit": "B",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Toa Payoh Mall"
+     ],
+     "tags": [
+      "food",
+      "photo",
+      "kids"
+     ],
+     "tags_zh": [
+      "美食",
+      "拍照",
+      "亲子"
+     ],
+     "tip_zh": "新加坡早期的组屋镇之一，市镇公园里的老瞭望塔很出片。",
+     "tip_en": "One of the early HDB towns; the old lookout tower in the town park is photogenic.",
+     "picks": [
+      {
+       "name": "Toa Payoh Town Park",
+       "lat": 1.33057,
+       "lng": 103.847955,
+       "source": "NParks Parks",
+       "name_zh": "大巴窑市镇公园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 200,
+       "walkable": true
+      },
+      {
+       "name": "HDB Hub",
+       "lat": 1.33355,
+       "lng": 103.847598,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "建屋局总部",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "C",
+       "metres": 70,
+       "walkable": true
+      },
+      {
+       "name": "Toa Payoh Lorong 1 Blk 127 (Toa Payoh West Market and Food Court)",
+       "lat": 1.338104,
+       "lng": 103.844733,
+       "source": "NEA Hawker Centres",
+       "name_zh": "大巴窑西熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "D",
+       "metres": 570,
+       "walkable": true
+      },
+      {
+       "name": "Sun Yat Sen Memorial Hall",
+       "lat": 1.328,
+       "lng": 103.84692,
+       "source": "STB Tourist Attractions",
+       "name_zh": "晚晴园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 490,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NS22",
+     "codes": [
+      "NS22",
+      "TE14"
+     ],
+     "name_en": "Orchard",
+     "name_zh": "乌节",
+     "lat": 1.303789,
+     "lng": 103.83186,
+     "best_exit": "5",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "ION Orchard"
+     ],
+     "tags": [
+      "shop",
+      "food"
+     ],
+     "tags_zh": [
+      "购物",
+      "美食"
+     ],
+     "tip_zh": "乌节路的中心站，商场之间有地下通道；12 月晚上整条街亮圣诞灯。",
+     "tip_en": "The heart of Orchard Road with underground links between malls; Christmas lights every December evening.",
+     "picks": [
+      {
+       "name": "ION Orchard",
+       "lat": 1.304025,
+       "lng": 103.832025,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "ION Orchard",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "5",
+       "metres": 10,
+       "walkable": true
+      },
+      {
+       "name": "Wisma Atria",
+       "lat": 1.303741,
+       "lng": 103.833235,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "威士马广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "3",
+       "metres": 70,
+       "walkable": true
+      },
+      {
+       "name": "Tangs",
+       "lat": 1.304755,
+       "lng": 103.833069,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "董厦",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "1",
+       "metres": 60,
+       "walkable": true
+      },
+      {
+       "name": "Food Opera",
+       "lat": 1.304111,
+       "lng": 103.831949,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "ION 美食广场",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "5",
+       "metres": 20,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NS23",
+     "codes": [
+      "NS23"
+     ],
+     "name_en": "Somerset",
+     "name_zh": "索美塞",
+     "lat": 1.300368,
+     "lng": 103.83884,
+     "best_exit": "B",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "313@Somerset",
+      "Emerald Hill",
+      "Orchard Shopping Centre"
+     ],
+     "tags": [
+      "shop",
+      "photo"
+     ],
+     "tags_zh": [
+      "购物",
+      "拍照"
+     ],
+     "tip_zh": "年轻人的逛街段，拐进翡翠山看彩色土生华人老屋。",
+     "tip_en": "Shopping for the young crowd; detour up Emerald Hill for Peranakan terraces.",
+     "picks": [
+      {
+       "name": "313@Somerset",
+       "lat": 1.301004,
+       "lng": 103.83825,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "313@Somerset",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "B",
+       "metres": 40,
+       "walkable": true
+      },
+      {
+       "name": "Orchard Central",
+       "lat": 1.300572,
+       "lng": 103.84002,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "乌节中央城",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "D",
+       "metres": 50,
+       "walkable": true
+      },
+      {
+       "name": "Emerald Hill",
+       "lat": 1.302524,
+       "lng": 103.83923,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "翡翠山土生华人店屋",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 210,
+       "walkable": true
+      },
+      {
+       "name": "Don Don Donki",
+       "lat": 1.300794,
+       "lng": 103.8395,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "唐吉诃德",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "D",
+       "metres": 70,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NS24",
+     "codes": [
+      "NS24",
+      "NE6",
+      "CC1"
+     ],
+     "name_en": "Dhoby Ghaut",
+     "name_zh": "多美歌",
+     "lat": 1.299411,
+     "lng": 103.845502,
+     "best_exit": "D",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Plaza Singapura"
+     ],
+     "tags": [
+      "shop",
+      "photo"
+     ],
+     "tags_zh": [
+      "购物",
+      "拍照"
+     ],
+     "tip_zh": "三线换乘站，旁边福康宁的螺旋树洞是热门机位。",
+     "tip_en": "A three-line interchange; the spiral 'tree tunnel' at Fort Canning is a popular photo spot.",
+     "picks": [
+      {
+       "name": "Plaza Singapura Forecourt",
+       "lat": 1.299759,
+       "lng": 103.845099,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "狮城大厦",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "D",
+       "metres": 20,
+       "walkable": true
+      },
+      {
+       "name": "Fort Canning Tree Tunnel",
+       "lat": 1.297295,
+       "lng": 103.846312,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "福康宁树洞",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 140,
+       "walkable": true
+      },
+      {
+       "name": "Istana Park",
+       "lat": 1.299264,
+       "lng": 103.843988,
+       "source": "NParks Parks",
+       "name_zh": "总统府公园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "C",
+       "metres": 90,
+       "walkable": true
+      },
+      {
+       "name": "Fort Canning Park",
+       "lat": 1.2947,
+       "lng": 103.846,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "fortcanning",
+       "name_zh": "福康宁公园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "A",
+       "metres": 430,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NS25",
+     "codes": [
+      "NS25",
+      "EW13"
+     ],
+     "name_en": "City Hall",
+     "name_zh": "政府大厦",
+     "lat": 1.293206,
+     "lng": 103.852441,
+     "best_exit": "B",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Peninsula Plaza",
+      "Funan",
+      "Saint Andrew's Cathedral"
+     ],
+     "tags": [
+      "photo",
+      "shop"
+     ],
+     "tags_zh": [
+      "拍照",
+      "购物"
+     ],
+     "tip_zh": "殖民时期老建筑最集中的一站，雨天走地下通道去莱佛士城和滨海一带。",
+     "tip_en": "The densest cluster of colonial landmarks; on rainy days use the underground links to Raffles City and the bay.",
+     "picks": [
+      {
+       "name": "National Gallery Singapore",
+       "lat": 1.2903,
+       "lng": 103.8515,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "nationalgallery",
+       "name_zh": "新加坡国家美术馆",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 320,
+       "walkable": true
+      },
+      {
+       "name": "Raffles City Shopping Centre",
+       "lat": 1.293818,
+       "lng": 103.853482,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "莱佛士城",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 80,
+       "walkable": true
+      },
+      {
+       "name": "CHIJMES Singapore",
+       "lat": 1.295,
+       "lng": 103.85168,
+       "source": "STB Tourist Attractions",
+       "name_zh": "赞美广场",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "D",
+       "metres": 170,
+       "walkable": true
+      },
+      {
+       "name": "St. Andrew's Cathedral",
+       "lat": 1.292188,
+       "lng": 103.852193,
+       "source": "NHB Monuments",
+       "name_zh": "圣安德烈座堂",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 100,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NS26",
+     "codes": [
+      "NS26",
+      "EW14"
+     ],
+     "name_en": "Raffles Place",
+     "name_zh": "莱佛士坊",
+     "lat": 1.283704,
+     "lng": 103.851415,
+     "best_exit": "H",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Asian Civilisations Museum",
+      "BOC",
+      "Maybank"
+     ],
+     "tags": [
+      "photo",
+      "food"
+     ],
+     "tags_zh": [
+      "拍照",
+      "美食"
+     ],
+     "tip_zh": "走到河边就是鱼尾狮；金融区午饭时间熟食中心很挤。",
+     "tip_en": "Walk to the river for the Merlion; CBD hawker centres are packed at lunchtime.",
+     "picks": [
+      {
+       "name": "Merlion Park",
+       "lat": 1.2868,
+       "lng": 103.8545,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "merlion",
+       "name_zh": "鱼尾狮公园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "H",
+       "metres": 360,
+       "walkable": true
+      },
+      {
+       "name": "Market Street Hawker Centre",
+       "lat": 1.284774,
+       "lng": 103.850234,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "马吉街熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "B",
+       "metres": 140,
+       "walkable": true
+      },
+      {
+       "name": "CapitaSpring Sky Garden",
+       "lat": 1.283972,
+       "lng": 103.850029,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "凯德凯源空中花园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "D",
+       "metres": 150,
+       "walkable": true
+      },
+      {
+       "name": "The River Merchants",
+       "lat": 1.28609,
+       "lng": 103.852409,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "河畔雕塑",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "H",
+       "metres": 130,
+       "walkable": true
+      }
+     ]
+    }
+   ],
+   "combos": [
+    {
+     "title_zh": "乌节路一条街逛到底",
+     "title_en": "Orchard Road end to end",
+     "station_codes": [
+      "NS22",
+      "NS23",
+      "NS24"
+     ],
+     "desc_zh": "从 ION 一路往东逛，绕进翡翠山，最后到福康宁看树洞。",
+     "desc_en": "Walk east from ION, detour up Emerald Hill, end at Fort Canning's tree tunnel."
+    },
+    {
+     "title_zh": "市区地标打卡",
+     "title_en": "Civic district landmarks",
+     "station_codes": [
+      "NS25",
+      "NS26"
+     ],
+     "desc_zh": "美术馆、老教堂，然后沿河走到鱼尾狮。",
+     "desc_en": "The gallery and old churches, then along the river to the Merlion."
+    },
+    {
+     "title_zh": "组屋区一日生活",
+     "title_en": "A day in the heartlands",
+     "station_codes": [
+      "NS16",
+      "NS17",
+      "NS19"
+     ],
+     "desc_zh": "三个老镇各吃一顿熟食中心，看看本地人的日常。",
+     "desc_en": "A hawker meal in each of three older towns — everyday Singapore."
+    }
+   ]
+  },
+  {
+   "id": "NE",
+   "name_en": "North East Line",
+   "name_zh": "东北线（紫线）",
+   "colour": "#9900AA",
+   "stations": [
+    {
+     "code": "NE1",
+     "codes": [
+      "NE1",
+      "CC29"
+     ],
+     "name_en": "HarbourFront",
+     "name_zh": "港湾",
+     "lat": 1.265411,
+     "lng": 103.8215,
+     "best_exit": "E",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "VivoCity"
+     ],
+     "tags": [
+      "shop",
+      "kids",
+      "photo"
+     ],
+     "tags_zh": [
+      "购物",
+      "亲子",
+      "拍照"
+     ],
+     "tip_zh": "去圣淘沙的起点：怡丰城 3 楼搭捷运，或从 1 楼走免费跨海步道。",
+     "tip_en": "Gateway to Sentosa: Sentosa Express from VivoCity Level 3, or the free Boardwalk from Level 1.",
+     "picks": [
+      {
+       "name": "VivoCity Car Park",
+       "lat": 1.264729,
+       "lng": 103.821512,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "怡丰城",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "E",
+       "metres": 30,
+       "walkable": true
+      },
+      {
+       "name": "Sentosa",
+       "lat": 1.2494,
+       "lng": 103.8303,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "sentosa",
+       "name_zh": "圣淘沙",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "A",
+       "metres": 1950,
+       "walkable": false
+      },
+      {
+       "name": "Seah Im Food Centre",
+       "lat": 1.266641,
+       "lng": 103.819174,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "佘影熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 160,
+       "walkable": true
+      },
+      {
+       "name": "Southern Ridges & Henderson Waves",
+       "lat": 1.2757,
+       "lng": 103.8155,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "southernridges",
+       "name_zh": "南部山脊",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 1210,
+       "walkable": false
+      }
+     ]
+    },
+    {
+     "code": "NE3",
+     "codes": [
+      "EW16",
+      "NE3",
+      "TE17"
+     ],
+     "name_en": "Outram Park",
+     "name_zh": "欧南园",
+     "lat": 1.280728,
+     "lng": 103.839077,
+     "best_exit": "6",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Outram Polyclinic",
+      "Health Promotion Board"
+     ],
+     "tags": [
+      "food",
+      "photo"
+     ],
+     "tags_zh": [
+      "美食",
+      "拍照"
+     ],
+     "tip_zh": "三线换乘，走去达士敦一带的店屋和咖啡店，往东就是牛车水。",
+     "tip_en": "Three-line interchange; walk to the Duxton shophouses and cafés, Chinatown is just east.",
+     "picks": [
+      {
+       "name": "NUS Baba House - Singapore Peranakan Architecture",
+       "lat": 1.277,
+       "lng": 103.83731,
+       "source": "STB Tourist Attractions",
+       "name_zh": "NUS 峇峇屋",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "6",
+       "metres": 270,
+       "walkable": true
+      },
+      {
+       "name": "Duxton Plain Park",
+       "lat": 1.281122,
+       "lng": 103.841419,
+       "source": "NParks Parks",
+       "name_zh": "达士敦平原公园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "4",
+       "metres": 150,
+       "walkable": true
+      },
+      {
+       "name": "Tong Ah Eating House",
+       "lat": 1.280108,
+       "lng": 103.841476,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "东亚餐室",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "4",
+       "metres": 120,
+       "walkable": true
+      },
+      {
+       "name": "Pearl's Hill City Park",
+       "lat": 1.284513,
+       "lng": 103.838729,
+       "source": "NParks Parks",
+       "name_zh": "珍珠山城市公园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "8",
+       "metres": 250,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NE4",
+     "codes": [
+      "NE4",
+      "DT19"
+     ],
+     "name_en": "Chinatown",
+     "name_zh": "牛车水",
+     "lat": 1.284641,
+     "lng": 103.844073,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Chinatown Heritage Centre",
+      "Singapore Coin and Notes Museum",
+      "New Bridge Centre"
+     ],
+     "tags": [
+      "food",
+      "shop",
+      "photo"
+     ],
+     "tags_zh": [
+      "美食",
+      "购物",
+      "拍照"
+     ],
+     "tip_zh": "佛牙寺、宝塔街手信、熟食中心一次逛完。",
+     "tip_en": "Temple, souvenirs on Pagoda Street and hawker food in one stop.",
+     "picks": [
+      {
+       "name": "Chinatown",
+       "lat": 1.2834,
+       "lng": 103.844,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "chinatown",
+       "name_zh": "牛车水",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 40,
+       "walkable": true
+      },
+      {
+       "name": "Smith Street Blk 335 (Chinatown Complex Market)",
+       "lat": 1.282275,
+       "lng": 103.843239,
+       "source": "NEA Hawker Centres",
+       "name_zh": "牛车水大厦熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 170,
+       "walkable": true
+      },
+      {
+       "name": "New Market Road Blk 32 (People's Park Food Centre)",
+       "lat": 1.284859,
+       "lng": 103.842579,
+       "source": "NEA Hawker Centres",
+       "name_zh": "珍珠坊熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "C",
+       "metres": 30,
+       "walkable": true
+      },
+      {
+       "name": "Chinatown Heritage Centre",
+       "lat": 1.283496,
+       "lng": 103.84433,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "牛车水原貌馆",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 60,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NE5",
+     "codes": [
+      "NE5"
+     ],
+     "name_en": "Clarke Quay",
+     "name_zh": "克拉码头",
+     "lat": 1.288616,
+     "lng": 103.846565,
+     "best_exit": "C",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [],
+     "tags": [
+      "food",
+      "photo",
+      "kids"
+     ],
+     "tags_zh": [
+      "美食",
+      "拍照",
+      "亲子"
+     ],
+     "tip_zh": "河边夜景和餐厅，白天去中心商场的室内游乐场。",
+     "tip_en": "Riverside lights and restaurants at night; an indoor playground in the mall by day.",
+     "picks": [
+      {
+       "name": "Clarke Quay",
+       "lat": 1.2906,
+       "lng": 103.8465,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "clarkequay",
+       "name_zh": "克拉码头",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "C",
+       "metres": 140,
+       "walkable": true
+      },
+      {
+       "name": "Clarke Quay Central",
+       "lat": 1.288991,
+       "lng": 103.846755,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "克拉码头中心",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "G",
+       "metres": 30,
+       "walkable": true
+      },
+      {
+       "name": "Hong Lim Park",
+       "lat": 1.286332,
+       "lng": 103.847051,
+       "source": "NParks Parks",
+       "name_zh": "芳林公园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 130,
+       "walkable": true
+      },
+      {
+       "name": "The Polliwogs",
+       "lat": 1.289277,
+       "lng": 103.846981,
+       "source": "OpenStreetMap playgrounds",
+       "name_zh": "Polliwogs 室内游乐场",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "F",
+       "metres": 20,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NE6",
+     "codes": [
+      "NS24",
+      "NE6",
+      "CC1"
+     ],
+     "name_en": "Dhoby Ghaut",
+     "name_zh": "多美歌",
+     "lat": 1.299411,
+     "lng": 103.845502,
+     "best_exit": "D",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Plaza Singapura"
+     ],
+     "tags": [
+      "shop",
+      "photo"
+     ],
+     "tags_zh": [
+      "购物",
+      "拍照"
+     ],
+     "tip_zh": "三线换乘站，旁边福康宁的螺旋树洞是热门机位。",
+     "tip_en": "A three-line interchange; the spiral 'tree tunnel' at Fort Canning is a popular photo spot.",
+     "picks": [
+      {
+       "name": "Plaza Singapura Forecourt",
+       "lat": 1.299759,
+       "lng": 103.845099,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "狮城大厦",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "D",
+       "metres": 20,
+       "walkable": true
+      },
+      {
+       "name": "Fort Canning Tree Tunnel",
+       "lat": 1.297295,
+       "lng": 103.846312,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "福康宁树洞",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 140,
+       "walkable": true
+      },
+      {
+       "name": "Istana Park",
+       "lat": 1.299264,
+       "lng": 103.843988,
+       "source": "NParks Parks",
+       "name_zh": "总统府公园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "C",
+       "metres": 90,
+       "walkable": true
+      },
+      {
+       "name": "Fort Canning Park",
+       "lat": 1.2947,
+       "lng": 103.846,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "fortcanning",
+       "name_zh": "福康宁公园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "A",
+       "metres": 430,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NE7",
+     "codes": [
+      "NE7",
+      "DT12"
+     ],
+     "name_en": "Little India",
+     "name_zh": "小印度",
+     "lat": 1.306748,
+     "lng": 103.849279,
+     "best_exit": "C",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Tekka Centre",
+      "Tekka Food Centre",
+      "Tekka Wet Market"
+     ],
+     "tags": [
+      "food",
+      "photo",
+      "shop"
+     ],
+     "tags_zh": [
+      "美食",
+      "拍照",
+      "购物"
+     ],
+     "tip_zh": "竹脚中心吃印度煎饼和咖喱，彩色老屋就在出站不远。",
+     "tip_en": "Prata and curry at Tekka Centre; the rainbow villa is a short walk away.",
+     "picks": [
+      {
+       "name": "Buffalo Road Blk 665 (Tekka Centre/Zhu Jiao Market)",
+       "lat": 1.306187,
+       "lng": 103.850586,
+       "source": "NEA Hawker Centres",
+       "name_zh": "竹脚中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "C",
+       "metres": 100,
+       "walkable": true
+      },
+      {
+       "name": "House of Tan Teng Niah",
+       "lat": 1.307079,
+       "lng": 103.850954,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "陈东龄故居",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "E",
+       "metres": 80,
+       "walkable": true
+      },
+      {
+       "name": "Sri Veeramakaliamman Temple: Hindu Temple in Singapore",
+       "lat": 1.308,
+       "lng": 103.85258,
+       "source": "STB Tourist Attractions",
+       "name_zh": "维拉玛卡里亚曼兴都庙",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "E",
+       "metres": 260,
+       "walkable": true
+      },
+      {
+       "name": "Indian Heritage Centre",
+       "lat": 1.305675,
+       "lng": 103.85225,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "印度文化馆",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "E",
+       "metres": 290,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NE8",
+     "codes": [
+      "NE8"
+     ],
+     "name_en": "Farrer Park",
+     "name_zh": "花拉公园",
+     "lat": 1.312161,
+     "lng": 103.854337,
+     "best_exit": "H",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "City Square Mall",
+      "City Green",
+      "Marne Road Temple"
+     ],
+     "tags": [
+      "shop",
+      "kids"
+     ],
+     "tags_zh": [
+      "购物",
+      "亲子"
+     ],
+     "tip_zh": "去慕斯达法中心买手信，城市广场旁边有生态游乐场。",
+     "tip_en": "Souvenirs at Mustafa Centre; an eco-playground beside City Square Mall.",
+     "picks": [
+      {
+       "name": "City Square Mall",
+       "lat": 1.311392,
+       "lng": 103.856599,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "城市广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "H",
+       "metres": 80,
+       "walkable": true
+      },
+      {
+       "name": "City Green",
+       "lat": 1.311847,
+       "lng": 103.856022,
+       "source": "NParks Parks",
+       "name_zh": "城市绿地",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "H",
+       "metres": 10,
+       "walkable": true
+      },
+      {
+       "name": "Mustafa Centre addition",
+       "lat": 1.310766,
+       "lng": 103.854901,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "慕斯达法中心",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "I",
+       "metres": 150,
+       "walkable": true
+      },
+      {
+       "name": "Sakya Muni Buddha Gaya Temple",
+       "lat": 1.314722,
+       "lng": 103.856857,
+       "source": "NHB Historic Sites",
+       "name_zh": "释迦牟尼菩提迦耶寺",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 270,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NE12",
+     "codes": [
+      "NE12",
+      "CC13"
+     ],
+     "name_en": "Serangoon",
+     "name_zh": "实龙岗",
+     "lat": 1.350262,
+     "lng": 103.873297,
+     "best_exit": "F",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Serangoon Bus Interchange",
+      "Zhonghua Secondary School"
+     ],
+     "tags": [
+      "shop",
+      "kids",
+      "food"
+     ],
+     "tags_zh": [
+      "购物",
+      "亲子",
+      "美食"
+     ],
+     "tip_zh": "东北部最大的商场之一，下雨天遛娃的好去处。",
+     "tip_en": "One of the north-east's biggest malls — a rainy-day option with kids.",
+     "picks": [
+      {
+       "name": "nex",
+       "lat": 1.35061,
+       "lng": 103.872058,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "NEX 购物中心",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "F",
+       "metres": 80,
+       "walkable": true
+      },
+      {
+       "name": "KidzPlay",
+       "lat": 1.350836,
+       "lng": 103.872284,
+       "source": "OpenStreetMap playgrounds",
+       "name_zh": "KidzPlay",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "G",
+       "metres": 70,
+       "walkable": true
+      },
+      {
+       "name": "Serangoon Central Village",
+       "lat": 1.353244,
+       "lng": 103.870951,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "实龙岗中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "F",
+       "metres": 260,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "NE17",
+     "codes": [
+      "NE17"
+     ],
+     "name_en": "Punggol",
+     "name_zh": "榜鹅",
+     "lat": 1.404816,
+     "lng": 103.902205,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Waterway Point"
+     ],
+     "tags": [
+      "kids",
+      "photo",
+      "shop"
+     ],
+     "tags_zh": [
+      "亲子",
+      "拍照",
+      "购物"
+     ],
+     "tip_zh": "商场后面就是榜鹅水道，骑车可以一路到科尼岛。",
+     "tip_en": "The waterway starts behind the mall; cycle all the way to Coney Island.",
+     "picks": [
+      {
+       "name": "Waterway Point",
+       "lat": 1.40664,
+       "lng": 103.902132,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "榜鹅水滨坊",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 150,
+       "walkable": true
+      },
+      {
+       "name": "Coney Island Park",
+       "lat": 1.41,
+       "lng": 103.922,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "coney",
+       "name_zh": "科尼岛公园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 2220,
+       "walkable": false
+      },
+      {
+       "name": "Happy Park",
+       "lat": 1.406926,
+       "lng": 103.902144,
+       "source": "OpenStreetMap playgrounds",
+       "name_zh": "Happy Park 游乐场",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "A",
+       "metres": 180,
+       "walkable": true
+      }
+     ]
+    }
+   ],
+   "combos": [
+    {
+     "title_zh": "三大族群街区一日游",
+     "title_en": "Chinatown to Little India",
+     "station_codes": [
+      "NE4",
+      "NE5",
+      "NE7"
+     ],
+     "desc_zh": "牛车水吃午饭，河边散步，晚上去小印度吃咖喱。",
+     "desc_en": "Lunch in Chinatown, a riverside walk, curry in Little India at night."
+    },
+    {
+     "title_zh": "圣淘沙前后",
+     "title_en": "Before and after Sentosa",
+     "station_codes": [
+      "NE1",
+      "NE3"
+     ],
+     "desc_zh": "怡丰城出发去圣淘沙，回程在达士敦一带吃晚饭。",
+     "desc_en": "VivoCity to Sentosa, dinner around Duxton on the way back."
+    },
+    {
+     "title_zh": "榜鹅水道骑车",
+     "title_en": "Punggol waterway ride",
+     "station_codes": [
+      "NE17"
+     ],
+     "desc_zh": "从水滨坊出发，沿水道骑车或散步到科尼岛。",
+     "desc_en": "From Waterway Point, ride or walk along the waterway to Coney Island."
+    }
+   ]
+  },
+  {
+   "id": "CC",
+   "name_en": "Circle Line",
+   "name_zh": "环线（黄线）",
+   "colour": "#FA9E0D",
+   "stations": [
+    {
+     "code": "CC2",
+     "codes": [
+      "CC2"
+     ],
+     "name_en": "Bras Basah",
+     "name_zh": "百胜",
+     "lat": 1.297001,
+     "lng": 103.850526,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "China Cultural Centre",
+      "Bras Basah Complex",
+      "SMU Administration Building"
+     ],
+     "tags": [
+      "photo",
+      "shop"
+     ],
+     "tags_zh": [
+      "拍照",
+      "购物"
+     ],
+     "tip_zh": "文艺小区：美术馆、老教堂、书店，适合慢慢走。",
+     "tip_en": "The arts district: museums, old churches and bookshops for a slow walk.",
+     "picks": [
+      {
+       "name": "Singapore Art Museum",
+       "lat": 1.297,
+       "lng": 103.851068,
+       "source": "STB Tourist Attractions",
+       "name_zh": "新加坡美术馆",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 30,
+       "walkable": true
+      },
+      {
+       "name": "Cathedral of the Good Shepherd",
+       "lat": 1.296032,
+       "lng": 103.851236,
+       "source": "NHB Monuments",
+       "name_zh": "善牧主教座堂",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 80,
+       "walkable": true
+      },
+      {
+       "name": "Bencoolen Underground Mall",
+       "lat": 1.298181,
+       "lng": 103.849647,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "明古连街",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "D",
+       "metres": 90,
+       "walkable": true
+      },
+      {
+       "name": "Maghain Aboth Synagogue",
+       "lat": 1.298,
+       "lng": 103.85081,
+       "source": "STB Tourist Attractions",
+       "name_zh": "马海阿布犹太教堂",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "E",
+       "metres": 70,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "CC3",
+     "codes": [
+      "CC3"
+     ],
+     "name_en": "Esplanade",
+     "name_zh": "滨海中心",
+     "lat": 1.293194,
+     "lng": 103.855681,
+     "best_exit": "D",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "CityLink Mall",
+      "Marina Square"
+     ],
+     "tags": [
+      "photo",
+      "shop"
+     ],
+     "tags_zh": [
+      "拍照",
+      "购物"
+     ],
+     "tip_zh": "榴莲顶的艺术中心，周五到周日户外剧场常有免费演出。",
+     "tip_en": "The 'durian' arts centre; free shows at the Outdoor Theatre on Fri–Sun and public holidays.",
+     "picks": [
+      {
+       "name": "Esplanade",
+       "lat": 1.2898,
+       "lng": 103.8555,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "esplanade",
+       "name_zh": "滨海艺术中心",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "D",
+       "metres": 320,
+       "walkable": true
+      },
+      {
+       "name": "War Memorial Park",
+       "lat": 1.292825,
+       "lng": 103.854818,
+       "source": "NParks Parks",
+       "name_zh": "战争纪念公园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "G",
+       "metres": 90,
+       "walkable": true
+      },
+      {
+       "name": "CityLink Mall",
+       "lat": 1.292321,
+       "lng": 103.854503,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "城联广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "G",
+       "metres": 150,
+       "walkable": true
+      },
+      {
+       "name": "Marina Square",
+       "lat": 1.291291,
+       "lng": 103.856165,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "滨海广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "D",
+       "metres": 150,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "CC4",
+     "codes": [
+      "CC4",
+      "DT15"
+     ],
+     "name_en": "Promenade",
+     "name_zh": "宝门廊",
+     "lat": 1.293226,
+     "lng": 103.860349,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [],
+     "tags": [
+      "shop",
+      "photo",
+      "kids"
+     ],
+     "tags_zh": [
+      "购物",
+      "拍照",
+      "亲子"
+     ],
+     "tip_zh": "摩天轮和新达城都在附近，室内乐园适合雨天带娃。",
+     "tip_en": "Near the Singapore Flyer and Suntec City; an indoor play park for rainy days.",
+     "picks": [
+      {
+       "name": "Singapore Flyer",
+       "lat": 1.2893,
+       "lng": 103.8631,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "flyer",
+       "name_zh": "新加坡摩天观景轮",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 380,
+       "walkable": true
+      },
+      {
+       "name": "Suntec City",
+       "lat": 1.294274,
+       "lng": 103.860639,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "新达城",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "C",
+       "metres": 50,
+       "walkable": true
+      },
+      {
+       "name": "SuperPark",
+       "lat": 1.295964,
+       "lng": 103.858696,
+       "source": "OpenStreetMap playgrounds",
+       "name_zh": "SuperPark 室内乐园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "C",
+       "metres": 270,
+       "walkable": true
+      },
+      {
+       "name": "Youth Olympic Park",
+       "lat": 1.289033,
+       "lng": 103.860639,
+       "source": "NParks Parks",
+       "name_zh": "青奥公园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 300,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "CC6",
+     "codes": [
+      "CC6"
+     ],
+     "name_en": "Stadium",
+     "name_zh": "体育场",
+     "lat": 1.302941,
+     "lng": 103.875313,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Kallang Wave Mall",
+      "Singapore Indoor Stadium",
+      "Kallang Theatre"
+     ],
+     "tags": [
+      "kids",
+      "shop"
+     ],
+     "tags_zh": [
+      "亲子",
+      "购物"
+     ],
+     "tip_zh": "国家体育场旁边，看看体育博物馆，再去河边的商场吃饭。",
+     "tip_en": "Next to the National Stadium: the sports museum, then a meal at the waterfront mall.",
+     "picks": [
+      {
+       "name": "Kallang Wave Mall",
+       "lat": 1.303301,
+       "lng": 103.873091,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "加冷波浪购物中心",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 170,
+       "walkable": true
+      },
+      {
+       "name": "Singapore Sports Museum",
+       "lat": 1.301378,
+       "lng": 103.873444,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "新加坡体育博物馆",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "A",
+       "metres": 170,
+       "walkable": true
+      },
+      {
+       "name": "Leisure Park Kallang",
+       "lat": 1.302344,
+       "lng": 103.876633,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "加冷休闲公园",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "B",
+       "metres": 120,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "CC8",
+     "codes": [
+      "CC8"
+     ],
+     "name_en": "Dakota",
+     "name_zh": "达科达",
+     "lat": 1.308455,
+     "lng": 103.888643,
+     "best_exit": "B",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Old Airport Road Food Centre & Shopping Mall",
+      "Broadrick Secondary School",
+      "Mountbatten Community Club"
+     ],
+     "tags": [
+      "food"
+     ],
+     "tags_zh": [
+      "美食"
+     ],
+     "tip_zh": "专门为旧机场路熟食中心来一趟，摊位多，带纸巾占座。",
+     "tip_en": "Come just for Old Airport Road Food Centre — lots of stalls. Locals 'chope' seats with a tissue packet.",
+     "picks": [
+      {
+       "name": "Old Airport Road Blk 51 (51 Old Airport Road Food Centre and Shopping Mall)",
+       "lat": 1.308252,
+       "lng": 103.885809,
+       "source": "NEA Hawker Centres",
+       "name_zh": "旧机场路熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "B",
+       "metres": 240,
+       "walkable": true
+      },
+      {
+       "name": "Dong Ji Fried Kway Teow",
+       "lat": 1.308503,
+       "lng": 103.88602,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "炒粿条摊",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "B",
+       "metres": 220,
+       "walkable": true
+      },
+      {
+       "name": "Kim Satay",
+       "lat": 1.307987,
+       "lng": 103.885575,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "沙爹摊",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "B",
+       "metres": 270,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "CC19",
+     "codes": [
+      "CC19",
+      "DT9"
+     ],
+     "name_en": "Botanic Gardens",
+     "name_zh": "植物园",
+     "lat": 1.32261,
+     "lng": 103.815446,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Cluny Court",
+      "Serene Centre",
+      "Adam Food Centre"
+     ],
+     "tags": [
+      "photo",
+      "kids",
+      "food"
+     ],
+     "tags_zh": [
+      "拍照",
+      "亲子",
+      "美食"
+     ],
+     "tip_zh": "走武吉知马门进植物园；儿童花园周一不开（公共假期除外）。",
+     "tip_en": "Enter by the Bukit Timah gate; the Children's Garden is closed on Mondays (except public holidays).",
+     "picks": [
+      {
+       "name": "Singapore Botanic Gardens",
+       "lat": 1.3138,
+       "lng": 103.8159,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "botanic",
+       "name_zh": "新加坡植物园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 980,
+       "walkable": true
+      },
+      {
+       "name": "Jacob Ballas Children'S Garden",
+       "lat": 1.320957,
+       "lng": 103.817888,
+       "source": "NParks Nature Playgardens",
+       "name_zh": "雅格巴拉斯儿童花园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "B",
+       "metres": 290,
+       "walkable": true
+      },
+      {
+       "name": "Adam Road Food Centre",
+       "lat": 1.32416,
+       "lng": 103.814166,
+       "source": "NEA Hawker Centres",
+       "name_zh": "亚当路熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 200,
+       "walkable": true
+      },
+      {
+       "name": "Cluny Court",
+       "lat": 1.32266,
+       "lng": 103.814266,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "克鲁尼阁",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 80,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "CC21",
+     "codes": [
+      "CC21"
+     ],
+     "name_en": "Holland Village",
+     "name_zh": "荷兰村",
+     "lat": 1.311,
+     "lng": 103.795887,
+     "best_exit": "B",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Holland Village Park"
+     ],
+     "tags": [
+      "food",
+      "shop"
+     ],
+     "tags_zh": [
+      "美食",
+      "购物"
+     ],
+     "tip_zh": "外国人很多的咖啡餐厅区，晚上比白天热闹。",
+     "tip_en": "Cafés and bars with an expat crowd, livelier at night.",
+     "picks": [
+      {
+       "name": "Holland Village Market and Food Centre",
+       "lat": 1.311073,
+       "lng": 103.794876,
+       "source": "NEA Hawker Centres",
+       "name_zh": "荷兰村熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "B",
+       "metres": 100,
+       "walkable": true
+      },
+      {
+       "name": "One Holland Village",
+       "lat": 1.311087,
+       "lng": 103.794203,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "One Holland Village",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "B",
+       "metres": 170,
+       "walkable": true
+      },
+      {
+       "name": "Holland Road Shopping Centre",
+       "lat": 1.310298,
+       "lng": 103.79538,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "荷兰路购物中心",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "C",
+       "metres": 60,
+       "walkable": true
+      },
+      {
+       "name": "Holland Village Park",
+       "lat": 1.31173,
+       "lng": 103.795544,
+       "source": "NParks Parks",
+       "name_zh": "荷兰村公园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "B",
+       "metres": 80,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "CC27",
+     "codes": [
+      "CC27"
+     ],
+     "name_en": "Labrador Park",
+     "name_zh": "拉柏多公园",
+     "lat": 1.272107,
+     "lng": 103.802356,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Alexandra Retail Centre",
+      "mTower",
+      "Labrador Tower"
+     ],
+     "tags": [
+      "photo",
+      "kids"
+     ],
+     "tags_zh": [
+      "拍照",
+      "亲子"
+     ],
+     "tip_zh": "海边步道 + 二战炮台遗迹，傍晚凉快。",
+     "tip_en": "Seaside boardwalk and old WWII gun emplacements; cooler in the evening.",
+     "picks": [
+      {
+       "name": "Labrador Nature Reserve",
+       "lat": 1.2665,
+       "lng": 103.802,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "labrador",
+       "name_zh": "拉柏多自然保护区",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 630,
+       "walkable": true
+      },
+      {
+       "name": "Labrador Villa Park",
+       "lat": 1.270529,
+       "lng": 103.800909,
+       "source": "NParks Parks",
+       "name_zh": "拉柏多别墅公园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "A",
+       "metres": 240,
+       "walkable": true
+      },
+      {
+       "name": "Alexandra Retail Centre",
+       "lat": 1.273913,
+       "lng": 103.80157,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "亚历山大零售中心",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 220,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "CC29",
+     "codes": [
+      "NE1",
+      "CC29"
+     ],
+     "name_en": "HarbourFront",
+     "name_zh": "港湾",
+     "lat": 1.265411,
+     "lng": 103.8215,
+     "best_exit": "E",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "VivoCity"
+     ],
+     "tags": [
+      "shop",
+      "kids",
+      "photo"
+     ],
+     "tags_zh": [
+      "购物",
+      "亲子",
+      "拍照"
+     ],
+     "tip_zh": "去圣淘沙的起点：怡丰城 3 楼搭捷运，或从 1 楼走免费跨海步道。",
+     "tip_en": "Gateway to Sentosa: Sentosa Express from VivoCity Level 3, or the free Boardwalk from Level 1.",
+     "picks": [
+      {
+       "name": "VivoCity Car Park",
+       "lat": 1.264729,
+       "lng": 103.821512,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "怡丰城",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "E",
+       "metres": 30,
+       "walkable": true
+      },
+      {
+       "name": "Sentosa",
+       "lat": 1.2494,
+       "lng": 103.8303,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "sentosa",
+       "name_zh": "圣淘沙",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "A",
+       "metres": 1950,
+       "walkable": false
+      },
+      {
+       "name": "Seah Im Food Centre",
+       "lat": 1.266641,
+       "lng": 103.819174,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "佘影熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 160,
+       "walkable": true
+      },
+      {
+       "name": "Southern Ridges & Henderson Waves",
+       "lat": 1.2757,
+       "lng": 103.8155,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "southernridges",
+       "name_zh": "南部山脊",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 1210,
+       "walkable": false
+      }
+     ]
+    },
+    {
+     "code": "CC34",
+     "codes": [
+      "CC34",
+      "DT16"
+     ],
+     "name_en": "Bayfront",
+     "name_zh": "海湾舫",
+     "lat": 1.282089,
+     "lng": 103.859205,
+     "best_exit": "B",
+     "best_exit_source": "https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here.html",
+     "best_exit_landmarks": [
+      "Floral Fantasy"
+     ],
+     "tags": [
+      "photo",
+      "shop",
+      "kids"
+     ],
+     "tags_zh": [
+      "拍照",
+      "购物",
+      "亲子"
+     ],
+     "tip_zh": "B 出口地下通道去滨海湾花园；金沙商场在另一头。",
+     "tip_en": "Exit B and the linkway for Gardens by the Bay; the Marina Bay Sands mall is the other way.",
+     "picks": [
+      {
+       "name": "Gardens by the Bay",
+       "lat": 1.2816,
+       "lng": 103.8636,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "gardensbay",
+       "name_zh": "滨海湾花园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "B",
+       "metres": 440,
+       "walkable": true
+      },
+      {
+       "name": "Marina Bay Sands",
+       "lat": 1.2834,
+       "lng": 103.8607,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "mbs",
+       "name_zh": "滨海湾金沙",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 130,
+       "walkable": true
+      },
+      {
+       "name": "ArtScience Museum Singapore",
+       "lat": 1.286,
+       "lng": 103.85929,
+       "source": "STB Tourist Attractions",
+       "name_zh": "艺术科学博物馆",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "D",
+       "metres": 350,
+       "walkable": true
+      },
+      {
+       "name": "The Shoppes at Marina Bay Sands",
+       "lat": 1.284881,
+       "lng": 103.859586,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "金沙购物商城",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "C",
+       "metres": 230,
+       "walkable": true
+      }
+     ]
+    }
+   ],
+   "combos": [
+    {
+     "title_zh": "滨海湾夜景线",
+     "title_en": "Marina Bay by night",
+     "station_codes": [
+      "CC3",
+      "CC4",
+      "CC34"
+     ],
+     "desc_zh": "艺术中心看免费演出，摩天轮附近散步，最后去花园看灯光秀。",
+     "desc_en": "A free show at Esplanade, a stroll by the Flyer, then the Gardens' light show."
+    },
+    {
+     "title_zh": "植物园 + 荷兰村",
+     "title_en": "Botanic Gardens and Holland V",
+     "station_codes": [
+      "CC19",
+      "CC21"
+     ],
+     "desc_zh": "早上逛植物园，中午去荷兰村吃饭喝咖啡。",
+     "desc_en": "Morning in the Gardens, lunch and coffee in Holland Village."
+    },
+    {
+     "title_zh": "南部海边半日",
+     "title_en": "Southern coast half-day",
+     "station_codes": [
+      "CC27",
+      "CC29"
+     ],
+     "desc_zh": "拉柏多海边步道，再去怡丰城屋顶看海。",
+     "desc_en": "Labrador's seaside boardwalk, then VivoCity's rooftop by the sea."
+    },
+    {
+     "title_zh": "专程吃一顿",
+     "title_en": "Just for the food",
+     "station_codes": [
+      "CC8"
+     ],
+     "desc_zh": "旧机场路熟食中心，挑三四摊分着吃。",
+     "desc_en": "Old Airport Road Food Centre — share dishes from three or four stalls."
+    }
+   ]
+  },
+  {
+   "id": "DT",
+   "name_en": "Downtown Line",
+   "name_zh": "滨海市区线（蓝线）",
+   "colour": "#005EC4",
+   "stations": [
+    {
+     "code": "DT5",
+     "codes": [
+      "DT5"
+     ],
+     "name_en": "Beauty World",
+     "name_zh": "美世界",
+     "lat": 1.341087,
+     "lng": 103.775732,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Beauty World Plaza",
+      "Beauty World Food Centre",
+      "Bukit Timah Shopping Center"
+     ],
+     "tags": [
+      "food",
+      "photo"
+     ],
+     "tags_zh": [
+      "美食",
+      "拍照"
+     ],
+     "tip_zh": "去武吉知马山爬山前后的补给站，熟食中心在商场楼上。",
+     "tip_en": "Fuel up before or after hiking Bukit Timah Hill; the hawker centre is upstairs in the mall.",
+     "picks": [
+      {
+       "name": "Beauty World Food Centre",
+       "lat": 1.342223,
+       "lng": 103.776608,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "美世界熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 90,
+       "walkable": true
+      },
+      {
+       "name": "Beauty World Plaza",
+       "lat": 1.341788,
+       "lng": 103.776328,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "美世界广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 40,
+       "walkable": true
+      },
+      {
+       "name": "Bukit Timah Nature Reserve",
+       "lat": 1.354,
+       "lng": 103.776,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "bukittimah",
+       "name_zh": "武吉知马自然保护区",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 1370,
+       "walkable": false
+      }
+     ]
+    },
+    {
+     "code": "DT9",
+     "codes": [
+      "CC19",
+      "DT9"
+     ],
+     "name_en": "Botanic Gardens",
+     "name_zh": "植物园",
+     "lat": 1.32261,
+     "lng": 103.815446,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Cluny Court",
+      "Serene Centre",
+      "Adam Food Centre"
+     ],
+     "tags": [
+      "photo",
+      "kids",
+      "food"
+     ],
+     "tags_zh": [
+      "拍照",
+      "亲子",
+      "美食"
+     ],
+     "tip_zh": "走武吉知马门进植物园；儿童花园周一不开（公共假期除外）。",
+     "tip_en": "Enter by the Bukit Timah gate; the Children's Garden is closed on Mondays (except public holidays).",
+     "picks": [
+      {
+       "name": "Singapore Botanic Gardens",
+       "lat": 1.3138,
+       "lng": 103.8159,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "botanic",
+       "name_zh": "新加坡植物园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 980,
+       "walkable": true
+      },
+      {
+       "name": "Jacob Ballas Children'S Garden",
+       "lat": 1.320957,
+       "lng": 103.817888,
+       "source": "NParks Nature Playgardens",
+       "name_zh": "雅格巴拉斯儿童花园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "B",
+       "metres": 290,
+       "walkable": true
+      },
+      {
+       "name": "Adam Road Food Centre",
+       "lat": 1.32416,
+       "lng": 103.814166,
+       "source": "NEA Hawker Centres",
+       "name_zh": "亚当路熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 200,
+       "walkable": true
+      },
+      {
+       "name": "Cluny Court",
+       "lat": 1.32266,
+       "lng": 103.814266,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "克鲁尼阁",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 80,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "DT12",
+     "codes": [
+      "NE7",
+      "DT12"
+     ],
+     "name_en": "Little India",
+     "name_zh": "小印度",
+     "lat": 1.306748,
+     "lng": 103.849279,
+     "best_exit": "C",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Tekka Centre",
+      "Tekka Food Centre",
+      "Tekka Wet Market"
+     ],
+     "tags": [
+      "food",
+      "photo",
+      "shop"
+     ],
+     "tags_zh": [
+      "美食",
+      "拍照",
+      "购物"
+     ],
+     "tip_zh": "竹脚中心吃印度煎饼和咖喱，彩色老屋就在出站不远。",
+     "tip_en": "Prata and curry at Tekka Centre; the rainbow villa is a short walk away.",
+     "picks": [
+      {
+       "name": "Buffalo Road Blk 665 (Tekka Centre/Zhu Jiao Market)",
+       "lat": 1.306187,
+       "lng": 103.850586,
+       "source": "NEA Hawker Centres",
+       "name_zh": "竹脚中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "C",
+       "metres": 100,
+       "walkable": true
+      },
+      {
+       "name": "House of Tan Teng Niah",
+       "lat": 1.307079,
+       "lng": 103.850954,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "陈东龄故居",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "E",
+       "metres": 80,
+       "walkable": true
+      },
+      {
+       "name": "Sri Veeramakaliamman Temple: Hindu Temple in Singapore",
+       "lat": 1.308,
+       "lng": 103.85258,
+       "source": "STB Tourist Attractions",
+       "name_zh": "维拉玛卡里亚曼兴都庙",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "E",
+       "metres": 260,
+       "walkable": true
+      },
+      {
+       "name": "Indian Heritage Centre",
+       "lat": 1.305675,
+       "lng": 103.85225,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "印度文化馆",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "E",
+       "metres": 290,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "DT14",
+     "codes": [
+      "EW12",
+      "DT14"
+     ],
+     "name_en": "Bugis",
+     "name_zh": "武吉士",
+     "lat": 1.299914,
+     "lng": 103.856562,
+     "best_exit": "C",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Bugis Junction",
+      "Bugis Plus",
+      "Boulder Movement"
+     ],
+     "tags": [
+      "shop",
+      "food",
+      "photo"
+     ],
+     "tags_zh": [
+      "购物",
+      "美食",
+      "拍照"
+     ],
+     "tip_zh": "武吉士街小商品 + 观音堂一带，步行就到甘榜格南和哈芝巷。",
+     "tip_en": "Bargain stalls on Bugis Street, Albert Centre for lunch, and a short walk to Kampong Gelam.",
+     "picks": [
+      {
+       "name": "Bugis Junction Tower",
+       "lat": 1.299902,
+       "lng": 103.856019,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "白沙浮广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "C",
+       "metres": 40,
+       "walkable": true
+      },
+      {
+       "name": "Bugis Street Back Lane",
+       "lat": 1.300902,
+       "lng": 103.855028,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "武吉士街",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 110,
+       "walkable": true
+      },
+      {
+       "name": "Queen Street Blk 270 (Albert Centre)",
+       "lat": 1.301102,
+       "lng": 103.854116,
+       "source": "NEA Hawker Centres",
+       "name_zh": "亚峇街熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 200,
+       "walkable": true
+      },
+      {
+       "name": "Kampong Gelam",
+       "lat": 1.3023,
+       "lng": 103.8597,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "kampongglam",
+       "name_zh": "甘榜格南",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "F",
+       "metres": 410,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "DT16",
+     "codes": [
+      "CC34",
+      "DT16"
+     ],
+     "name_en": "Bayfront",
+     "name_zh": "海湾舫",
+     "lat": 1.282089,
+     "lng": 103.859205,
+     "best_exit": "B",
+     "best_exit_source": "https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here.html",
+     "best_exit_landmarks": [
+      "Floral Fantasy"
+     ],
+     "tags": [
+      "photo",
+      "shop",
+      "kids"
+     ],
+     "tags_zh": [
+      "拍照",
+      "购物",
+      "亲子"
+     ],
+     "tip_zh": "B 出口地下通道去滨海湾花园；金沙商场在另一头。",
+     "tip_en": "Exit B and the linkway for Gardens by the Bay; the Marina Bay Sands mall is the other way.",
+     "picks": [
+      {
+       "name": "Gardens by the Bay",
+       "lat": 1.2816,
+       "lng": 103.8636,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "gardensbay",
+       "name_zh": "滨海湾花园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "B",
+       "metres": 440,
+       "walkable": true
+      },
+      {
+       "name": "Marina Bay Sands",
+       "lat": 1.2834,
+       "lng": 103.8607,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "mbs",
+       "name_zh": "滨海湾金沙",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 130,
+       "walkable": true
+      },
+      {
+       "name": "ArtScience Museum Singapore",
+       "lat": 1.286,
+       "lng": 103.85929,
+       "source": "STB Tourist Attractions",
+       "name_zh": "艺术科学博物馆",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "D",
+       "metres": 350,
+       "walkable": true
+      },
+      {
+       "name": "The Shoppes at Marina Bay Sands",
+       "lat": 1.284881,
+       "lng": 103.859586,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "金沙购物商城",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "C",
+       "metres": 230,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "DT17",
+     "codes": [
+      "DT17"
+     ],
+     "name_en": "Downtown",
+     "name_zh": "市中心",
+     "lat": 1.279553,
+     "lng": 103.852771,
+     "best_exit": "F",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "IOI Central Boulevard Towers"
+     ],
+     "tags": [
+      "food",
+      "photo"
+     ],
+     "tags_zh": [
+      "美食",
+      "拍照"
+     ],
+     "tip_zh": "老巴刹铸铁建筑里吃饭，晚上旁边那条街变沙爹街。",
+     "tip_en": "Eat under the cast-iron roof of Lau Pa Sat; the side street turns into satay street at night.",
+     "picks": [
+      {
+       "name": "Former Telok Ayer Market (now known as Lau Pa Sat)",
+       "lat": 1.280538,
+       "lng": 103.850425,
+       "source": "NHB Monuments",
+       "name_zh": "老巴刹",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "F",
+       "metres": 240,
+       "walkable": true
+      },
+      {
+       "name": "Marina Bay Link Mall Car Park",
+       "lat": 1.280635,
+       "lng": 103.853292,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "滨海湾连接广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 120,
+       "walkable": true
+      },
+      {
+       "name": "Water Buffalos",
+       "lat": 1.279771,
+       "lng": 103.854373,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "水牛雕塑",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "C",
+       "metres": 140,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "DT18",
+     "codes": [
+      "DT18"
+     ],
+     "name_en": "Telok Ayer",
+     "name_zh": "直落亚逸",
+     "lat": 1.282387,
+     "lng": 103.848344,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Nagore Durgha Indian Muslim Heritage Centre",
+      "Thian Hock Keng",
+      "Telok Ayer Green"
+     ],
+     "tags": [
+      "photo",
+      "food"
+     ],
+     "tags_zh": [
+      "拍照",
+      "美食"
+     ],
+     "tip_zh": "一条街上并排着庙宇、清真寺和教堂，老城区的缩影。",
+     "tip_en": "Temple, mosque and church side by side on one street — the old town in miniature.",
+     "picks": [
+      {
+       "name": "Thian Hock Keng",
+       "lat": 1.28111,
+       "lng": 103.847489,
+       "source": "NHB Monuments",
+       "name_zh": "天福宫",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 140,
+       "walkable": true
+      },
+      {
+       "name": "Fuk Tak Chi",
+       "lat": 1.282956,
+       "lng": 103.848897,
+       "source": "NHB Historic Sites",
+       "name_zh": "福德祠",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 50,
+       "walkable": true
+      },
+      {
+       "name": "Former Nagore Dargah",
+       "lat": 1.281457,
+       "lng": 103.847801,
+       "source": "NHB Monuments",
+       "name_zh": "纳哥德卡清真寺旧址",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 90,
+       "walkable": true
+      },
+      {
+       "name": "Telok Ayer Coffee Shop",
+       "lat": 1.281258,
+       "lng": 103.848009,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "直落亚逸咖啡店",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 90,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "DT19",
+     "codes": [
+      "NE4",
+      "DT19"
+     ],
+     "name_en": "Chinatown",
+     "name_zh": "牛车水",
+     "lat": 1.284641,
+     "lng": 103.844073,
+     "best_exit": "A",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Chinatown Heritage Centre",
+      "Singapore Coin and Notes Museum",
+      "New Bridge Centre"
+     ],
+     "tags": [
+      "food",
+      "shop",
+      "photo"
+     ],
+     "tags_zh": [
+      "美食",
+      "购物",
+      "拍照"
+     ],
+     "tip_zh": "佛牙寺、宝塔街手信、熟食中心一次逛完。",
+     "tip_en": "Temple, souvenirs on Pagoda Street and hawker food in one stop.",
+     "picks": [
+      {
+       "name": "Chinatown",
+       "lat": 1.2834,
+       "lng": 103.844,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "chinatown",
+       "name_zh": "牛车水",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 40,
+       "walkable": true
+      },
+      {
+       "name": "Smith Street Blk 335 (Chinatown Complex Market)",
+       "lat": 1.282275,
+       "lng": 103.843239,
+       "source": "NEA Hawker Centres",
+       "name_zh": "牛车水大厦熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "A",
+       "metres": 170,
+       "walkable": true
+      },
+      {
+       "name": "New Market Road Blk 32 (People's Park Food Centre)",
+       "lat": 1.284859,
+       "lng": 103.842579,
+       "source": "NEA Hawker Centres",
+       "name_zh": "珍珠坊熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "C",
+       "metres": 30,
+       "walkable": true
+      },
+      {
+       "name": "Chinatown Heritage Centre",
+       "lat": 1.283496,
+       "lng": 103.84433,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "牛车水原貌馆",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 60,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "DT20",
+     "codes": [
+      "DT20"
+     ],
+     "name_en": "Fort Canning",
+     "name_zh": "福康宁",
+     "lat": 1.292618,
+     "lng": 103.844298,
+     "best_exit": "B",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Sri Thendayuthapani Temple"
+     ],
+     "tags": [
+      "photo",
+      "kids"
+     ],
+     "tags_zh": [
+      "拍照",
+      "亲子"
+     ],
+     "tip_zh": "从山脚的禧年公园开始，小朋友玩完再上山。",
+     "tip_en": "Start at Jubilee Park at the foot of the hill — play first, then climb.",
+     "picks": [
+      {
+       "name": "Fort Canning Park",
+       "lat": 1.2947,
+       "lng": 103.846,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "fortcanning",
+       "name_zh": "福康宁公园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "B",
+       "metres": 270,
+       "walkable": true
+      },
+      {
+       "name": "Jubilee Park (fcp)",
+       "lat": 1.293374,
+       "lng": 103.844846,
+       "source": "NParks Parks",
+       "name_zh": "禧年公园游乐场",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "B",
+       "metres": 80,
+       "walkable": true
+      },
+      {
+       "name": "Hong San See Temple Singapore",
+       "lat": 1.293,
+       "lng": 103.841222,
+       "source": "STB Tourist Attractions",
+       "name_zh": "凤山寺",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 330,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "DT22",
+     "codes": [
+      "DT22"
+     ],
+     "name_en": "Jalan Besar",
+     "name_zh": "惹兰勿刹",
+     "lat": 1.305179,
+     "lng": 103.85527,
+     "best_exit": "B",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [],
+     "tags": [
+      "food",
+      "photo"
+     ],
+     "tags_zh": [
+      "美食",
+      "拍照"
+     ],
+     "tip_zh": "老店屋 + 咖啡店，买电子产品去森林广场要多比价。",
+     "tip_en": "Old shophouses and cafés; compare prices carefully at Sim Lim Square.",
+     "picks": [
+      {
+       "name": "Berseh Food Centre",
+       "lat": 1.307344,
+       "lng": 103.856889,
+       "source": "NEA Hawker Centres",
+       "name_zh": "惹兰勿刹熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "B",
+       "metres": 280,
+       "walkable": true
+      },
+      {
+       "name": "Abdul Gafoor Mosque",
+       "lat": 1.304485,
+       "lng": 103.853691,
+       "source": "NHB Monuments",
+       "name_zh": "阿都卡夫回教堂",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "A",
+       "metres": 180,
+       "walkable": true
+      },
+      {
+       "name": "Sim Lim Square",
+       "lat": 1.303733,
+       "lng": 103.852676,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "森林广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "A",
+       "metres": 320,
+       "walkable": true
+      }
+     ]
+    }
+   ],
+   "combos": [
+    {
+     "title_zh": "老城庙宇与美食",
+     "title_en": "Old town temples and food",
+     "station_codes": [
+      "DT18",
+      "DT19",
+      "DT17"
+     ],
+     "desc_zh": "天福宫、佛牙寺，晚上老巴刹吃沙爹。",
+     "desc_en": "Thian Hock Keng and the Buddha Tooth temple, satay at Lau Pa Sat at night."
+    },
+    {
+     "title_zh": "爬山 + 熟食中心",
+     "title_en": "Hike and hawker",
+     "station_codes": [
+      "DT5"
+     ],
+     "desc_zh": "早上爬武吉知马山，下山吃美世界熟食中心。",
+     "desc_en": "Climb Bukit Timah Hill early, eat at Beauty World after."
+    },
+    {
+     "title_zh": "彩色街区散步",
+     "title_en": "Colourful streets walk",
+     "station_codes": [
+      "DT12",
+      "DT22",
+      "DT14"
+     ],
+     "desc_zh": "小印度彩色老屋，惹兰勿刹店屋，最后到武吉士逛街。",
+     "desc_en": "Little India's colours, Jalan Besar shophouses, ending at Bugis."
+    }
+   ]
+  },
+  {
+   "id": "TE",
+   "name_en": "Thomson-East Coast Line",
+   "name_zh": "汤申–东海岸线（棕线）",
+   "colour": "#9D5B25",
+   "stations": [
+    {
+     "code": "TE8",
+     "codes": [
+      "TE8"
+     ],
+     "name_en": "Upper Thomson",
+     "name_zh": "汤申路上段",
+     "lat": 1.354527,
+     "lng": 103.832821,
+     "best_exit": "3",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Thomson Park",
+      "Church of the Holy Spirit",
+      "Zeh Shing Keong Temple"
+     ],
+     "tags": [
+      "food",
+      "kids"
+     ],
+     "tags_zh": [
+      "美食",
+      "亲子"
+     ],
+     "tip_zh": "汤申路一带的咖啡店和老字号多，适合吃一圈。",
+     "tip_en": "Upper Thomson Road is lined with cafés and old-school eateries.",
+     "picks": [
+      {
+       "name": "Thomson Park Playground",
+       "lat": 1.354281,
+       "lng": 103.834359,
+       "source": "OpenStreetMap playgrounds",
+       "name_zh": "汤申公园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "3",
+       "metres": 50,
+       "walkable": true
+      },
+      {
+       "name": "Thomson Plaza",
+       "lat": 1.355029,
+       "lng": 103.831047,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "汤申广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "1",
+       "metres": 100,
+       "walkable": true
+      },
+      {
+       "name": "Shunfu Road Blk 320 (Shunfu Mart)",
+       "lat": 1.352026,
+       "lng": 103.836965,
+       "source": "NEA Hawker Centres",
+       "name_zh": "顺福熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "4",
+       "metres": 390,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "TE12",
+     "codes": [
+      "TE12"
+     ],
+     "name_en": "Napier",
+     "name_zh": "纳比雅",
+     "lat": 1.306641,
+     "lng": 103.819496,
+     "best_exit": "1",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Gleneagles Hospital",
+      "Gleneagles Medical Centre",
+      "Lotus Pond"
+     ],
+     "tags": [
+      "photo",
+      "kids"
+     ],
+     "tags_zh": [
+      "拍照",
+      "亲子"
+     ],
+     "tip_zh": "走东陵门进植物园，天鹅湖和交响乐台就在这一侧；出园可以去登布西吃饭。",
+     "tip_en": "The Tanglin gate side of the Botanic Gardens (Swan Lake, bandstand); Dempsey for lunch after.",
+     "picks": [
+      {
+       "name": "Singapore Botanic Gardens",
+       "lat": 1.3138,
+       "lng": 103.8159,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "botanic",
+       "name_zh": "新加坡植物园（东陵门）",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "1",
+       "metres": 860,
+       "walkable": true
+      },
+      {
+       "name": "Singapore Botanic Gardens Heritage Museum",
+       "lat": 1.30874,
+       "lng": 103.817616,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "植物园历史博物馆",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "1",
+       "metres": 290,
+       "walkable": true
+      },
+      {
+       "name": "Dempsey",
+       "lat": 1.305,
+       "lng": 103.809,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "dempsey",
+       "name_zh": "登布西山",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "2",
+       "metres": 1180,
+       "walkable": false
+      }
+     ]
+    },
+    {
+     "code": "TE14",
+     "codes": [
+      "NS22",
+      "TE14"
+     ],
+     "name_en": "Orchard",
+     "name_zh": "乌节",
+     "lat": 1.303789,
+     "lng": 103.83186,
+     "best_exit": "5",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "ION Orchard"
+     ],
+     "tags": [
+      "shop",
+      "food"
+     ],
+     "tags_zh": [
+      "购物",
+      "美食"
+     ],
+     "tip_zh": "乌节路的中心站，商场之间有地下通道；12 月晚上整条街亮圣诞灯。",
+     "tip_en": "The heart of Orchard Road with underground links between malls; Christmas lights every December evening.",
+     "picks": [
+      {
+       "name": "ION Orchard",
+       "lat": 1.304025,
+       "lng": 103.832025,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "ION Orchard",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "5",
+       "metres": 10,
+       "walkable": true
+      },
+      {
+       "name": "Wisma Atria",
+       "lat": 1.303741,
+       "lng": 103.833235,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "威士马广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "3",
+       "metres": 70,
+       "walkable": true
+      },
+      {
+       "name": "Tangs",
+       "lat": 1.304755,
+       "lng": 103.833069,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "董厦",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "1",
+       "metres": 60,
+       "walkable": true
+      },
+      {
+       "name": "Food Opera",
+       "lat": 1.304111,
+       "lng": 103.831949,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "ION 美食广场",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "5",
+       "metres": 20,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "TE15",
+     "codes": [
+      "TE15"
+     ],
+     "name_en": "Great World",
+     "name_zh": "大世界",
+     "lat": 1.294296,
+     "lng": 103.833092,
+     "best_exit": "3",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Kim Seng Linear Park"
+     ],
+     "tags": [
+      "shop",
+      "kids",
+      "food"
+     ],
+     "tags_zh": [
+      "购物",
+      "亲子",
+      "美食"
+     ],
+     "tip_zh": "河边的锡安路熟食中心吃一顿，饭后沿河散步。",
+     "tip_en": "Riverside hawker food at Zion Road, then a walk along the river.",
+     "picks": [
+      {
+       "name": "Great World City",
+       "lat": 1.293856,
+       "lng": 103.831838,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "世界城",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "3",
+       "metres": 100,
+       "walkable": true
+      },
+      {
+       "name": "Zion Riverside Food Centre",
+       "lat": 1.292342,
+       "lng": 103.831189,
+       "source": "NEA Hawker Centres",
+       "name_zh": "锡安路熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "2",
+       "metres": 170,
+       "walkable": true
+      },
+      {
+       "name": "Nature Playgarden @ Kim Seng Park",
+       "lat": 1.29284,
+       "lng": 103.834957,
+       "source": "NParks Nature Playgardens",
+       "name_zh": "金声公园自然游乐园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "1",
+       "metres": 130,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "TE18",
+     "codes": [
+      "TE18"
+     ],
+     "name_en": "Maxwell",
+     "name_zh": "麦士威",
+     "lat": 1.280715,
+     "lng": 103.843992,
+     "best_exit": "2",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Maxwell Food Center",
+      "Ann Siang Hill Park",
+      "Singapore City Gallery"
+     ],
+     "tags": [
+      "food",
+      "photo"
+     ],
+     "tags_zh": [
+      "美食",
+      "拍照"
+     ],
+     "tip_zh": "麦士威熟食中心对面就是佛牙寺，比牛车水站更近。",
+     "tip_en": "Maxwell Food Centre faces the Buddha Tooth Relic Temple — closer than Chinatown station.",
+     "picks": [
+      {
+       "name": "Maxwell Food Centre (Kim Hua Market)",
+       "lat": 1.280331,
+       "lng": 103.844747,
+       "source": "NEA Hawker Centres",
+       "name_zh": "麦士威熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "2",
+       "metres": 70,
+       "walkable": true
+      },
+      {
+       "name": "Buddha Tooth Relic Temple & Museum in Singapore",
+       "lat": 1.282,
+       "lng": 103.84438,
+       "source": "STB Tourist Attractions",
+       "name_zh": "佛牙寺",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "1",
+       "metres": 110,
+       "walkable": true
+      },
+      {
+       "name": "Sri Mariamman Temple: Hindu Temple in Singapore",
+       "lat": 1.282,
+       "lng": 103.84538,
+       "source": "STB Tourist Attractions",
+       "name_zh": "马里安曼兴都庙",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "2",
+       "metres": 130,
+       "walkable": true
+      },
+      {
+       "name": "Ann Siang Hill Park",
+       "lat": 1.281062,
+       "lng": 103.846119,
+       "source": "NParks Parks",
+       "name_zh": "安祥山公园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "2",
+       "metres": 140,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "TE19",
+     "codes": [
+      "TE19"
+     ],
+     "name_en": "Shenton Way",
+     "name_zh": "珊顿大道",
+     "lat": 1.277471,
+     "lng": 103.850936,
+     "best_exit": "2",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Singapore Chinese Cultural Centre"
+     ],
+     "tags": [
+      "food",
+      "shop"
+     ],
+     "tags_zh": [
+      "美食",
+      "购物"
+     ],
+     "tip_zh": "滨海盛景中庭的绿植梯田值得一看，走路就到老巴刹。",
+     "tip_en": "See the green terraces in Marina One's atrium; Lau Pa Sat is a walk away.",
+     "picks": [
+      {
+       "name": "Singapore Chinese Cultural Centre",
+       "lat": 1.275829,
+       "lng": 103.849516,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "新加坡华族文化中心",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "2",
+       "metres": 200,
+       "walkable": true
+      },
+      {
+       "name": "Marina One Offices",
+       "lat": 1.277423,
+       "lng": 103.852686,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "滨海盛景",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "1",
+       "metres": 90,
+       "walkable": true
+      },
+      {
+       "name": "Former Telok Ayer Market (now known as Lau Pa Sat)",
+       "lat": 1.280538,
+       "lng": 103.850425,
+       "source": "NHB Monuments",
+       "name_zh": "老巴刹",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "6",
+       "metres": 300,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "TE22",
+     "codes": [
+      "TE22"
+     ],
+     "name_en": "Gardens By The Bay",
+     "name_zh": "滨海湾花园",
+     "lat": 1.279167,
+     "lng": 103.867903,
+     "best_exit": "1",
+     "best_exit_source": "https://www.gardensbythebay.com.sg/en/plan-your-visit/getting-here.html",
+     "best_exit_landmarks": [
+      "Marina Barrage Pump House",
+      "Satay by the Bay"
+     ],
+     "tags": [
+      "kids",
+      "photo",
+      "food"
+     ],
+     "tags_zh": [
+      "亲子",
+      "拍照",
+      "美食"
+     ],
+     "tip_zh": "1 号出口直接进花园；往东走到滨海堤坝屋顶草坪看城市天际线。",
+     "tip_en": "Exit 1 opens into the Gardens; walk east to the Marina Barrage roof lawn for the skyline.",
+     "picks": [
+      {
+       "name": "Gardens by the Bay",
+       "lat": 1.2816,
+       "lng": 103.8636,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "gardensbay",
+       "name_zh": "滨海湾花园",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "3",
+       "metres": 540,
+       "walkable": true
+      },
+      {
+       "name": "Water Playground",
+       "lat": 1.281371,
+       "lng": 103.870066,
+       "source": "OpenStreetMap playgrounds",
+       "name_zh": "儿童戏水区",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "1",
+       "metres": 200,
+       "walkable": true
+      },
+      {
+       "name": "Satay by the Bay",
+       "lat": 1.28229,
+       "lng": 103.868598,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "Satay by the Bay",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "1",
+       "metres": 210,
+       "walkable": true
+      },
+      {
+       "name": "Marina Barrage",
+       "lat": 1.281,
+       "lng": 103.87159,
+       "source": "STB Tourist Attractions",
+       "name_zh": "滨海堤坝",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "1",
+       "metres": 340,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "TE25",
+     "codes": [
+      "TE25"
+     ],
+     "name_en": "Tanjong Katong",
+     "name_zh": "丹戎加东",
+     "lat": 1.299428,
+     "lng": 103.897484,
+     "best_exit": "2",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [],
+     "tags": [
+      "kids",
+      "photo"
+     ],
+     "tags_zh": [
+      "亲子",
+      "拍照"
+     ],
+     "tip_zh": "走地下通道去东海岸公园，也可以往北逛加东的彩色店屋。",
+     "tip_en": "Underpass to East Coast Park, or head north for Katong's colourful shophouses.",
+     "picks": [
+      {
+       "name": "East Coast Park Area B",
+       "lat": 1.296468,
+       "lng": 103.900131,
+       "source": "NParks Parks",
+       "name_zh": "东海岸公园 B 区",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "2",
+       "metres": 390,
+       "walkable": true
+      },
+      {
+       "name": "Tanjong Katong Road South Playground",
+       "lat": 1.300174,
+       "lng": 103.897322,
+       "source": "NParks Parks",
+       "name_zh": "丹戎加东南路游乐场",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "3",
+       "metres": 40,
+       "walkable": true
+      },
+      {
+       "name": "Katong–Joo Chiat",
+       "lat": 1.31,
+       "lng": 103.903,
+       "source": "GoSG Explore venues",
+       "explore_venue_id": "katong",
+       "name_zh": "加东–如切",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "3",
+       "metres": 1240,
+       "walkable": false
+      }
+     ]
+    },
+    {
+     "code": "TE26",
+     "codes": [
+      "TE26"
+     ],
+     "name_en": "Marine Parade",
+     "name_zh": "马林百列",
+     "lat": 1.303777,
+     "lng": 103.906844,
+     "best_exit": "1",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [
+      "Parkway Parade",
+      "Marine Parade Food Centre",
+      "Parkway Centre"
+     ],
+     "tags": [
+      "food",
+      "shop"
+     ],
+     "tags_zh": [
+      "美食",
+      "购物"
+     ],
+     "tip_zh": "东部老牌商场 + 熟食中心，加东叻沙就在附近街上。",
+     "tip_en": "An old-favourite eastern mall and hawker centre; Katong laksa is on the nearby streets.",
+     "picks": [
+      {
+       "name": "Marine Parade Central Blk 84 (84 Marine Parade Central Market and Food Centre)",
+       "lat": 1.302297,
+       "lng": 103.906344,
+       "source": "NEA Hawker Centres",
+       "name_zh": "马林百列熟食中心",
+       "tag": "food",
+       "tag_zh": "美食",
+       "exit": "1",
+       "metres": 50,
+       "walkable": true
+      },
+      {
+       "name": "Parkway Parade",
+       "lat": 1.302298,
+       "lng": 103.905031,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "百汇广场",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "2",
+       "metres": 60,
+       "walkable": true
+      },
+      {
+       "name": "i12 Katong",
+       "lat": 1.305293,
+       "lng": 103.904935,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "i12 Katong",
+       "tag": "shop",
+       "tag_zh": "购物",
+       "exit": "3",
+       "metres": 230,
+       "walkable": true
+      },
+      {
+       "name": "Conserved Terrace Houses",
+       "lat": 1.305741,
+       "lng": 103.906159,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "保留排屋",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "4",
+       "metres": 210,
+       "walkable": true
+      }
+     ]
+    },
+    {
+     "code": "TE29",
+     "codes": [
+      "TE29"
+     ],
+     "name_en": "Bayshore",
+     "name_zh": "碧湾",
+     "lat": 1.312815,
+     "lng": 103.941583,
+     "best_exit": "2",
+     "best_exit_source": "nearest LTA exit to the first pick",
+     "best_exit_landmarks": [],
+     "tags": [
+      "kids",
+      "photo"
+     ],
+     "tags_zh": [
+      "亲子",
+      "拍照"
+     ],
+     "tip_zh": "离东海岸公园很近，沿海散步或骑车都舒服。",
+     "tip_en": "Close to East Coast Park for a seaside walk or ride.",
+     "picks": [
+      {
+       "name": "East Coast Park Area F",
+       "lat": 1.309473,
+       "lng": 103.9396,
+       "source": "NParks Parks",
+       "name_zh": "东海岸公园 F 区",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "2",
+       "metres": 320,
+       "walkable": true
+      },
+      {
+       "name": "The Bayshore playground",
+       "lat": 1.31344,
+       "lng": 103.939881,
+       "source": "OpenStreetMap playgrounds",
+       "name_zh": "Bayshore 游乐场",
+       "tag": "kids",
+       "tag_zh": "亲子",
+       "exit": "3",
+       "metres": 90,
+       "walkable": true
+      },
+      {
+       "name": "Bougainvillea Garden",
+       "lat": 1.310843,
+       "lng": 103.94686,
+       "source": "OpenStreetMap (GoSG Map sg-places)",
+       "name_zh": "九重葛花园",
+       "tag": "photo",
+       "tag_zh": "拍照",
+       "exit": "5",
+       "metres": 530,
+       "walkable": true
+      }
+     ]
+    }
+   ],
+   "combos": [
+    {
+     "title_zh": "东海岸骑车 + 加东美食",
+     "title_en": "East Coast ride and Katong food",
+     "station_codes": [
+      "TE29",
+      "TE26",
+      "TE25"
+     ],
+     "desc_zh": "海边骑车，回来吃叻沙逛彩色店屋。",
+     "desc_en": "Ride the coast, then laksa and shophouses in Katong."
+    },
+    {
+     "title_zh": "牛车水吃到滨海湾",
+     "title_en": "Chinatown to the bay",
+     "station_codes": [
+      "TE18",
+      "TE19",
+      "TE22"
+     ],
+     "desc_zh": "麦士威吃午饭，下午到滨海湾花园，留下来看灯光秀。",
+     "desc_en": "Lunch at Maxwell, the Gardens in the afternoon, stay for the light show."
+    },
+    {
+     "title_zh": "植物园另一侧",
+     "title_en": "The other side of the Botanic Gardens",
+     "station_codes": [
+      "TE12",
+      "TE14"
+     ],
+     "desc_zh": "东陵门进植物园，出来去乌节路。",
+     "desc_en": "Enter by the Tanglin gate, then on to Orchard Road."
+    }
+   ]
+  }
+ ]
+}

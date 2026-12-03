@@ -1,0 +1,691 @@
+{
+ "v": 1,
+ "month": "2026-12",
+ "built": "2026-12-03",
+ "checked_on": "2026-12-03",
+ "title_en": "What's on in December 2026",
+ "title_zh": "新加坡 12 月去哪玩",
+ "note": "Only events confirmed for their 2026 edition on the organiser's page. Descriptions are original. Hide an event after `expires` (Asia/Singapore).",
+ "events": [
+  {
+   "id": "christmas-wonderland-2026",
+   "category": "lights",
+   "icon": "supertree",
+   "name_en": "Christmas Wonderland",
+   "name_zh": "滨海湾花园圣诞仙境",
+   "venue_en": "Supertree Grove & Meadow, Gardens by the Bay",
+   "venue_zh": "滨海湾花园 擎天大树林及草坪",
+   "explore_venue_id": "gardensbay",
+   "lat": 1.2816,
+   "lng": 103.8636,
+   "start": "2026-11-27",
+   "end": "2027-01-03",
+   "date_status": "confirmed",
+   "when_en": "Evenings; the Grove and Meadow are ticketed 5:30pm–11pm",
+   "when_zh": "每晚；17:30–23:00 擎天大树林和草坪凭票进入",
+   "price": "paid",
+   "price_en": "Ticketed. Without a ticket you can still watch Garden Rhapsody from World of Plants.",
+   "price_zh": "需购票。不买票也能在 World of Plants 看 Garden Rhapsody 灯光秀。",
+   "desc_en": "The Supertrees become a Christmas fairground at night, with extra Garden Rhapsody shows on several December evenings.",
+   "desc_zh": "晚上的擎天大树林变成圣诞游园会，12 月好几个晚上灯光秀还有加场。",
+   "ticket_url": "https://ticket.gardensbythebay.com.sg",
+   "source_url": "https://gardensbythebay.com.sg/en/things-to-do/calendar-of-events/christmas-wonderland-presented-by-tripcom.html",
+   "kids_ok": true,
+   "rain_ok": false,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2027-01-03",
+   "nearest_mrt": {
+    "station": "Bayfront",
+    "codes": [
+     "CC34",
+     "DT16"
+    ],
+    "exit": "B",
+    "metres": 440,
+    "station_zh": "海湾舫"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "supertree",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "gbtb-christmas-train-show-2026",
+   "category": "family",
+   "icon": "train",
+   "name_en": "Christmas Train Show",
+   "name_zh": "花穹圣诞火车展",
+   "venue_en": "Flower Dome, Gardens by the Bay",
+   "venue_zh": "滨海湾花园 花穹",
+   "explore_venue_id": "gardensbay",
+   "lat": 1.2841,
+   "lng": 103.8645,
+   "start": "2026-11-20",
+   "end": "2027-01-03",
+   "date_status": "confirmed",
+   "when_en": "Daily 9am–9pm",
+   "when_zh": "每天 9:00–21:00",
+   "price": "paid",
+   "price_en": "Included with Flower Dome admission.",
+   "price_zh": "含在花穹门票里。",
+   "desc_en": "Model trains loop through tiny scenes from the US, Singapore and Finland inside the cool dome — the Singapore part even has MRT stations.",
+   "desc_zh": "冷室里的小火车穿过美国、新加坡、芬兰的迷你场景，新加坡那段还有地铁站模型。",
+   "ticket_url": "https://ticket.gardensbythebay.com.sg",
+   "source_url": "https://www.gardensbythebay.com.sg/en/things-to-do/calendar-of-events/gardens-by-the-bay-christmas-train-show-2026.html",
+   "kids_ok": true,
+   "rain_ok": true,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2027-01-03",
+   "nearest_mrt": {
+    "station": "Bayfront",
+    "codes": [
+     "CC34",
+     "DT16"
+    ],
+    "exit": "B",
+    "metres": 550,
+    "station_zh": "海湾舫"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "train",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "orchard-christmas-2026",
+   "category": "lights",
+   "icon": "tree",
+   "name_en": "Christmas on A Great Street (Orchard Road light-up)",
+   "name_zh": "乌节路圣诞灯饰",
+   "venue_en": "Orchard Road",
+   "venue_zh": "乌节路",
+   "explore_venue_id": "orchard",
+   "lat": 1.304,
+   "lng": 103.8318,
+   "start": "2026-11-17",
+   "end": "2027-01-03",
+   "date_status": "confirmed",
+   "when_en": "Lights Sun–Thu 6:30pm–midnight, Fri–Sat 6:30pm–2am. Christmas Eve street party 24 Dec, 8pm–12:15am (road closed 6pm–2am).",
+   "when_zh": "亮灯：周日至周四 18:30–24:00，周五、周六 18:30–凌晨 2:00。平安夜街头派对 12/24 20:00–00:15（18:00–凌晨 2:00 封路）。",
+   "price": "free",
+   "price_en": "Public street; the organiser's page does not price the Christmas Village or pop-ups.",
+   "price_zh": "街上看灯不用钱；圣诞村和快闪摊位的费用官网没写。",
+   "desc_en": "The whole shopping street is lit up, with Christmas villages at Ngee Ann City and Shaw House, a projection show on the Hilton facade and a closed-road party on Christmas Eve.",
+   "desc_zh": "整条购物街挂满灯，义安城和邵氏楼前有圣诞村，希尔顿外墙有投影秀，平安夜封街开派对。",
+   "ticket_url": null,
+   "source_url": "https://christmas.orchardroad.org/event-highlights/",
+   "kids_ok": true,
+   "rain_ok": false,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2027-01-03",
+   "nearest_mrt": {
+    "station": "Orchard",
+    "codes": [
+     "NS22",
+     "TE14"
+    ],
+    "exit": "5",
+    "metres": 30,
+    "station_zh": "乌节"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "tree",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "rws-season-of-joy-2026",
+   "category": "family",
+   "icon": "globe",
+   "name_en": "Season of Joy at Resorts World Sentosa",
+   "name_zh": "圣淘沙名胜世界「欢乐季」",
+   "venue_en": "Resorts World Sentosa & Universal Studios Singapore",
+   "venue_zh": "圣淘沙名胜世界／新加坡环球影城",
+   "explore_venue_id": "uss",
+   "lat": 1.254,
+   "lng": 103.8238,
+   "start": "2026-11-27",
+   "end": "2027-01-03",
+   "date_status": "confirmed",
+   "when_en": "USS Christmas fireworks on set nights: 4 Dec 7:40pm; 5, 11, 12 Dec and 1, 2 Jan 8pm; 16–20 and 22–25 Dec 9pm.",
+   "when_zh": "环球影城圣诞烟花：12/4 19:40；12/5、11、12 和 1/1、1/2 20:00；12/16–20、22–25 21:00。",
+   "price": "free+paid",
+   "price_en": "The big tree and resort decorations are in public areas; the fireworks and A Universal Christmas need a USS ticket.",
+   "price_zh": "大圣诞树和度假区装饰免费看；烟花和环球圣诞活动要环球影城门票。",
+   "desc_en": "A resort-wide Christmas with a K-culture twist: an 8-metre tree, Santa meet-and-greets and fireworks over Universal Studios on selected nights.",
+   "desc_zh": "今年的圣诞带点韩流元素：8 米高圣诞树、和圣诞老人合影，环球影城指定晚上放烟花。",
+   "ticket_url": "https://www.rwsentosa.com",
+   "source_url": "https://www.rwsentosa.com/en/guide-to-fun/christmas-season-of-joy-official-guide",
+   "kids_ok": true,
+   "rain_ok": false,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2027-01-03",
+   "nearest_mrt": {
+    "station": "HarbourFront",
+    "codes": [
+     "NE1",
+     "CC29"
+    ],
+    "exit": "A",
+    "metres": 1240,
+    "station_zh": "港湾"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "globe",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "oceanarium-glowcean-2026",
+   "category": "family",
+   "icon": "fish",
+   "name_en": "Glowcean Wonderland",
+   "name_zh": "海洋馆「光之海洋仙境」",
+   "venue_en": "Singapore Oceanarium, Resorts World Sentosa",
+   "venue_zh": "新加坡海洋馆（圣淘沙名胜世界）",
+   "explore_venue_id": "oceanarium",
+   "lat": 1.258,
+   "lng": 103.819,
+   "start": "2026-11-27",
+   "end": "2027-01-03",
+   "date_status": "confirmed",
+   "when_en": "Glow sculptures 10am–8pm daily; underwater Christmas show 3:30pm daily until 31 Dec.",
+   "when_zh": "发光雕塑每天 10:00–20:00；水下圣诞表演每天 15:30（到 12/31）。",
+   "price": "paid",
+   "price_en": "Oceanarium admission.",
+   "price_zh": "需海洋馆门票。",
+   "desc_en": "Glowing sea-creature sculptures around the tanks, plus a daily underwater Christmas show with a diving Santa.",
+   "desc_zh": "水族箱旁边摆满发光的海洋生物雕塑，每天还有潜水圣诞老人的水下表演。",
+   "ticket_url": "https://www.rwsentosa.com",
+   "source_url": "https://www.rwsentosa.com/en/guide-to-fun/christmas-season-of-joy-official-guide",
+   "kids_ok": true,
+   "rain_ok": true,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2027-01-03",
+   "nearest_mrt": {
+    "station": "HarbourFront",
+    "codes": [
+     "NE1",
+     "CC29"
+    ],
+    "exit": "B",
+    "metres": 810,
+    "station_zh": "港湾"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "fish",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "esplanade-voices-2026",
+   "category": "show",
+   "icon": "mic",
+   "name_en": "Voices – A Festival of Song",
+   "name_zh": "滨海艺术中心歌唱节 Voices",
+   "venue_en": "Esplanade – Theatres on the Bay",
+   "venue_zh": "滨海艺术中心",
+   "explore_venue_id": "esplanade",
+   "lat": 1.2897,
+   "lng": 103.8555,
+   "start": "2026-12-03",
+   "end": "2026-12-06",
+   "date_status": "confirmed",
+   "when_en": null,
+   "when_zh": null,
+   "price": "free+paid",
+   "price_en": "Mostly free community shows (some need registration) plus ticketed concerts.",
+   "price_zh": "大部分社区演出免费（部分要登记），也有售票音乐会。",
+   "desc_en": "Four days of choirs and a cappella, including a Korean vocal band's first Singapore show.",
+   "desc_zh": "连续四天的合唱和无伴奏演出，还有韩国人声乐团第一次来新加坡。",
+   "ticket_url": "https://www.esplanade.com/voices",
+   "source_url": "https://www.esplanade.com/voices",
+   "kids_ok": true,
+   "rain_ok": true,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2026-12-06",
+   "nearest_mrt": {
+    "station": "Esplanade",
+    "codes": [
+     "CC3"
+    ],
+    "exit": "D",
+    "metres": 330,
+    "station_zh": "滨海中心"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "mic",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "esplanade-come-together-2026",
+   "category": "show",
+   "icon": "music",
+   "name_en": "Come Together: free December concerts",
+   "name_zh": "滨海艺术中心 12 月免费音乐会",
+   "venue_en": "Esplanade (incl. Outdoor Theatre)",
+   "venue_zh": "滨海艺术中心（含户外剧场）",
+   "explore_venue_id": "esplanade",
+   "lat": 1.2893,
+   "lng": 103.8559,
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "date_status": "confirmed",
+   "when_en": "Through December",
+   "when_zh": "整个 12 月",
+   "price": "free",
+   "price_en": "Free programme.",
+   "price_zh": "免费节目。",
+   "desc_en": "A month of free music by the bay — 39 performances, part of the Marina Bay countdown programme.",
+   "desc_zh": "海湾边一整个月的免费音乐，共 39 场，是滨海湾跨年系列的一部分。",
+   "ticket_url": null,
+   "source_url": "https://www.esplanade.com/whats-on/festivals-and-series/come-together/2026",
+   "kids_ok": true,
+   "rain_ok": false,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2026-12-31",
+   "nearest_mrt": {
+    "station": "Esplanade",
+    "codes": [
+     "CC3"
+    ],
+    "exit": "D",
+    "metres": 370,
+    "station_zh": "滨海中心"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "music",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "sso-christmas-concert-2026",
+   "category": "show",
+   "icon": "violin",
+   "name_en": "SSO Christmas Concert",
+   "name_zh": "新加坡交响乐团圣诞音乐会",
+   "venue_en": "Esplanade Concert Hall",
+   "venue_zh": "滨海艺术中心音乐厅",
+   "explore_venue_id": "esplanade",
+   "lat": 1.29,
+   "lng": 103.8553,
+   "start": "2026-12-11",
+   "end": "2026-12-12",
+   "date_status": "confirmed",
+   "when_en": "7:30pm both nights",
+   "when_zh": "两晚 19:30",
+   "price": "paid",
+   "price_en": "Ticketed; ages 5 and up.",
+   "price_zh": "售票；5 岁以上入场。",
+   "desc_en": "The Nutcracker, Rutter's Gloria and carols you can sing along to, about 1 hour 45 minutes with an interval.",
+   "desc_zh": "胡桃夹子、拉特的《荣耀颂》，还有可以跟着唱的圣诞歌，约 1 小时 45 分钟含中场。",
+   "ticket_url": "https://securetix.esplanade.com/esp/booking/SOT2650-1a",
+   "source_url": "https://www.esplanade.com/whats-on/2026/sso-christmas-concert",
+   "kids_ok": true,
+   "rain_ok": true,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2026-12-12",
+   "nearest_mrt": {
+    "station": "Esplanade",
+    "codes": [
+     "CC3"
+    ],
+    "exit": "D",
+    "metres": 300,
+    "station_zh": "滨海中心"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "violin",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "marina-bay-countdown-2027",
+   "category": "countdown",
+   "icon": "firework",
+   "name_en": "Marina Bay Singapore Countdown 2027",
+   "name_zh": "滨海湾跨年倒数 2027",
+   "venue_en": "Marina Bay waterfront",
+   "venue_zh": "滨海湾海滨",
+   "explore_venue_id": "merlion",
+   "lat": 1.2834,
+   "lng": 103.859,
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "date_status": "confirmed",
+   "when_en": "Fireworks, light and music show from 10:30pm on 31 Dec, into the first minutes of 2027; also streamed. Projection on the Fullerton Hotel facade 26–31 Dec, 8:30–10:30pm.",
+   "when_zh": "12/31 晚上 22:30 起烟花灯光音乐秀，一直到跨入 2027；同步直播。12/26–31 每晚 20:30–22:30 富丽敦外墙有投影。",
+   "price": "free",
+   "price_en": "Public waterfront; the official pages do not state a price.",
+   "price_zh": "海边公共区域观看；官方页面没写收费。",
+   "desc_en": "The year ends with a four-part fireworks show around the bay. Arrive early — the waterfront fills up.",
+   "desc_zh": "四段式烟花秀围着海湾放，跨年夜海边人很多，早点去占位置。",
+   "ticket_url": null,
+   "source_url": "https://www.ura.gov.sg/news/media/pr26-82/",
+   "kids_ok": true,
+   "rain_ok": false,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2027-01-01",
+   "nearest_mrt": {
+    "station": "Bayfront",
+    "codes": [
+     "CC34",
+     "DT16"
+    ],
+    "exit": "D",
+    "metres": 80,
+    "station_zh": "海湾舫"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "firework",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "pacx-nights-2026",
+   "category": "show",
+   "icon": "star",
+   "name_en": "PACX Nights",
+   "name_zh": "PACX 之夜 亚洲流行文化节",
+   "venue_en": "Bayfront Event Space, Marina Bay",
+   "venue_zh": "滨海湾 Bayfront 活动空间",
+   "explore_venue_id": "mbs",
+   "lat": 1.2817,
+   "lng": 103.858,
+   "start": "2026-12-23",
+   "end": "2026-12-31",
+   "date_status": "confirmed",
+   "when_en": null,
+   "when_zh": null,
+   "price": "free",
+   "price_en": "Free entry; limited capacity on New Year's Eve.",
+   "price_zh": "免费入场；跨年夜限流。",
+   "desc_en": "A new Asian pop-culture festival by the bay. Performers and guest chefs had not been announced when we checked.",
+   "desc_zh": "今年新办的亚洲流行文化节。我们查看时演出嘉宾和美食名单还没公布。",
+   "ticket_url": null,
+   "source_url": "https://www.ura.gov.sg/news/media/pr26-82/",
+   "kids_ok": true,
+   "rain_ok": false,
+   "unverified": "Nightly hours not on the official page.",
+   "checked_on": "2026-12-03",
+   "expires": "2026-12-31",
+   "nearest_mrt": {
+    "station": "Bayfront",
+    "codes": [
+     "CC34",
+     "DT16"
+    ],
+    "exit": "E",
+    "metres": 80,
+    "station_zh": "海湾舫"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "star",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "christmas-at-jewel-2026",
+   "category": "lights",
+   "icon": "snow",
+   "name_en": "Christmas at Jewel",
+   "name_zh": "星耀樟宜圣诞",
+   "venue_en": "Jewel Changi Airport",
+   "venue_zh": "星耀樟宜",
+   "explore_venue_id": "jewel",
+   "lat": 1.3603,
+   "lng": 103.9897,
+   "start": "2026-11-13",
+   "end": "2027-01-03",
+   "date_status": "confirmed",
+   "when_en": "Snowfall shows Mon–Thu 8:05pm and 9:05pm; Fri–Sun, public holidays and eves also 10:05pm.",
+   "when_zh": "人造雪：周一至周四 20:05、21:05；周五至周日、公共假期及前夕加 22:05。",
+   "price": "free+paid",
+   "price_en": "The tree in Forest Valley is free to see; Canopy Park's Christmas trail is ticketed.",
+   "price_zh": "森林谷的圣诞树免费看；星空花园的圣诞灯路要门票。",
+   "desc_en": "A 16-metre tree in Forest Valley with timed 'snow' in the evenings, and a gingerbread light trail up in Canopy Park.",
+   "desc_zh": "森林谷立起 16 米圣诞树，晚上定时下「雪」；楼上星空花园是姜饼人主题灯路。",
+   "ticket_url": "https://www.jewelchangiairport.com/en/promotion/Christmas-at-Jewel-2026.html",
+   "source_url": "https://www.jewelchangiairport.com/en/promotion/Christmas-at-Jewel-2026.html",
+   "kids_ok": true,
+   "rain_ok": true,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2027-01-03",
+   "nearest_mrt": {
+    "station": "Changi Airport",
+    "codes": [
+     "CG2"
+    ],
+    "exit": "B",
+    "metres": 430,
+    "station_zh": null
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "snow",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "gardens-a-glow-2026",
+   "category": "lights",
+   "icon": "orchid",
+   "name_en": "Gardens-A-Glow",
+   "name_zh": "植物园「花园之光」",
+   "venue_en": "Singapore Botanic Gardens",
+   "venue_zh": "新加坡植物园",
+   "explore_venue_id": "botanic",
+   "lat": 1.3138,
+   "lng": 103.8159,
+   "start": "2026-12-05",
+   "end": "2027-01-03",
+   "date_status": "confirmed",
+   "when_en": null,
+   "when_zh": null,
+   "price": "free",
+   "price_en": "No entry charge stated (donations welcome); the Gardens are normally free.",
+   "price_zh": "官网没写收费（欢迎捐款）；植物园平时免费入园。",
+   "desc_en": "About 250 trees decorated by community groups, light installations on the lawns and a projection trail about the history of life on Earth.",
+   "desc_zh": "约 250 棵社区团体装饰的树、草坪上的灯光装置，还有一条讲地球生命史的投影步道。",
+   "ticket_url": null,
+   "source_url": "https://sbg.nparks.gov.sg/events/gardens-a-glow",
+   "kids_ok": true,
+   "rain_ok": false,
+   "unverified": "Nightly hours were not shown on the official page.",
+   "checked_on": "2026-12-03",
+   "expires": "2027-01-03",
+   "nearest_mrt": {
+    "station": "Napier",
+    "codes": [
+     "TE12"
+    ],
+    "exit": "1",
+    "metres": 860,
+    "station_zh": "纳比雅"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "orchid",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "zoolympix-2026",
+   "category": "family",
+   "icon": "paw",
+   "name_en": "Zoolympix: festive challenge",
+   "name_zh": "Zoolympix 动物运动会",
+   "venue_en": "Mandai Wildlife East lawn",
+   "venue_zh": "万态野生动物保护区 东区草坪",
+   "explore_venue_id": "zoo",
+   "lat": 1.4043,
+   "lng": 103.793,
+   "start": "2026-11-07",
+   "end": "2027-01-03",
+   "date_status": "confirmed",
+   "when_en": "Daily 10am–7pm",
+   "when_zh": "每天 10:00–19:00",
+   "price": "paid",
+   "price_en": "Paid entry; bundles with park tickets.",
+   "price_zh": "需购票；可与园区门票组合买。",
+   "desc_en": "Ten physical challenges based on Mandai animals; kids collect stamps for a medal.",
+   "desc_zh": "十个以园区动物为主题的体能关卡，小朋友集章换奖牌。",
+   "ticket_url": "https://buy.mandai.com/web-storefront/en/products/zoolympix-admission",
+   "source_url": "https://www.mandai.com/en/discover-mandai/events/zoolympix.html",
+   "kids_ok": true,
+   "rain_ok": false,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2027-01-03",
+   "nearest_mrt": {
+    "station": "Woodlands South",
+    "codes": [
+     "TE3"
+    ],
+    "exit": "5",
+    "metres": 2400,
+    "station_zh": "兀兰南"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "paw",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "ngs-pop-after-pop-2026",
+   "category": "exhibition",
+   "icon": "gallery",
+   "name_en": "Pop after Pop: Art around Us",
+   "name_zh": "《波普之后：身边的艺术》",
+   "venue_en": "National Gallery Singapore",
+   "venue_zh": "新加坡国家美术馆",
+   "explore_venue_id": "nationalgallery",
+   "lat": 1.2903,
+   "lng": 103.8515,
+   "start": "2026-12-11",
+   "end": "2027-04-04",
+   "date_status": "confirmed",
+   "when_en": null,
+   "when_zh": null,
+   "price": "paid",
+   "price_en": "Special exhibition ticket.",
+   "price_zh": "特展门票。",
+   "desc_en": "A big Pop Art show — 200+ works by 100+ artists — made with the Guggenheim.",
+   "desc_zh": "大型波普艺术展，100 多位艺术家的 200 多件作品，与古根海姆合作。",
+   "ticket_url": "https://www.nationalgallery.sg",
+   "source_url": "https://www.nationalgallery.sg/sg/en/about/media-centre/National-Gallery-Singapore-goes-Pop-this-December-with-Southeast-Asia-s-largest-Pop-Art-group-exhibition.html",
+   "kids_ok": true,
+   "rain_ok": true,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2027-04-04",
+   "nearest_mrt": {
+    "station": "City Hall",
+    "codes": [
+     "NS25",
+     "EW13"
+    ],
+    "exit": "B",
+    "metres": 320,
+    "station_zh": "政府大厦"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "gallery",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  },
+  {
+   "id": "acm-sacred-caves-2026",
+   "category": "exhibition",
+   "icon": "cave",
+   "name_en": "Sacred Caves: Dunhuang, Buddhism and the Silk Road",
+   "name_zh": "《神圣洞窟：敦煌、佛教与丝绸之路》",
+   "venue_en": "Asian Civilisations Museum",
+   "venue_zh": "亚洲文明博物馆",
+   "explore_venue_id": null,
+   "lat": 1.2875,
+   "lng": 103.8514,
+   "start": "2026-09-25",
+   "end": "2027-03-07",
+   "date_status": "confirmed",
+   "when_en": "Daily 10am–7pm, Fridays to 9pm",
+   "when_zh": "每天 10:00–19:00，周五到 21:00",
+   "price": "paid",
+   "price_en": "All-access ticket.",
+   "price_zh": "需全馆通票。",
+   "desc_en": "Life-size replicas of Mogao cave interiors, made with the Dunhuang Academy, shown in Southeast Asia for the first time.",
+   "desc_zh": "和敦煌研究院合作的莫高窟等比复制窟，第一次在东南亚展出。",
+   "ticket_url": "https://www.acm.nhb.gov.sg/whats-on/exhibitions/sacred-caves-dunhuang-buddhism-and-the-silk-road",
+   "source_url": "https://www.acm.nhb.gov.sg/whats-on/exhibitions/sacred-caves-dunhuang-buddhism-and-the-silk-road",
+   "kids_ok": true,
+   "rain_ok": true,
+   "unverified": null,
+   "checked_on": "2026-12-03",
+   "expires": "2027-03-07",
+   "nearest_mrt": {
+    "station": "Raffles Place",
+    "codes": [
+     "NS26",
+     "EW14"
+    ],
+    "exit": "H",
+    "metres": 250,
+    "station_zh": "莱佛士坊"
+   },
+   "image": {
+    "strategy": "lookaround",
+    "fallback_icon": "cave",
+    "note": "No organiser photos (copyright). Apple Look Around at lat/lng, else our drawn icon."
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "name": "Marina Bay Sands Christmas / NYE party",
+   "reason": "marinabaysands.com did not load; 2026 details only on third-party sites, which disagree on dates."
+  },
+  {
+   "name": "Sentosa (sentosa.com.sg) festive programme",
+   "reason": "No 2026 page found; only 2025 editions."
+  },
+  {
+   "name": "Esplanade New Year's Eve countdown",
+   "reason": "Only the 2025 ('Countdown to 2026') page exists."
+  },
+  {
+   "name": "Mandai Festive WILD-erland",
+   "reason": "2025 edition; no 2026 official page."
+  },
+  {
+   "name": "Science Centre Christmas programme",
+   "reason": "No 2026 dates on the official page."
+  },
+  {
+   "name": "Changi Festive Village 2026",
+   "reason": "Not checked on the official page (search snippet only)."
+  }
+ ]
+}

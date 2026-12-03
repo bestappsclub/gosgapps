@@ -33,7 +33,7 @@ GOSG = {
                 extra=[("run/", "3D run replay video")]),
     "explore": dict(name="GoSG Explore", id="6837199347", kicker="SG Attractions",
                     blurb="Collect a stamp at 37 places around Singapore, from the Zoo and Gardens by the Bay to Pulau Ubin. Snap an animal or plant to find out what it is, then replay your day on a map.",
-                    extra=[("explore/guides/", "Days-out guides")]),
+                    extra=[("explore/itineraries/", "Itineraries"), ("explore/whats-on/", "What's on this month"), ("explore/mrt/", "MRT lines"), ("explore/guides/", "Days-out guides")]),
     "holiday": dict(name="GoSG Holiday", id="6839470526", kicker="SG Public &amp; School Holidays",
                     blurb="Singapore public holidays and MOE school holidays for 2026 and 2027, with a countdown, long weekends, reminders and home-screen widgets.",
                     extra=[("holiday/2027/", "2027 holidays"), ("holiday/long-weekends-2027.html", "Long weekends 2027")]),
