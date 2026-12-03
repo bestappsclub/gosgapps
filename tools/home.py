@@ -30,7 +30,7 @@ GOSG = {
                 extra=[("bus/bus-times.html", "Live bus times on the web")]),
     "map": dict(name="GoSG Map", id="6840488990", kicker="HDB Block Finder",
                 blurb="Find any HDB block by Blk number or postal code: the car parks that serve it with live free lots, remaining lease, resale prices and schools within 1 km. Works offline.",
-                extra=[]),
+                extra=[("run/", "3D run replay video")]),
     "explore": dict(name="GoSG Explore", id="6837199347", kicker="SG Attractions",
                     blurb="Collect a stamp at 37 places around Singapore, from the Zoo and Gardens by the Bay to Pulau Ubin. Snap an animal or plant to find out what it is, then replay your day on a map.",
                     extra=[("explore/guides/", "Days-out guides")]),

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Run Replay – turn a GPX into a city flyover video</title>
+<meta name="description" content="Free: turn a GPX, TCX or FIT file from Strava, Garmin or Apple Watch into a 3D city flyover video of your run or ride. Your file never leaves your browser.">
+<link rel="canonical" href="https://gosgapps.com/run/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0d1120">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GoSG Map">
+<meta property="og:url" content="https://gosgapps.com/run/">
+<meta property="og:locale" content="en_SG">
+<meta property="og:title" content="3D replay of your run: a GPX becomes a city flyover video">
+<meta property="og:description" content="Drop a GPX from Strava, Garmin or Apple Watch and watch your route glow through 3D streets. Download the video for Threads, Instagram or 小红书. Free, in your browser.">
+<meta property="og:image" content="https://gosgapps.com/run/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing route ribbon running between 3D towers at Marina Bay, with distance, time and pace">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3D replay of your run: a GPX becomes a city flyover video">
+<meta name="twitter:description" content="Drop a GPX and watch your route glow through 3D streets. Download the video. Free, in your browser.">
+<meta name="twitter:image" content="https://gosgapps.com/run/og.jpg">
+<link rel="icon" href="../map/img/icon.jpg">
+<link rel="apple-touch-icon" href="../map/img/icon.jpg">
+<link rel="preconnect" href="https://tiles.openfreemap.org">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="stylesheet" href="run.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://gosgapps.com/run/#app","name":"3D Run Replay","alternateName":"GoSG Map run replay","url":"https://gosgapps.com/run/","description":"Free web tool that turns a GPX, TCX or FIT activity file into a 3D city flyover video: a glowing route ribbon grows along the real streets with a chase camera and distance, time and pace. Exports 9:16 or 4:5 MP4 (WebM in some browsers). Runs entirely in the browser; the file is not uploaded.","applicationCategory":"MultimediaApplication","applicationSubCategory":"Sports video maker","operatingSystem":"Any modern web browser (Chrome, Edge, Safari, Firefox)","browserRequirements":"Requires WebGL. MP4 export uses WebCodecs; otherwise MediaRecorder.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"SGD"},"featureList":["GPX, TCX and FIT files","3D buildings from OpenStreetMap","Chase camera","Day, Dusk and Night looks","9:16 and 4:5 video export","Distance, time and pace overlay","Hide the start and finish","No upload, no account"],"screenshot":"https://gosgapps.com/run/og.jpg","inLanguage":"en","dateModified":"2026-12-03","author":{"@id":"https://gosgapps.com/#org"},"publisher":{"@id":"https://gosgapps.com/#org"},"isPartOf":{"@type":"WebSite","@id":"https://gosgapps.com/#site","url":"https://gosgapps.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my GPX file uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read and turned into a video inside your browser. It is never sent to our server or anyone else's; we don't have a server for this page. The map tiles for the area are downloaded from OpenFreeMap like on any web map, and the page uses Google Analytics for page views without any route data."}},{"@type":"Question","name":"How do I export a GPX from Strava?","acceptedAnswer":{"@type":"Answer","text":"On the Strava website (not the app), open the activity, click the three-dots menu and choose Export GPX. Strava's help article 'How Do I Export My Strava Data?' explains the steps and the bulk export."}},{"@type":"Question","name":"How do I get a file from Garmin Connect?","acceptedAnswer":{"@type":"Answer","text":"On connect.garmin.com, open the activity, click the gear icon and choose Export to GPX, or Export Original to get the FIT file. Both work here; unzip the original download first."}},{"@type":"Question","name":"How do I get a GPX from Apple Watch or Apple Health?","acceptedAnswer":{"@type":"Answer","text":"In the Health app tap your picture, then Export All Health Data. Unzip export.zip: each outdoor workout with a route is a GPX file in the workout-routes folder. Choose the one with the date you want."}},{"@type":"Question","name":"Which video format do I get?","acceptedAnswer":{"@type":"Answer","text":"MP4 (H.264) in Chrome, Edge and Safari, including iPhone, using the browser's WebCodecs video encoder. Browsers without it record WebM with MediaRecorder instead. Video is 1080x1920 (9:16) or 1080x1350 (4:5) at 30 frames per second; 720p is the default on phones to save memory."}},{"@type":"Question","name":"Does it work outside Singapore?","acceptedAnswer":{"@type":"Answer","text":"Yes, anywhere in the world. 3D buildings come from OpenStreetMap, so dense cities look best; in places where nobody has mapped building heights the route runs over a flat map."}},{"@type":"Question","name":"How long is the video?","acceptedAnswer":{"@type":"Answer","text":"About 20 to 30 seconds whatever the distance: the replay speeds up for long rides and slows down for short walks, with a 2-second swoop in at the start and an end card with your totals."}},{"@type":"Question","name":"Is it free? Is there a watermark?","acceptedAnswer":{"@type":"Answer","text":"It's free with no account and no ads. The video carries a small gosgapps.com/run line, the OpenStreetMap credit the map licence requires, and an end card that says Made with GoSG Map."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Best Apps Club","item":"https://gosgapps.com/"},{"@type":"ListItem","position":2,"name":"GoSG Map","item":"https://gosgapps.com/map/"},{"@type":"ListItem","position":3,"name":"3D run replay","item":"https://gosgapps.com/run/"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-153BDPCC9N"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-153BDPCC9N',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="logo" href="../map/"><img src="../map/img/icon.jpg" alt="" width="30" height="30"><span>GoSG Map <em>Run replay</em></span></a>
+  <nav><a href="#how">How it works</a><a href="#export">Get your GPX</a><a href="#faq">FAQ</a></nav>
+</div></header>
+
+<main>
+<section id="tool" class="tool"><div class="wrap tool-grid">
+  <div class="intro">
+    <p class="eyebrow">Free · no upload · no account</p>
+    <h1>3D replay of your run — turn a GPX into a city flyover video</h1>
+    <p class="lead">Drop the GPX from Strava, Garmin or Apple Watch. Your route grows as a glowing ribbon through the real 3D streets, with a chase camera and your distance, time and pace. Download a 9:16 or 4:5 video for Threads, Instagram or 小红书.</p>
+    <div class="pick">
+      <label class="btn primary" for="file">Choose GPX, TCX or FIT<input id="file" type="file" accept=".gpx,.tcx,.fit,.gz,application/gpx+xml" hidden></label>
+      <button id="sample" class="btn ghost" type="button">Play the sample run</button>
+    </div>
+    <p class="private"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm0 10h6c-.5 3.6-2.9 6.8-6 8V12H6V6.3l6-2.2V12Z"/></svg>Your file is read in this browser and never uploaded. Or drag it onto this box.</p>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div class="controls">
+      <div class="ctl"><span>Look</span><div class="seg" role="group" aria-label="Look">
+        <button type="button" data-set="theme" data-value="day" aria-pressed="false">Day</button><button type="button" data-set="theme" data-value="dusk" aria-pressed="true">Dusk</button><button type="button" data-set="theme" data-value="night" aria-pressed="false">Night</button></div></div>
+      <div class="ctl"><span>Shape</span><div class="seg" role="group" aria-label="Video shape">
+        <button type="button" data-set="format" data-value="916" aria-pressed="true">9:16 Reels</button><button type="button" data-set="format" data-value="45" aria-pressed="false">4:5 Feed</button></div></div>
+      <div class="ctl"><span>Activity</span><div class="seg" role="group" aria-label="Activity">
+        <button type="button" data-set="kind" data-value="run" aria-pressed="true">Run</button><button type="button" data-set="kind" data-value="walk" aria-pressed="false">Walk</button><button type="button" data-set="kind" data-value="ride" aria-pressed="false">Ride</button></div></div>
+      <div class="ctl"><span>Units</span><div class="seg" role="group" aria-label="Units">
+        <button type="button" data-set="units" data-value="km" aria-pressed="true">km</button><button type="button" data-set="units" data-value="mi" aria-pressed="false">mi</button></div></div>
+      <label class="ctl wide"><span>Title</span><input id="title" type="text" maxlength="60" value="Marina Bay loop (sample)" autocomplete="off"></label>
+      <label class="check"><input id="trim" type="checkbox"> Hide the first and last 200 m (where you live)</label>
+    </div>
+
+    <div class="makebar">
+      <button id="make" class="btn primary big" type="button" disabled>Make video</button>
+      <label class="q"><span class="sr">Quality</span><select id="quality"><option value="1080">1080p</option><option value="720">720p (phones)</option></select></label>
+    </div>
+    <div id="progress" class="progress" hidden><div class="track"><div class="fill"></div></div><span class="pct">0%</span><button id="cancel" type="button" class="link">Cancel</button>
+      <p class="hint">Rendering each frame in turn, so the motion is smooth. Keep this tab open.</p></div>
+    <div id="result" class="result" hidden>
+      <video controls playsinline muted loop></video>
+      <div><a id="download" class="btn primary" href="#" download>Download video</a> <button id="share" class="btn ghost" type="button" hidden>Share…</button></div>
+      <p class="note"></p>
+    </div>
+  </div>
+
+  <div class="player-col">
+    <div id="stage" class="stage" data-format="916" data-theme="dusk">
+      <div id="map" role="img" aria-label="3D map replay of the route"></div>
+      <canvas id="hud" aria-hidden="true"></canvas>
+      <div id="veil" class="veil"><img src="img/poster.jpg" alt="" width="540" height="960" fetchpriority="high"><p>Loading the 3D map…</p></div>
+      <button id="bigplay" class="bigplay" type="button" aria-label="Play" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="transport">
+      <button id="play" type="button" aria-label="Play" data-playing="false"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Replay position">
+      <span id="clock">0.0 s</span>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <p class="eyebrow">How it works</p><h2>From a file to a flyover in under a minute</h2>
+  <div class="grid3">
+    <div class="f"><b>1</b><h3>Drop your activity</h3><p>GPX, TCX or FIT, up to marathons and century rides. GPS jitter is smoothed and pauses are left out of your moving time.</p></div>
+    <div class="f"><b>2</b><h3>Watch the replay</h3><p>The camera swoops down, then chases the head of the ribbon along the streets, looking ahead round the bends. Any route plays in about 20 to 30 seconds.</p></div>
+    <div class="f"><b>3</b><h3>Make the video</h3><p>Each frame is drawn and encoded in turn, so the video is smooth even on a slow laptop. 1080×1920 for Reels and Stories, 1080×1350 for the feed.</p></div>
+  </div>
+</div></section>
+
+<section id="export" class="alt"><div class="wrap narrow">
+  <p class="eyebrow">Get your file</p><h2>Where to find the GPX</h2>
+  <dl class="howto">
+    <dt>Strava</dt><dd>On the Strava <b>website</b>, open the activity, click <b>⋯</b> and choose <b>Export GPX</b>. You can only export your own activities. <a href="https://support.strava.com/hc/en-us/articles/216918437-Exporting-your-Data-and-Bulk-Export" rel="noopener">Strava help: exporting your data</a></dd>
+    <dt>Garmin Connect</dt><dd>On <a href="https://connect.garmin.com/modern/activities" rel="noopener">connect.garmin.com</a>, open the activity, click the gear icon and choose <b>Export to GPX</b>, or <b>Export Original</b> for the FIT file (unzip it first). Long activities may only export as FIT; that works here too.</dd>
+    <dt>Apple Watch / Health</dt><dd>In the Health app, tap your picture, then <b>Export All Health Data</b>. Unzip <i>export.zip</i>: every outdoor workout with a route is a GPX in the <i>workout-routes</i> folder, named by date. <a href="https://support.apple.com/guide/iphone/share-your-health-data-iph5ede58c3d/ios" rel="noopener">Apple: share your data in Health</a></dd>
+    <dt>Other apps</dt><dd>Coros, Suunto, Polar, Wahoo, Komoot and most running apps can export GPX or FIT from the activity page.</dd>
+  </dl>
+</div></section>
+
+<section id="privacy"><div class="wrap narrow">
+  <p class="eyebrow">Privacy</p><h2>Your route stays on your device</h2>
+  <p class="lead">This page has no server behind it. The file is opened with your browser's own file reader, the video is encoded by your browser, and the download comes straight from memory. What does go over the network: map tiles for the area from OpenFreeMap (as with any web map), the open-source map and video libraries, and page-view analytics with no route data. Sharing a run from home? Tick <b>Hide the first and last 200 m</b> before you make the video.</p>
+</div></section>
+
+<section id="app" class="appcta" data-live="false"><div class="wrap narrow">
+  <img src="../map/img/icon.jpg" alt="GoSG Map icon" width="72" height="72" loading="lazy">
+  <div>
+    <h2>Replay runs from Apple Health in the GoSG Map app</h2>
+    <p class="soon">Coming soon: pick a workout on your iPhone, no file needed. Until then, GoSG Map finds any HDB block in Singapore, offline.</p>
+    <p class="live">Pick a workout on your iPhone and replay it in 3D, no file needed. GoSG Map also finds any HDB block in Singapore, offline.</p>
+    <a class="btn primary soon" href="../map/">About GoSG Map</a>
+    <a class="btn primary live" href="https://apps.apple.com/sg/app/id6840488990?pt=127920570&amp;ct=run-replay">Get GoSG Map on the App Store</a>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap narrow">
+  <p class="eyebrow">FAQ</p><h2>Common questions</h2>
+  <details><summary>Is my GPX file uploaded anywhere?</summary><p>No. The file is read and turned into a video inside your browser. It is never sent to our server or anyone else's; we don't have a server for this page. The map tiles for the area are downloaded from OpenFreeMap like on any web map, and the page uses Google Analytics for page views without any route data.</p></details>
+  <details><summary>How do I export a GPX from Strava?</summary><p>On the Strava website (not the app), open the activity, click the ⋯ menu and choose Export GPX. <a href="https://support.strava.com/hc/en-us/articles/216918437-Exporting-your-Data-and-Bulk-Export" rel="noopener">Strava's help article</a> explains the steps and the bulk export.</p></details>
+  <details><summary>How do I get a file from Garmin Connect?</summary><p>On connect.garmin.com, open the activity, click the gear icon and choose Export to GPX, or Export Original to get the FIT file. Both work here; unzip the original download first.</p></details>
+  <details><summary>How do I get a GPX from Apple Watch or Apple Health?</summary><p>In the Health app tap your picture, then Export All Health Data. Unzip export.zip: each outdoor workout with a route is a GPX file in the workout-routes folder. Choose the one with the date you want.</p></details>
+  <details><summary>Which video format do I get?</summary><p>MP4 (H.264) in Chrome, Edge and Safari, including iPhone, using the browser's WebCodecs video encoder. Browsers without it record WebM with MediaRecorder instead. Video is 1080×1920 (9:16) or 1080×1350 (4:5) at 30 frames per second; 720p is the default on phones to save memory.</p></details>
+  <details><summary>Does it work outside Singapore?</summary><p>Yes, anywhere in the world. 3D buildings come from OpenStreetMap, so dense cities look best; in places where nobody has mapped building heights the route runs over a flat map.</p></details>
+  <details><summary>How long is the video?</summary><p>About 20 to 30 seconds whatever the distance: the replay speeds up for long rides and slows down for short walks, with a 2-second swoop in at the start and an end card with your totals.</p></details>
+  <details><summary>Is it free? Is there a watermark?</summary><p>It's free with no account and no ads. The video carries a small gosgapps.com/run line, the OpenStreetMap credit the map licence requires, and an end card that says Made with GoSG Map.</p></details>
+  <p class="fineprint">The sample run is made up by us: real Marina Bay streets from OpenStreetMap, invented times. <a href="sample-marina-bay.gpx" download>Download the sample GPX</a> to try the upload.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap cols">
+  <div><b>3D Run Replay</b><p>A free tool from GoSG Map by Best Apps Club, Singapore.</p><p class="updated">Last updated: <time datetime="2026-12-03">2026-12-03</time></p></div>
+  <div><b>More</b><a href="../map/">GoSG Map</a><a href="../bus/live/">3D bus map</a><a href="../">All apps</a></div>
+  <div><b>Credits</b><a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a><a href="https://openfreemap.org/" rel="noopener">OpenFreeMap</a><a href="https://maplibre.org/" rel="noopener">MapLibre GL JS</a></div>
+  <div><b>Help</b><a href="mailto:bestappsclub@gmail.com">Contact</a><a href="../map/privacy.html">Privacy policy</a></div>
+</div></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
