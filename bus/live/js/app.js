@@ -208,7 +208,8 @@ if (!FILM) {
   requestAnimationFrame(frame);
   // Play the flyover once the island's tiles are in, unless a deep link asked for a stop.
   const deep = params.get('stop');
-  if (deep && network.stops[deep]) openStop(deep);
+  // After this module has finished evaluating: openStop uses `markers`/`cardTimer`, declared below.
+  if (deep && network.stops[deep]) queueMicrotask(() => openStop(deep));
   else map.once('idle', () => startTour());
   const stopTour = () => { if (tourT !== null) { endTour(); } };
   map.getCanvasContainer().addEventListener('pointerdown', stopTour);
