@@ -124,9 +124,15 @@ function updateScene(dt) {
   const headlights = THEME_HEADLIGHTS[state.theme] ?? 0;
   const visible = [], glow = [];
   const stopSet = new Set(state.stopBuses.map((x) => x.bus));
+  // Headings turn with a little inertia (shortest way round) so bends read as steady turns and a
+  // noisy tangent never twitches; real seconds, not timelapse seconds.
+  const turn = 1 - Math.exp(-dt / 0.3);
   for (const bus of sim.buses) {
     const p = bus.d.route.pointAt(bus.s);
-    bus.lng = p.lng; bus.lat = p.lat; bus.bearing = p.bearing;
+    bus.lng = p.lng; bus.lat = p.lat;
+    bus.bearing = bus.lng && bus.bearing !== undefined && state.speed < 1.5
+      ? bus.bearing + (((p.bearing - bus.bearing + 540) % 360) - 180) * turn
+      : p.bearing;
     if (p.lng < W || p.lng > E || p.lat < S || p.lat > N) continue;
     // Zoomed out: one light per bus. Closer in: a headlight glow just ahead of each bus.
     if (z < 13.5) glow.push(p);
@@ -148,10 +154,12 @@ function updateScene(dt) {
     map.setPaintProperty('building-3d', 'fill-extrusion-opacity', see);
   }
   if (state.follow) {
+    // Follow camera: locked on the bus, heading turned toward the bus's heading with inertia
+    // (time constant 1.2 s), never the long way round.
     const f = state.follow.bus;
     const cur = map.getBearing();
     const delta = ((f.bearing - cur + 540) % 360) - 180;
-    map.jumpTo({ center: [f.lng, f.lat], bearing: cur + delta * Math.min(dt * 2.5, 1) });
+    map.jumpTo({ center: [f.lng, f.lat], bearing: cur + delta * (1 - Math.exp(-dt / 1.2)) });
   }
   updateMarkers();
   if (!FILM) {

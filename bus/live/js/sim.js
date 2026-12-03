@@ -4,6 +4,11 @@
 
 const rand = mulberry32(20261201);
 
+// Motion limits, m/s²: gentle pull-away, firmer braking, and the deceleration into a stop.
+const ACCEL = 0.9;
+const BRAKE = 2.2;
+const BRAKE_INTO_STOP = 0.9;
+
 export class Sim {
   constructor(network) {
     this.buses = [];
@@ -17,7 +22,7 @@ export class Sim {
       for (let k = 0; k < n; k++) {
         const s = ((k + rand() * 0.6) / n) * d.route.length;
         this.buses.push({
-          id: id++, d, s, speed, dwell: 0, dd,
+          id: id++, d, s, speed, v: speed, dwell: 0, dd,
           next: nextStopIndex(d.stopS, s),
           lng: 0, lat: 0, bearing: 0, live: false,
         });
@@ -26,17 +31,30 @@ export class Sim {
     this.hidden = new Set(); // services whose sim buses are replaced by live ones
   }
 
+  /**
+   * One simulation step. Speed is a state, not a constant: each bus pulls away at up to
+   * ACCEL m/s², cruises, and brakes into the next stop on a constant-deceleration curve
+   * (v = √(2·a·d)), so position is C¹-smooth and stops read like a real bus pulling in.
+   */
   step(dt) {
     for (const b of this.buses) {
-      if (b.dwell > 0) { b.dwell -= dt; continue; }
+      if (b.dwell > 0) { b.dwell -= dt; b.v = 0; continue; }
       const stopS = b.d.stopS;
-      b.s += b.speed * dt;
-      if (b.next < stopS.length && b.s >= stopS[b.next]) {
+      let target = b.speed;
+      if (b.next < stopS.length) {
+        const toStop = stopS[b.next] - b.s;
+        target = Math.min(target, Math.sqrt(2 * BRAKE_INTO_STOP * Math.max(toStop, 0)) + 0.3);
+      }
+      const rate = target > (b.v ?? 0) ? ACCEL : BRAKE;
+      b.v = (b.v ?? b.speed) + Math.max(-rate * dt, Math.min(rate * dt, target - (b.v ?? b.speed)));
+      b.s += b.v * dt;
+      if (b.next < stopS.length && b.s >= stopS[b.next] - 0.3) {
         b.s = stopS[b.next];
         b.next++;
+        b.v = 0;
         b.dwell = 8 + rand() * 18;
       }
-      if (b.s >= b.d.route.length) { b.s = 0; b.next = 0; b.dwell = 30; }
+      if (b.s >= b.d.route.length) { b.s = 0; b.next = 0; b.v = 0; b.dwell = 30; }
     }
   }
 
