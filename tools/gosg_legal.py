@@ -2,7 +2,8 @@
 """Support / privacy / terms pages for GoSG apps under gosgapps.com/<app>/ (GoSG brand system, 2026-12-03).
 
 Writes only pages that the GoSG family was missing: map/{privacy,support,terms}.html,
-neighbour/{privacy,support,terms}.html and holiday/terms.html. Bus and Explore already have all three;
+neighbour/{privacy,support,terms}.html, holiday/terms.html and gosgrun/{privacy,support,terms}.html (GoSG Run, 2026-12-03;
+its web folder is /gosgrun/ because /run/ is the browser 3D run-replay tool). Bus and Explore already have all three;
 Holiday's privacy and support pages are hand-written and left alone.
 The old URLs on bestappsclub.github.io/application/<old>/ stay up (separate repo) so live builds keep working.
 Run twice: output must not change.
@@ -20,6 +21,8 @@ APPS = {
                 bg=("#F3F8FB", "#0E1418"), platforms="iPhone and iPad"),
     "neighbour": dict(name="GoSG Neighbour", store="GoSG Neighbour: HDB Town Today", icon="img/icon.jpg",
                       accent=("#B35410", "#FA9E54"), bg=("#FFF9F1", "#12110F"), platforms="iPhone"),
+    "gosgrun": dict(name="GoSG Run", store="GoSG Run: IPPT & SG Routes", icon="img/icon.jpg", accent=("#15803D", "#3DDC7A"),
+                    bg=("#F3FAF5", "#0C1510"), platforms="iPhone and iPad"),
     "holiday": dict(name="GoSG Holiday", store="GoSG Holiday", icon="img/icon.jpg", accent=("#C8202B", "#FF7A7F"),
                     bg=("#FBF7F2", "#121110"), platforms="iPhone, iPad and Android"),
 }
@@ -191,6 +194,60 @@ PAGES[("holiday", "terms")] = ("3 December 2026", "Terms of use for GoSG Holiday
 <h2>Contact</h2>
 <p>Questions? Email {MAIL}.</p>
 """)
+
+# ------------------------------------------------------------------ GoSG Run (new app, 2026-12-03)
+PAGES[("gosgrun", "privacy")] = ("3 December 2026 (app version 1.0)", "Privacy policy for GoSG Run: IPPT & SG Routes. Runs stay on your iPhone; no account, no ads, no tracking.", f"""
+<p>GoSG Run: IPPT &amp; SG Routes is a free running app for Singapore made by Best Apps Club. In short: <b>your runs and your location stay on your iPhone.</b> There is no account, no ads and no tracking. The app sends only anonymous crash, performance and feature-usage diagnostics, described below.</p>
+<p>GoSG Run is an independent app. It is not affiliated with, endorsed by or connected to MINDEF, SAF, NParks, NEA or any government agency.</p>
+<h2>Location</h2>
+<p>If you allow it, GoSG Run reads your location while you record a run or walk, to measure distance, pace and your route. While a run you started is in progress it keeps reading your location in the background, so recording continues with the screen off; iOS shows the location indicator. It also reads your location once when you make a "loop from my block" or check lightning and heat near you. Your location and routes are stored only on your device. They are never uploaded to us.</p>
+<h2>Apple Health</h2>
+<p>Only when you tap "Save to Apple Health" (or turn on automatic saving), GoSG Run writes the run or walk, its distance and its route to Apple Health. Only when you tap "Import runs from Apple Health", it reads your running and walking workouts and routes from the last 90 days to show them in your history. Health data stays on your device and in Apple Health; it is never sent to us or anyone else and is never used for advertising.</p>
+<h2>Information we collect</h2>
+<p>We do not collect any personal information. Your runs, IPPT numbers, settings and training plan are stored only on your device and are deleted when you delete the app. They leave the device only if you choose to share a route card or video.</p>
+<p>The app goes online only for these things:</p>
+<ul>
+<li><b>Weather and safety:</b> the island-wide NEA lightning, heat stress (WBGT), 2-hour forecast, PSI and air temperature data from data.gov.sg. The request is the same for everyone and contains no location and no personal data; matching to the reading nearest you happens on your iPhone.</li>
+<li><b>Maps and loops:</b> Apple Maps (MapKit) map tiles and, when you make a loop, Apple walking directions between points near you. These requests go to Apple under Apple's privacy policy, not to us.</li>
+</ul>
+<p>Park connector routes, park facilities and the IPPT score tables are built into the app and work offline.</p>
+<h2>Crash, performance and feature-usage diagnostics</h2>
+<p>GoSG Run uses New Relic to receive crash reports and performance data (for example app launch time, network request timing and errors, device model and iOS version), and anonymous counts of which features are used (for example that a run was started, a route was opened or the IPPT calculator was used). These events never include locations, routes, IPPT numbers, health data or any other personal data. They are not linked to your identity, are not used for tracking or advertising, and are used only to fix problems and see which features help people.</p>
+<h2>Children</h2>
+<p>GoSG Run is not directed at children under 13.</p>
+<h2>Changes and contact</h2>
+<p>If this policy changes, we will update this page and the date above. Questions? Email {MAIL}.</p>
+""")
+
+PAGES[("gosgrun", "support")] = ("3 December 2026", "Help for GoSG Run: IPPT calculator, 2.4 km pacing, park connector routes, lightning alerts, Apple Health and contact.", f"""
+<h2>How is my IPPT score worked out?</h2>
+<p>With the official push-up, sit-up and 2.4 km score tables published by CMPB / MINDEF for all 14 age groups (checked 3 December 2026). Awards follow MINDEF's published thresholds: Gold 85+ (Commando / Diver / Guards 90+), Silver 75+, Pass with Incentive 61+, Pass 51+, with at least 1 point at every station. Your official result is the one recorded at your test.</p>
+<h2>How does 2.4 km pacing work?</h2>
+<p>Set a target time and start the run. GoSG Run measures distance with GPS and speaks every 400 m (one track lap): your time and how many seconds you are ahead or behind. It stops by itself at 2.4 km. GPS can be a few percent off, especially near tall blocks; on a track, trust the laps.</p>
+<h2>Where do the routes come from?</h2>
+<p>Park Connector Network loops and park routes from NParks via data.gov.sg; the Round Island Route and Coast-to-Coast Trail sections from OpenStreetMap. Toilets, drinking fountains and shelters are from the NParks Park Facilities dataset. "Loop from my block" uses Apple Maps walking directions. Always check the way is open and safe.</p>
+<h2>Lightning and heat</h2>
+<p>The Today card uses NEA's real-time lightning, WBGT heat stress, 2-hour forecast and PSI. During a run the app checks for lightning every few minutes and warns you if it is reported within 10 km. It is a helper, not a warning system: if you hear thunder or see lightning, get under cover.</p>
+<h2>Apple Health</h2>
+<p>Tap "Save to Apple Health" on a finished run, or turn on automatic saving in Settings. To import older runs, open Runs and tap "Import runs from Apple Health". You can change permissions in the Health app › Sharing › Apps › GoSG Run.</p>
+<h2>Is it free?</h2>
+<p>Yes. GoSG Run is free, with no ads and no account.</p>
+<h2>Contact</h2>
+<p>Email {MAIL}. We usually reply within a few days.</p>
+""")
+
+PAGES[("gosgrun", "terms")] = ("3 December 2026", "Terms of use for GoSG Run: IPPT & SG Routes. Free, no account; general fitness guidance, not medical advice.", f"""
+<p>GoSG Run is free, with no in-app purchases, no ads and no account. By using the app you agree to Apple's standard <a href="{EULA}">Licensed Application End User License Agreement</a> and to these terms.</p>
+<h2>Health and safety</h2>
+<p>Training plans, pacing and tips are general guidance for healthy adults, not medical advice. Check with a doctor before starting a new exercise programme, especially if you have a health condition. Stop if you feel pain, dizziness or chest discomfort. Avoid running in lightning, high heat or haze; the app's safety card can be late or wrong.</p>
+<h2>Routes and data</h2>
+<p>Routes, park facilities, weather and IPPT tables come from NParks, NEA and CMPB / MINDEF open data and OpenStreetMap, as published when the app was updated. They can be out of date or wrong. Follow signs, traffic rules and park rules, and use your own judgement. GoSG Run is not affiliated with any government agency; your official IPPT result is the one recorded at your test.</p>
+<h2>No warranty</h2>
+<p>The app is provided "as is". We do our best to keep it accurate, but we cannot guarantee it will be free of errors.</p>
+<h2>Contact</h2>
+<p>Questions? Email {MAIL}.</p>
+""")
+
 
 
 def main():
