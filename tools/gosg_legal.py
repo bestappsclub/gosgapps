@@ -63,7 +63,7 @@ PAGES = {}
 
 # ------------------------------------------------------------------ GoSG Map (formerly Lorong)
 PAGES[("map", "privacy")] = ("3 December 2026", "Privacy policy for GoSG Map: HDB Block Finder (formerly Lorong). Your location stays on your iPhone; no account, no tracking, no ads.", f"""
-<p>GoSG Map: HDB Block Finder (formerly Lorong) is made by Best Apps Club. It finds HDB blocks, car parks and places to go in Singapore, and works as an offline map for Singapore and the rest of the world. In short: <b>search and routing run on your iPhone, and your location never leaves it.</b> There is no account, no analytics inside the app, no tracking and no ads.</p>
+<p>GoSG Map: HDB Block Finder (formerly Lorong) is made by Best Apps Club. It finds HDB blocks, car parks and places to go in Singapore, and works as an offline map for Singapore and the rest of the world. In short: <b>search and routing run on your iPhone, and your location never leaves it.</b> There is no account, no tracking and no ads. From its next update, the app sends only anonymous crash, performance and feature-usage diagnostics, described below.</p>
 <p>GoSG Map is an independent app. It is not affiliated with, endorsed by or connected to HDB or any government agency.</p>
 <h2>Location</h2>
 <p>If you allow it, GoSG Map reads your location to show the blue dot, start routes from where you are and guide you turn by turn. During navigation it can keep reading your location in the background so voice directions continue with the screen off; iOS shows the location indicator while it does. Your location is used only on the device, at that moment. It is not stored in a history, not uploaded and not shared.</p>
@@ -75,7 +75,11 @@ PAGES[("map", "privacy")] = ("3 December 2026", "Privacy policy for GoSG Map: HD
 <li><b>Weather:</b> the island-wide NEA 2-hour forecast from data.gov.sg, for the rainy-day idea card. It contains no location and no personal data.</li>
 <li><b>Maps and search:</b> when you download an offline area or load map areas you have not downloaded (tiles from OpenFreeMap, built from OpenStreetMap data), show Satellite or Hybrid imagery or Apple Look Around, or use the optional online search and directions from Apple Maps. These requests contain the map area being viewed or the text you searched, never your account or identity.</li>
 </ul>
-<p>We do not run any server of our own for GoSG Map, and nothing you do in the app is sent to us.</p>
+<p>We do not run any server of our own for GoSG Map. Apart from the anonymous diagnostics and feature-usage counts described below, nothing you do in the app is sent to us.</p>
+<h2>Crash and performance diagnostics</h2>
+<p>Starting with its next app update (after 3 December 2026), GoSG Map uses New Relic to receive crash reports and performance data (for example app launch time, network request timing and errors, device model and iOS version). This data is not linked to your identity, is not used for tracking or advertising, and is used only to find and fix problems in the app.</p>
+<h2>Feature usage analytics</h2>
+<p>Starting with its next app update, GoSG Map also sends New Relic anonymous counts of which features are used (for example that a search was made, a block card was opened, navigation was started or the Plus screen was shown). These events never include search text, locations, addresses, notes or any other personal data. They are not linked to your identity and are not used for tracking or advertising; we use them only to see which features help people and what to improve.</p>
 <h2>Purchases</h2>
 <p>GoSG Map Plus is an optional subscription handled by Apple. We do not receive your payment details; the app only asks StoreKit whether Plus is active.</p>
 <h2>Exporting</h2>
@@ -119,7 +123,7 @@ PAGES[("map", "terms")] = ("3 December 2026", "Terms of use for GoSG Map: HDB Bl
 
 # ------------------------------------------------------------------ GoSG Neighbour (formerly Stoopside)
 PAGES[("neighbour", "privacy")] = ("3 December 2026 (app version 1.2)", "Privacy policy for GoSG Neighbour: anonymous HDB town app. No name, phone or email; what is stored, location checks, alerts and deleting your account.", f"""
-<p>GoSG Neighbour (called Stoopside before November 2026) is an anonymous neighbourhood app for Singapore's HDB towns, made by Best Apps Club. You don't give us a name, phone number or email address, and there are no ads, no analytics SDKs and no tracking.</p>
+<p>GoSG Neighbour (called Stoopside before November 2026) is an anonymous neighbourhood app for Singapore's HDB towns, made by Best Apps Club. You don't give us a name, phone number or email address, and there are no ads and no tracking. From its next update, the app also sends anonymous crash and performance diagnostics, described below.</p>
 <h2>Your account</h2>
 <p>The app creates a random account ID and secret on your iPhone and keeps them in the Keychain. Our server stores the ID, a hash of the secret, your birth year (to keep under-13s out and under-16s out of the marketplace), your accepted community guidelines and which towns and circles you joined.</p>
 <h2>Sign in with Apple (optional)</h2>
@@ -134,6 +138,8 @@ PAGES[("neighbour", "privacy")] = ("3 December 2026 (app version 1.2)", "Privacy
 <p>If you turn on alerts, we store your device's push token with your home town and the alert choices you made (MRT lines, hawker centres, dengue, replies, quiet hours), only to send those alerts through Apple Push Notification service. Turning alerts off or deleting your account removes them.</p>
 <h2>Public data</h2>
 <p>The daily town brief uses public data from NEA (via data.gov.sg), LTA DataMall and news headlines from publishers' public feeds. Fetching it sends nothing about you to those sources.</p>
+<h2>Crash and performance diagnostics</h2>
+<p>Starting with its next app update (after 3 December 2026), GoSG Neighbour uses New Relic to receive crash reports and performance data (for example app launch time, network request timing and errors, device model and iOS version). This data is not linked to your identity, is not used for tracking or advertising, and is used only to find and fix problems in the app.</p>
 <h2>Safety and moderation</h2>
 <p>We use reports, automatic filters for harmful terms, blocking and a manual review queue (reports are reviewed within 24 hours). Content that breaks the <a href="{GUIDE}">community guidelines</a> is removed, and accounts can be suspended. We may disclose information when Singapore law requires it.</p>
 <h2>Deleting your data</h2>
