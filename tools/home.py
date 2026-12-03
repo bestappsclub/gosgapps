@@ -49,7 +49,7 @@ LESSONREEL = """    <article class="app">
       <a href="https://apps.apple.com/sg/app/id6840586079?ct=gosg-home&amp;pt=127920570" aria-label="Lessonreel on the App Store"><img src="lessonreel/icon.jpg" alt="Lessonreel icon" width="72" height="72" loading="lazy"></a>
       <div>
         <h2><a href="https://apps.apple.com/sg/app/id6840586079?ct=gosg-home&amp;pt=127920570">Lessonreel</a></h2>
-        <p>Learn a Chinese idiom (成语) or a science idea in 60 seconds: short animated lessons in Chinese and English, each ending with a one-question quiz. For primary and secondary students. Free, no ads, no account.</p>
+        <p>One-minute animated lessons across 8 subjects: maths, science, English, Chinese idioms (成语), Singapore history, geography, computing &amp; AI and money. In Chinese and English, each ending with a one-question quiz. For primary and secondary students. Free, no ads, no account.</p>
         <div class="links">
           <a class="get" href="https://apps.apple.com/sg/app/id6840586079?ct=gosg-home&amp;pt=127920570">Get on the App Store</a>
         </div>
@@ -176,7 +176,7 @@ def main():
     graph.append({"@type": "MobileApplication", "name": "Lessonreel", "operatingSystem": "iOS",
                   "applicationCategory": "EducationalApplication", "url": "https://apps.apple.com/sg/app/id6840586079",
                   "downloadUrl": "https://apps.apple.com/sg/app/id6840586079",
-                  "description": "One-minute animated lessons on Chinese idioms and science for students, in Chinese and English, each ending with a quick-check question.",
+                  "description": "One-minute animated lessons for students in 8 subjects (maths, science, English, Chinese idioms, Singapore history, geography, computing and AI, money), in Chinese and English, each ending with a quick-check question.",
                   "image": f"{SITE}/lessonreel/icon.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SGD"},
                   "publisher": {"@id": f"{SITE}/#org"}})
     facts = json.load(open(os.path.join(ROOT, "tools", "facts.json")))
