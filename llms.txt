@@ -17,7 +17,7 @@ Contact: bestappsclub@gmail.com. App Store developer page: https://apps.apple.co
 
 ## Other apps
 
-- [Oldground](https://gosgapps.com/oldground/): Audio history guide: drop a pin anywhere and hear what happened there, from Wikipedia and Wikidata, in 17 languages. Free to start, iPhone; Android beta.
+- [Oldground](https://gosgapps.com/oldground/): Audio history guide: drop a pin anywhere and hear what happened there, from Wikipedia and Wikidata, in 17 languages. Free to start, iPhone; Android beta. Then and now: dated old photos of 63 famous places at https://gosgapps.com/oldground/places/
 - [Lookoo](https://gosgapps.com/lookoo/): Kids point the camera at objects and hear their names in 7 languages. 3 snaps free; Pro subscription. iPhone.
 - [PocketGB](https://gosgapps.com/pocketgb/): Free iPhone storage cleaner for similar photos, blurry shots, screenshots and big videos; on-device, no subscription.
 - [万年历 (Calendar & Lunar)](https://gosgapps.com/wannianli/): 万年历（App Store 名称 Calendar & Lunar · 万年历）是 Best Apps Club 开发的免费 iPhone / iPad 日历 App，适合同时过公历和农历的家庭：农历阳历对照、黄历宜忌、节气、中国大陆和新加坡等地的公众假期、家人农历生日提醒和天气。无广告，无需账号。
