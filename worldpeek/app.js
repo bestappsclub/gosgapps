@@ -138,7 +138,7 @@ fetch('places.json').then((r) => r.json()).then((list) => {
 
 // ---- One ad, beside the viewer (bottom strip on phones). Never refreshed by Go or the slideshow.
 // AD_SLOT: a display ad unit id from AdSense (Ads › By ad unit). Empty → our own card until it's set.
-const AD_CLIENT = 'ca-pub-4700173493911987', AD_SLOT = '';
+const AD_CLIENT = 'ca-pub-4700173493911987', AD_SLOT = '3409378808';
 (function ads() {
   const rail = document.querySelector('.rail'), slot = $('adslot');
   if (innerWidth <= 1000) rail.classList.add('mobile');
