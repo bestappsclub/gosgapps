@@ -147,8 +147,8 @@ const AD_CLIENT = 'ca-pub-4700173493911987', AD_SLOT = '';
     slot.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CLIENT}" data-ad-slot="${AD_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {}
   } else {
-    rail.querySelector('.adlabel').textContent = 'More from GoSG Apps';
-    slot.innerHTML = `<a class="house" href="https://gosgapps.com/"><img src="https://gosgapps.com/worldpeek/icon.jpg" alt=""><b>Free apps by GoSG</b><span>Bus times, maps, holidays and more for iPhone.</span></a>`;
+    rail.querySelector('.adlabel').textContent = 'Get the app';
+    slot.innerHTML = `<a class="house" href="https://apps.apple.com/app/id6842810893?ct=web-rail" target="_blank" rel="noopener"><img src="https://gosgapps.com/worldpeek/icon.jpg" alt=""><b>Worldpeek for iPhone</b><span>A new street every swipe, a daily mystery drop, guess the country.</span></a>`;
   }
   requestAnimationFrame(() => { viewer.resize(); map.invalidateSize(); });
 })();

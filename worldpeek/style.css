@@ -12,6 +12,7 @@ select,.ghost { background:transparent; color:var(--text); border:1px solid var(
 select option { color:#000; }
 .opt { color:var(--dim); font-size:14px; display:flex; gap:5px; align-items:center; cursor:pointer; user-select:none; }
 .more { margin-left:auto; }
+.ios { background:#fff; color:#000; border-radius:999px; padding:7px 14px; font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }
 .stage { flex:1; min-height:0; display:flex; }
 main { position:relative; flex:1; min-width:0; min-height:0; }
 /* Ads sit beside the street view, never over it or next to Go (no accidental taps). */
@@ -40,6 +41,6 @@ main { position:relative; flex:1; min-width:0; min-height:0; }
   .rail.mobile .adslot { min-height:50px; max-height:100px; }
 }
 @media (max-width:640px) {
-  .opt { font-size:13px; } .more { display:none; }
+  .opt { font-size:13px; } .ghost.more, a.ghost[href="https://gosgapps.com/"] { display:none; }
   .mapbox { width:140px; height:110px; } .place { max-width:calc(100vw - 180px); } .where { font-size:15px; }
 }
