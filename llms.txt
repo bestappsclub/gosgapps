@@ -49,3 +49,6 @@ Contact: bestappsclub@gmail.com. App Store developer page: https://apps.apple.co
 ## Optional
 
 - [Sitemap](https://gosgapps.com/sitemap.xml)
+
+## Free on the web
+- [Worldpeek](https://bestappsclub.github.io/worldpeek/): random 360° street views from 150+ cities in the browser; country filter, slideshow, guess-where mode. Free, no sign-up.

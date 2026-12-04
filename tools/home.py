@@ -128,6 +128,19 @@ def card(a):
     </article>"""
 
 
+# Free web tools hosted in their own repos (no App Store page yet).
+WEB = """    <article class="app">
+      <a href="https://bestappsclub.github.io/worldpeek/" aria-label="Worldpeek random street views"><img src="worldpeek/icon.jpg" alt="Worldpeek icon" width="72" height="72" loading="lazy"></a>
+      <div>
+        <h2><a href="https://bestappsclub.github.io/worldpeek/">Worldpeek</a></h2>
+        <p>Press Go and land on a random street somewhere on Earth: 360° street views from 150+ cities, a country filter, a slideshow and a guess-where mode. Free in your browser, no sign-up.</p>
+        <div class="links">
+          <a class="get" href="https://bestappsclub.github.io/worldpeek/">Open in browser</a>
+        </div>
+      </div>
+    </article>"""
+
+
 def main():
     p = os.path.join(ROOT, "index.html")
     html = open(p).read()
@@ -154,7 +167,8 @@ def main():
         return card(APPS[s]).replace('<article class="app">', '<article class="app" data-gen>', 1) if s in APPS else old[s]
 
     new_body = ('    <h2 class="group" id="singapore">Singapore apps</h2>\n' + "\n".join(get(s) for s in SG) +
-                '\n    <h2 class="group" id="more">Other apps</h2>\n' + "\n".join(get(s) for s in OTHER))
+                '\n    <h2 class="group" id="more">Other apps</h2>\n' + "\n".join(get(s) for s in OTHER) +
+                '\n    <h2 class="group" id="web">Free on the web</h2>\n' + WEB)
     html = html[:m.start(1)] + new_body + html[m.end(1):]
 
     # JSON-LD graph
