@@ -52,3 +52,4 @@ Contact: bestappsclub@gmail.com. App Store developer page: https://apps.apple.co
 
 ## Free on the web
 - [Worldpeek](https://gosgapps.com/worldpeek/): random 360° street views from 150+ cities in the browser; country filter, slideshow, guess-where mode. Free, no sign-up. iPhone app: https://apps.apple.com/app/id6842810893
+- [Osiris](https://osiris-bestappsclub.vercel.app/): live world dashboard on a 3D globe (flights, ships, earthquakes, fires, satellites, traffic cameras, news). Open source MIT, by simplifaisoul. Free, no sign-up.

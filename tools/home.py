@@ -139,6 +139,17 @@ WEB = """    <article class="app">
           <a href="https://apps.apple.com/app/id6842810893?ct=gosgapps-home">iPhone app</a>
         </div>
       </div>
+    </article>
+    <article class="app">
+      <a href="https://osiris-bestappsclub.vercel.app/" aria-label="Osiris live world dashboard"><img src="osiris/icon.jpg" alt="Osiris icon" width="72" height="72" loading="lazy"></a>
+      <div>
+        <h2><a href="https://osiris-bestappsclub.vercel.app/">Osiris</a></h2>
+        <p>A live world dashboard on a 3D globe: flights, ships, earthquakes, wildfires, satellites, public traffic cameras and 24/7 news in one view. Open source (MIT) by simplifaisoul; our free copy, no sign-up.</p>
+        <div class="links">
+          <a class="get" href="https://osiris-bestappsclub.vercel.app/">Open in browser</a>
+          <a href="https://github.com/simplifaisoul/osiris">Source</a>
+        </div>
+      </div>
     </article>"""
 
 
