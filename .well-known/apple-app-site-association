@@ -1,0 +1,17 @@
+{
+ "applinks": {
+  "details": [
+   {
+    "appIDs": [
+     "F2U8GNYR5S.com.bestappsclub.Saga"
+    ],
+    "components": [
+     {
+      "/": "/oldground/places/*",
+      "comment": "Oldground then-and-now place pages"
+     }
+    ]
+   }
+  ]
+ }
+}

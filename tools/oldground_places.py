@@ -19,6 +19,7 @@ OUT = ROOT / "oldground" / "places"
 CACHE = Path(__file__).with_name("oldground_places_cache.json")
 UA = {"User-Agent": "Oldground/2.4 (https://gosgapps.com/oldground)"}
 APP = "https://apps.apple.com/app/id6760963039"
+APP_COPY = Path.home() / "dev/ExploreMeApp/historyApp/CodexHistory/Resources/oldground_places.json"
 BASE = "https://gosgapps.com/oldground/places/"
 
 # (city, Wikipedia title)
@@ -166,7 +167,7 @@ def head(title, desc, url, image):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
-<meta name="apple-itunes-app" content="app-id=6760963039">
+<meta name="apple-itunes-app" content="app-id=6760963039, app-argument={url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Oldground">
 <meta property="og:url" content="{url}"><meta property="og:title" content="{html.escape(title)}">
@@ -254,6 +255,15 @@ def main():
     urls = [BASE] + [BASE + slug(p["title"]) + ".html" for p in places]
     (ROOT / "sitemap-oldground.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+    # The app reads this to open /oldground/places/<slug>.html links (Universal Links) and to link back here.
+    index_json = [{"slug": slug(p["title"]), "title": p["title"], "city": p["city"], "lat": round(p["lat"], 5), "lon": round(p["lon"], 5),
+                   "photos": len(p["photos"])} for p in places]
+    (OUT.parent / "places.json").write_text(json.dumps(index_json, ensure_ascii=False, separators=(",", ":")))
+    if APP_COPY.parent.exists(): APP_COPY.write_text(json.dumps(index_json, ensure_ascii=False, indent=1))
+    aasa = ROOT / ".well-known" / "apple-app-site-association"
+    aasa.parent.mkdir(exist_ok=True)
+    aasa.write_text(json.dumps({"applinks": {"details": [{"appIDs": ["F2U8GNYR5S.com.bestappsclub.Saga"],
+        "components": [{"/": "/oldground/places/*", "comment": "Oldground then-and-now place pages"}]}]}}, indent=1))
     print(f"{len(places)} pages, {sum(len(p['photos']) for p in places)} photos; skipped {len(PLACES) - len(places)}")
 
 
