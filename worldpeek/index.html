@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Worldpeek — random street views from around the world</title>
+<meta name="description" content="Press Go and land on a random street somewhere on Earth. 360° street views from 150+ cities, a country filter, slideshow and a guess mode. Free, no sign-up.">
+<link rel="canonical" href="https://gosgapps.com/worldpeek/">
+<meta name="google-adsense-account" content="ca-pub-4700173493911987">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4700173493911987" crossorigin="anonymous"></script>
+<meta property="og:title" content="Worldpeek — random street views">
+<meta property="og:description" content="Press Go and land on a random street somewhere on Earth.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./">🌍 <b>Worldpeek</b></a>
+  <button id="go" class="go" title="Go somewhere new (space)">Go <span class="key">␣</span></button>
+  <select id="country" aria-label="Where"><option value="">Anywhere</option></select>
+  <label class="opt"><input type="checkbox" id="panoOnly" checked> 360° only</label>
+  <label class="opt"><input type="checkbox" id="hide"> Hide location</label>
+  <label class="opt"><input type="checkbox" id="slide"> Slideshow</label>
+  <button id="share" class="ghost" title="Copy a link to this street">Share</button>
+  <a class="ghost more" href="https://gosgapps.com/" title="More free apps">More apps</a>
+</header>
+<div class="stage">
+<main>
+  <div id="viewer"></div>
+  <div id="status" class="status">Finding a street…</div>
+  <div id="place" class="place" hidden>
+    <div class="where"><span id="flag"></span> <span id="name"></span></div>
+    <div class="credit" id="credit"></div>
+    <button id="reveal" class="reveal" hidden>Reveal where</button>
+  </div>
+  <div id="mapbox" class="mapbox">
+    <div id="map"></div>
+    <button id="mapToggle" class="mapToggle" title="Bigger or smaller map">⤢</button>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+</main>
+<aside class="rail" aria-label="Advertisement">
+  <div class="adlabel">Advertisement</div>
+  <div id="adslot" class="adslot"></div>
+</aside>
+</div>
+<footer class="foot">
+  Street imagery © <a href="https://www.mapillary.com" target="_blank" rel="noopener">Mapillary</a> contributors (CC BY-SA) ·
+  Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> ·
+  Worldpeek for iPhone is coming to the App Store · <a href="https://gosgapps.com/privacy/">Privacy</a> · <a href="https://gosgapps.com/">gosgapps.com</a>
+</footer>
+<script src="https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
