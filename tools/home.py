@@ -128,7 +128,7 @@ def card(a):
     </article>"""
 
 
-# Free web tools hosted in their own repos (no App Store page yet).
+# Free web tools (Worldpeek also has an iPhone app).
 WEB = """    <article class="app">
       <a href="https://gosgapps.com/worldpeek/" aria-label="Worldpeek random street views"><img src="worldpeek/icon.jpg" alt="Worldpeek icon" width="72" height="72" loading="lazy"></a>
       <div>
@@ -136,6 +136,7 @@ WEB = """    <article class="app">
         <p>Press Go and land on a random street somewhere on Earth: 360° street views from 150+ cities, a country filter, a slideshow and a guess-where mode. Free in your browser, no sign-up.</p>
         <div class="links">
           <a class="get" href="https://gosgapps.com/worldpeek/">Open in browser</a>
+          <a href="https://apps.apple.com/app/id6842810893?ct=gosgapps-home">iPhone app</a>
         </div>
       </div>
     </article>"""
