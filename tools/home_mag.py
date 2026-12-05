@@ -8,12 +8,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # (tag, title, blurb, url, image, date) — newest first; the first one is the lead story.
 STORIES = [
-    ("Then and now", "63 famous places, then and now",
-     "666 dated old photos of the Tower of London, the Eiffel Tower, Times Square and 60 more, beside the story of each place.",
-     "oldground/places/", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Tower_Bridge_III._%28open%29_London_England.jpg/960px-Tower_Bridge_III._%28open%29_London_England.jpg", "5 Dec 2026"),
     ("What's on", "What's on in Singapore this December",
      "15 events for December 2026: Christmas light-ups, markets, countdown shows and school-holiday days out.",
      "explore/whats-on/", "explore/img/posters/events-2026-12-0-cover.jpg", "1 Dec 2026"),
+    ("Then and now", "63 famous places, then and now",
+     "666 dated old photos of the Eiffel Tower, the Colosseum, Times Square and 60 more, beside the story of each place.",
+     "oldground/places/", "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Exposition_Universal%2C_1889%2C_Paris%2C_France.jpg/960px-Exposition_Universal%2C_1889%2C_Paris%2C_France.jpg", "5 Dec 2026"),
     ("Itineraries", "Singapore in 1 day, 3D2N, with kids or in the rain",
      "Ready-made routes with MRT stops, opening hours and what to skip.",
      "explore/itineraries/", "explore/img/posters/itinerary-first-time-3d2n.jpg", "30 Nov 2026"),
