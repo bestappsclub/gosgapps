@@ -322,3 +322,6 @@ fs.writeFileSync(path.join(ROOT, "sitemap-neighbour.xml"), `<?xml version="1.0" 
   [`<url><loc>${SITE}/neighbour/</loc><lastmod>${TODAY}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`,
     ...TOWNS.map((t) => `<url><loc>${SITE}/neighbour/town/${t.slug}/</loc><lastmod>${TODAY}</lastmod><changefreq>daily</changefreq></url>`)].join("\n") + "\n</urlset>\n");
 console.log(`neighbour: ${pages.length} pages, ${(bytes / 1024).toFixed(0)} KB, ${TODAY}; sources: ${Object.entries(C).map(([k, v]) => `${k}=${v ? v.fetched_at.slice(0, 16) : "none"}`).join(" ")}`);
+
+// AdSense in every page (pub-4700173493911987)
+import("node:child_process").then((cp) => cp.execFileSync("python3", [new URL("../adsense.py", import.meta.url).pathname], { stdio: "inherit" }));

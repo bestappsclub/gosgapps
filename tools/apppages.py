@@ -396,3 +396,4 @@ if __name__ == "__main__":
         facts[s]["langs"] = sorted(set(f["langs"]))
         json.dump(facts, open(fp, "w"), ensure_ascii=False, indent=1, sort_keys=True)
         print(f"{s}: v{f['version']} {f['fprice']} rating={f['rating']:.1f}x{f['rcount']} langs={len(set(f['langs']))}")
+    import subprocess; subprocess.run([sys.executable, os.path.join(ROOT, "tools", "adsense.py")], check=False)  # AdSense in every page

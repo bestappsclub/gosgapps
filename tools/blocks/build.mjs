@@ -382,3 +382,6 @@ for (let i = 0; i < idx.length; i += 10000) {
   writeFileSync(join(ROOT, f), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${idx.slice(i, i + 10000).map((p) => `<url><loc>${SITE}${p}</loc><lastmod>${lastmod}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 }
 console.log(`wrote ${pages.length} pages (${blocks.length} blocks, ${idx.length} indexable), ${(bytes / 1048576).toFixed(1)} MB, avg ${(bytes / pages.length / 1024).toFixed(1)} KB; sitemaps ${files.join(", ")}; resale to ${rs.latest}, lease as of ${asOf}`);
+
+// AdSense in every page (pub-4700173493911987)
+import("node:child_process").then((cp) => cp.execFileSync("python3", [new URL("../adsense.py", import.meta.url).pathname], { stdio: "inherit" }));

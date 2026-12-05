@@ -719,3 +719,4 @@ if __name__ == "__main__":
         sync()
     else:
         build()
+    import subprocess; subprocess.run([sys.executable, __file__.rsplit("/", 1)[0] + "/adsense.py"], check=False)  # AdSense in every page
