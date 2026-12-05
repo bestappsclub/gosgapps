@@ -32,6 +32,12 @@ SG_SEARCH = {
     "Sri Mariamman Temple, Singapore": "Sri Mariamman", "St Andrew's Cathedral, Singapore": "St Andrew's Cathedral",
     "Raffles Place": "Raffles Place", "Clifford Pier": "Clifford Pier", "Orchard Road": "Orchard Road",
     "Change Alley": "Change Alley", "Raffles Hotel": "Raffles Hotel",
+    "Chinatown, Singapore": "Chinatown", "Sultan Mosque": "Sultan Mosque", "Telok Ayer Street": "Telok Ayer",
+    "Fullerton Building": "Fullerton Building", "Armenian Church, Singapore": "Armenian Church",
+    "Capitol Theatre, Singapore": "Capitol Theatre", "Singapore Botanic Gardens": "Botanic Gardens",
+    "Keppel Harbour": "Keppel Harbour", "Old Supreme Court Building, Singapore": "Supreme Court",
+    "City Hall, Singapore": "Municipal Building", "Bugis Street": "Bugis Street", "North Bridge Road": "North Bridge Road",
+    "South Bridge Road": "South Bridge Road", "Johor–Singapore Causeway": "Causeway",
 }
 
 # (city, Wikipedia title)
@@ -67,10 +73,84 @@ PLACES = [("Singapore", t) for t in SG_SEARCH] + [
     ("San Francisco", "Golden Gate Bridge"), ("San Francisco", "Ferry Building"),
     ("Toronto", "Old City Hall (Toronto)"), ("Montreal", "Notre-Dame Basilica (Montreal)"),
     ("Hong Kong", "Victoria Harbour"), ("Shanghai", "The Bund"),
-    ("Tokyo", "Nihonbashi (bridge)"), ("Tokyo", "Ginza"), ("Tokyo", "Sensō-ji"),
+    ("Tokyo", "Nihonbashi Bridge"), ("Tokyo", "Ginza"), ("Tokyo", "Sensō-ji"),
     ("Sydney", "Sydney Harbour Bridge"), ("Melbourne", "Flinders Street railway station"),
     ("Cairo", "Great Pyramid of Giza"),
 ]
+
+# Added 2026-12-05 for the countries Oldground sells best in: English-speaking, Europe's history capitals, HK/Taiwan, Japan.
+PLACES += [
+    ("London", "Big Ben"), ("London", "Somerset House"), ("London", "Regent Street"), ("London", "Strand, London"),
+    ("London", "Leicester Square"), ("London", "Bank of England"), ("London", "Hyde Park, London"), ("London", "Monument to the Great Fire of London"),
+    ("Oxford", "Radcliffe Camera"), ("Oxford", "Christ Church, Oxford"), ("Cambridge", "King's College Chapel, Cambridge"),
+    ("Bath", "Roman Baths (Bath)"), ("Bath", "Royal Crescent"), ("York", "York Minster"), ("York", "The Shambles"),
+    ("Edinburgh", "Holyrood Palace"), ("Edinburgh", "Scott Monument"), ("Glasgow", "George Square"),
+    ("Liverpool", "Royal Liver Building"), ("Manchester", "Manchester Town Hall"), ("Canterbury", "Canterbury Cathedral"),
+    ("Windsor", "Windsor Castle"), ("Wiltshire", "Stonehenge"),
+    ("Dublin", "Ha'penny Bridge"), ("Dublin", "Dublin Castle"), ("Dublin", "Christ Church Cathedral, Dublin"),
+    ("Dublin", "Grafton Street"), ("Dublin", "Custom House, Dublin"), ("Galway", "Eyre Square"), ("Cork", "St. Patrick's Street"),
+    ("New York", "St. Patrick's Cathedral (Manhattan)"), ("New York", "Woolworth Building"), ("New York", "Ellis Island"),
+    ("New York", "Stephen A. Schwarzman Building"), ("Washington", "White House"), ("Washington", "Lincoln Memorial"),
+    ("Philadelphia", "Independence Hall"), ("Boston", "Massachusetts State House"), ("Boston", "Old North Church"),
+    ("Chicago", "Navy Pier"), ("Chicago", "Wrigley Building"), ("San Francisco", "Lombard Street (San Francisco)"),
+    ("San Francisco", "Union Square, San Francisco"), ("New Orleans", "Jackson Square (New Orleans)"), ("New Orleans", "French Quarter"),
+    ("Los Angeles", "Hollywood Boulevard"), ("Seattle", "Pike Place Market"),
+    ("Toronto", "Union Station (Toronto)"), ("Toronto", "St. Lawrence Market"), ("Montreal", "Old Montreal"),
+    ("Quebec City", "Château Frontenac"), ("Quebec City", "Old Quebec"), ("Ottawa", "Parliament Hill"),
+    ("Vancouver", "Gastown"), ("Vancouver", "Stanley Park"), ("Halifax", "Halifax Citadel"),
+    ("Sydney", "Sydney Opera House"), ("Sydney", "The Rocks, New South Wales"), ("Sydney", "Queen Victoria Building"),
+    ("Melbourne", "Royal Exhibition Building"), ("Melbourne", "Bourke Street"), ("Brisbane", "Brisbane City Hall"),
+    ("Adelaide", "Rundle Mall"), ("Hobart", "Salamanca Place"), ("Perth", "Fremantle Prison"), ("Canberra", "Old Parliament House, Canberra"),
+    ("Rome", "Castel Sant'Angelo"), ("Rome", "Piazza del Popolo"), ("Venice", "Doge's Palace"), ("Venice", "Grand Canal (Venice)"),
+    ("Florence", "Palazzo Vecchio"), ("Florence", "Piazza della Signoria"), ("Milan", "Milan Cathedral"),
+    ("Milan", "Galleria Vittorio Emanuele II"), ("Naples", "Castel Nuovo"), ("Pisa", "Leaning Tower of Pisa"),
+    ("Pompeii", "Pompeii"), ("Verona", "Verona Arena"),
+    ("Paris", "Les Invalides"), ("Paris", "Palais Garnier"), ("Paris", "Panthéon"), ("Paris", "Sainte-Chapelle"),
+    ("Versailles", "Palace of Versailles"), ("Normandy", "Mont-Saint-Michel"), ("Lyon", "Basilica of Notre-Dame de Fourvière"),
+    ("Marseille", "Old Port of Marseille"), ("Nice", "Promenade des Anglais"), ("Strasbourg", "Strasbourg Cathedral"),
+    ("Carcassonne", "Cité de Carcassonne"), ("Reims", "Reims Cathedral"), ("Rouen", "Rouen Cathedral"),
+    ("Berlin", "Berlin Cathedral"), ("Berlin", "Alexanderplatz"), ("Berlin", "Checkpoint Charlie"),
+    ("Munich", "Marienplatz"), ("Munich", "Nymphenburg Palace"), ("Cologne", "Cologne Cathedral"), ("Hamburg", "Hamburg Rathaus"),
+    ("Dresden", "Frauenkirche, Dresden"), ("Dresden", "Zwinger"), ("Bavaria", "Neuschwanstein Castle"),
+    ("Heidelberg", "Heidelberg Castle"), ("Nuremberg", "Nuremberg Castle"),
+    ("Madrid", "Plaza Mayor, Madrid"), ("Madrid", "Royal Palace of Madrid"), ("Madrid", "Gran Vía"),
+    ("Barcelona", "Casa Batlló"), ("Barcelona", "Barcelona Cathedral"), ("Seville", "Seville Cathedral"),
+    ("Seville", "Plaza de España (Seville)"), ("Granada", "Alhambra"), ("Córdoba", "Mosque–Cathedral of Córdoba"), ("Toledo", "Alcázar of Toledo"),
+    ("Amsterdam", "Royal Palace of Amsterdam"), ("Amsterdam", "Westerkerk"), ("Amsterdam", "Amsterdam Centraal station"),
+    ("The Hague", "Binnenhof"), ("Utrecht", "Dom Tower of Utrecht"), ("Kinderdijk", "Kinderdijk"),
+    ("Zurich", "Grossmünster"), ("Zurich", "Bahnhofstrasse"), ("Lucerne", "Chapel Bridge"), ("Bern", "Zytglogge"),
+    ("Geneva", "Jet d'Eau"), ("Montreux", "Chillon Castle"), ("Basel", "Basel Minster"),
+    ("Hong Kong", "Victoria Peak"), ("Hong Kong", "Star Ferry"), ("Hong Kong", "Statue Square"), ("Hong Kong", "Peak Tram"),
+    ("Hong Kong", "Clock Tower, Hong Kong"), ("Hong Kong", "Queen's Road"),
+    ("Taipei", "Presidential Office Building, Taipei"), ("Taipei", "Longshan Temple (Taipei)"), ("Taipei", "Dihua Street"),
+    ("Taipei", "Tamsui District"), ("Tainan", "Fort Zeelandia"), ("Tainan", "Chihkan Tower"), ("Taiwan", "Jiufen"),
+    ("Tokyo", "Tokyo Station"), ("Tokyo", "Tokyo Imperial Palace"), ("Tokyo", "Asakusa"), ("Tokyo", "Ueno Park"),
+    ("Kyoto", "Kiyomizu-dera"), ("Kyoto", "Kinkaku-ji"), ("Kyoto", "Gion"), ("Kyoto", "Fushimi Inari-taisha"), ("Kyoto", "Yasaka Shrine"),
+    ("Nara", "Tōdai-ji"), ("Nara", "Kasuga-taisha"), ("Osaka", "Osaka Castle"), ("Osaka", "Dōtonbori"),
+    ("Kamakura", "Kōtoku-in"), ("Nikkō", "Nikkō Tōshō-gū"), ("Himeji", "Himeji Castle"), ("Hiroshima", "Hiroshima Peace Memorial"),
+]
+
+# Countries in the order the index shows them (Oldground's best markets first).
+COUNTRY = {}
+for c, cities in [
+    ("Singapore", "Singapore"),
+    ("United Kingdom", "London Edinburgh Oxford Cambridge Bath York Glasgow Liverpool Manchester Canterbury Windsor Wiltshire"),
+    ("United States", "New York|Washington|Boston|Chicago|San Francisco|Philadelphia|New Orleans|Los Angeles|Seattle"),
+    ("Canada", "Toronto|Montreal|Quebec City|Ottawa|Vancouver|Halifax"),
+    ("Australia", "Sydney Melbourne Brisbane Adelaide Hobart Perth Canberra"),
+    ("Ireland", "Dublin Galway Cork"),
+    ("Italy", "Rome Venice Florence Milan Naples Pisa Pompeii Verona"),
+    ("France", "Paris Versailles Normandy Lyon Marseille Nice Strasbourg Carcassonne Reims Rouen"),
+    ("Germany", "Berlin Munich Cologne Hamburg Dresden Bavaria Heidelberg Nuremberg"),
+    ("Spain", "Madrid Barcelona Seville Granada Córdoba Toledo"),
+    ("Netherlands", "Amsterdam|The Hague|Utrecht|Kinderdijk"),
+    ("Switzerland", "Zurich Lucerne Bern Geneva Montreux Basel"),
+    ("Hong Kong", "Hong Kong"),
+    ("Taiwan", "Taipei Tainan Taiwan"),
+    ("Japan", "Tokyo Kyoto Nara Osaka Kamakura Nikkō Himeji Hiroshima"),
+]:
+    for city in (cities.split("|") if "|" in cities or c in ("Singapore", "Hong Kong") else cities.split()):
+        COUNTRY[city] = c
 
 
 def get(url):
@@ -108,6 +188,57 @@ def old_photos_named(term):
     keep = [term.lower(), "singapore", "s'pore", "singapura"]
     return [p for p in search_old(f'"{term}" Singapore filetype:bitmap')
             if any(k in (p["title"] + " " + p["desc"]).lower() for k in keep)]
+
+
+# Words old photos of a place are titled with, where the Wikipedia title isn't it (checked 2026-12-05).
+NAME_TERMS = {
+    "Tōdai-ji": "Daibutsu Nara", "Seville Cathedral": "Giralda", "Sagrada Família": "Sagrada Familia",
+    "Fushimi Inari-taisha": "Inari", "Kiyomizu-dera": "Kiyomizu", "Himeji Castle": "Himeji", "Sensō-ji": "Asakusa",
+    "Presidential Office Building, Taipei": "Governor-General Office Taihoku", "Longshan Temple (Taipei)": "Lungshan",
+    "Victoria Peak": "The Peak Hong Kong", "Victoria Harbour": "Hong Kong harbour", "Mosque–Cathedral of Córdoba": "Mezquita Cordoba",
+    "Alcázar of Toledo": "Alcazar Toledo", "Plaza Mayor, Madrid": "Plaza Mayor Madrid", "Puerta del Sol": "Puerta del Sol",
+    "Kasuga-taisha": "Kasuga", "Nikkō Tōshō-gū": "Nikko", "Osaka Castle": "Osaka Castle", "Dōtonbori": "Dotonbori",
+    "Hiroshima Peace Memorial": "Industrial Promotion Hall", "Tamsui District": "Tamsui", "Jiufen": "Kyufun", "Chihkan Tower": "Sekkan",
+    "Fort Zeelandia": "Zeelandia", "Dihua Street": "Dadaocheng", "Ueno Park": "Ueno", "Yasaka Shrine": "Gion",
+    "Leaning Tower of Pisa": "Pisa", "Chillon Castle": "Chillon", "Reims Cathedral": "Reims", "Palace of Versailles": "Versailles",
+    "Sacré-Cœur, Paris": "Sacre Coeur", "Champs-Élysées": "Champs Elysees", "Cologne Cathedral": "Cologne Cathedral",
+    "Golden Gate Bridge": "Golden Gate Bridge", "Statue of Liberty": "Statue of Liberty", "St. Peter's Basilica": "St. Peter's Rome",
+}
+ERA = " OR ".join(f"{d}0s" for d in range(185, 197)) + ' OR Meiji OR Taisho OR photochrom OR "old photograph" OR postcard OR albumen'
+
+
+def old_photos_by_name(title, city, have):
+    """Where few photos are geotagged (Japan, Spain, Taiwan): search by name with old-era words; keep titles naming it."""
+    term = NAME_TERMS.get(title) or re.sub(r"\s*\(.*\)|,.*$", "", title).strip()
+    # Every word of an override must appear in the photo's title or description.
+    must = [w for w in term.lower().split() if w != "the"] if title in NAME_TERMS else [term.lower()]
+    q = f'{term} filetype:bitmap ({ERA})' if title in NAME_TERMS and " " in term else f'"{term}" filetype:bitmap ({ERA})'
+    seen, extra = {p["page"] for p in have}, []
+    for p in search_old(q):
+        text = (p["title"] + " " + p["desc"]).lower()
+        if p["year"] >= 1840 and all(w in text for w in must) and p["page"] not in seen:
+            seen.add(p["page"]); extra.append(dict(p, named=True))
+    return sorted(have + extra, key=lambda x: x["year"])[:12]
+
+
+# Places whose Wikipedia article and Wikidata item have no coordinates.
+MANUAL_COORDS = {"Collyer Quay": (1.28420, 103.85300), "Esplanade Park": (1.28960, 103.85420),
+                 "Elgin Bridge": (1.28780, 103.84870), "Telok Ayer Street": (1.28170, 103.84810)}
+
+
+def coords(title):
+    """Coordinates when the summary API has none: Wikipedia's coordinates, else Wikidata P625."""
+    if title in MANUAL_COORDS: return MANUAL_COORDS[title]
+    d = get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(dict(action="query", format="json", titles=title,
+            prop="coordinates|pageprops", ppprop="wikibase_item", redirects=1)))
+    for pg in d.get("query", {}).get("pages", {}).values():
+        if pg.get("coordinates"): return pg["coordinates"][0]["lat"], pg["coordinates"][0]["lon"]
+        q = pg.get("pageprops", {}).get("wikibase_item")
+        if q:
+            w = get(f"https://www.wikidata.org/wiki/Special:EntityData/{q}.json")["entities"][q]["claims"].get("P625")
+            if w:
+                v = w[0]["mainsnak"]["datavalue"]["value"]; return v["latitude"], v["longitude"]
+    return None, None
 
 
 def search_old(q):
@@ -150,13 +281,29 @@ def fetch(refresh=False):
             s = summary(title)
             s["city"] = city
             if title in SG_SEARCH: s["photos"] = old_photos_named(SG_SEARCH[title])
-            else: s["photos"] = old_photos(s["lat"], s["lon"]) if s["lat"] is not None else []
+            else:
+                s["photos"] = old_photos(s["lat"], s["lon"]) if s["lat"] is not None else []
             cache[title] = s
             print(f"{title}: {len(s['photos'])} old photos", flush=True)
         except Exception as e:
             print(f"{title}: failed {e}", flush=True)
         CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
         time.sleep(0.5)
+    # Second pass (cached, once): coordinates the summary lacked, and the by-name search where few photos were found.
+    for city, title in PLACES:
+        c = cache.get(title)
+        if not c or c.get("pass2"): continue
+        try:
+            if c.get("lat") is None: c["lat"], c["lon"] = coords(title)
+            if c.pop("regeo", False): c["photos"] = old_photos(c["lat"], c["lon"]) if c["lat"] is not None else []
+            if title not in SG_SEARCH and len(c["photos"]) < 3:
+                c["photos"] = old_photos_by_name(title, city, c["photos"])
+                print(f"{title}: {len(c['photos'])} old photos by name", flush=True)
+            c["pass2"] = True
+        except Exception as e:
+            print(f"{title}: pass 2 failed {e}", flush=True)
+        CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
+        time.sleep(0.3)
     return cache
 
 
@@ -214,9 +361,10 @@ Street views in the app: Apple Look Around. <a href="../">About Oldground</a> ·
 def page(p, others):
     s, photos = slug(p["title"]), p["photos"]
     url = BASE + s + ".html"
+    named = p["city"] == "Singapore" or any(ph.get("named") for ph in photos)
     years = f"{photos[0]['year']}–{photos[-1]['year']}" if photos[0]["year"] != photos[-1]["year"] else str(photos[0]["year"])
     title = f"{p['title']}: old photos, then and now ({years}) | Oldground"
-    desc = f"{len(photos)} dated old photographs taken near {p['title']}, {p['city']}, from {years}, and the story of the place. Stand there today and line one up with your camera in Oldground."
+    desc = f"{len(photos)} dated old photographs {'of' if named else 'taken near'} {p['title']}, {p['city']}, from {years}, and the story of the place. Stand there today and line one up with your camera in Oldground."
     figs = []
     for ph in photos:
         lic = f'<a href="{html.escape(ph["licenceUrl"])}" rel="license nofollow">{html.escape(ph["licence"])}</a>' if ph["licenceUrl"] else html.escape(ph["licence"])
@@ -236,7 +384,7 @@ def page(p, others):
     return head(title, desc, url, photos[0]["thumb"]) + f"""
 <div class="crumb"><a href="../">Oldground</a> › <a href="./">Then and now</a> › {html.escape(p['city'])}</div>
 <h1>{html.escape(p['title'])}, then and now</h1>
-<p class="lead">{len(photos)} dated photographs taken within a kilometre of {html.escape(p['title'])} in {html.escape(p['city'])}, from {years}. Tap one to see its source.</p>
+<p class="lead">{len(photos)} dated photographs {"of" if named else "taken within a kilometre of"} {html.escape(p['title'])} in {html.escape(p['city'])}, from {years}. Tap one to see its source.</p>
 <div class="grid">{''.join(figs)}</div>
 <section class="cta"><div style="flex:1;min-width:240px"><h2>Stand here today</h2><p>Open {html.escape(p['title'])} in Oldground: walk the street as it is now in Look Around, hold an old photo over your camera and take the same shot, and hear the story read aloud.</p></div>
 <a class="btn" href="{APP}?ct=web-places">Get Oldground for iPhone</a></section>
@@ -248,14 +396,17 @@ def page(p, others):
 
 
 def index(places):
+    order = list(dict.fromkeys(COUNTRY.values()))
     by = {}
-    for p in places: by.setdefault(p["city"], []).append(p)
-    blocks = "".join(f'<h2>{html.escape(c)}</h2><div class="cards">' + "".join(
-        f'<a href="{slug(p["title"])}.html">{html.escape(p["title"])}<small>{len(p["photos"])} old photos · {p["photos"][0]["year"]}–{p["photos"][-1]["year"]}</small></a>' for p in ps) + "</div>"
+    for p in sorted(places, key=lambda p: order.index(COUNTRY[p["city"]]) if p["city"] in COUNTRY else len(order)):
+        by.setdefault(COUNTRY.get(p["city"], "Around the world"), []).append(p)
+    nav = " · ".join(f'<a href="#{slug(c)}">{html.escape(c)}</a>' for c in by)
+    blocks = f'<p class="src">{nav}</p>' + "".join(f'<h2 id="{slug(c)}">{html.escape(c)}</h2><div class="cards">' + "".join(
+        f'<a href="{slug(p["title"])}.html">{html.escape(p["title"])}<small>{html.escape(p["city"]) + " · " if p["city"] != c else ""}{len(p["photos"])} old photos · {p["photos"][0]["year"]}–{p["photos"][-1]["year"]}</small></a>' for p in ps) + "</div>"
         for c, ps in by.items())
     n = sum(len(p["photos"]) for p in places)
     title = "Then and now: old photos of famous places | Oldground"
-    desc = f"{n} dated old photographs of {len(places)} famous places, from Singapore to Paris, Rome and New York. See each place then, and stand there today with Oldground."
+    desc = f"{n} dated old photographs of {len(places)} famous places, from Singapore to London, Paris, Rome, New York and Kyoto. See each place then, and stand there today with Oldground."
     return head(title, desc, BASE, places[0]["photos"][0]["thumb"]) + f"""
 <div class="crumb"><a href="../">Oldground</a> › Then and now</div>
 <h1>Then and now</h1>
