@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # (tag, title, blurb, url, image, date) — newest first; the first one is the lead story.
 STORIES = [
     ("Then and now", "Singapore, then and now",
-     "164 dated old photos of Collyer Quay, Boat Quay, Keppel Harbour, the Causeway and 18 more Singapore places, beside the story of each. Plus 352 famous places in London, New York, Paris, Rome, Kyoto, Sydney and beyond.",
+     "158 dated old photos of Collyer Quay, Boat Quay, Keppel Harbour, the Causeway and 18 more Singapore places, beside the story of each. Plus 408 famous places across Europe, the US, Japan, Australia and beyond.",
      "oldground/places/", "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/KITLV_-_103744_-_Collyer_Quay_in_Singapore_-_circa_1890.tif/lossy-page1-960px-KITLV_-_103744_-_Collyer_Quay_in_Singapore_-_circa_1890.tif.jpg", "5 Dec 2026"),
     ("What's on", "What's on in Singapore this December",
      "15 events for December 2026: Christmas light-ups, markets, countdown shows and school-holiday days out.",
