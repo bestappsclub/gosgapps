@@ -1,5 +1,5 @@
 """Magazine-style homepage body for gosgapps.com (Dec 2026 redesign, modelled on app-news sites such as appgefahren.de):
-a lead story, a feed of guides and news from our own pages, an "Our apps" chart in the side rail and a directory of every app.
+a lead story, a feed of guides and news from our own pages, an "Recommended apps" chart in the side rail and a directory of every app.
 Called from tools/home.py; edit STORIES here when a new guide or page goes live (newest first)."""
 import os, re, subprocess
 from datetime import datetime
@@ -167,7 +167,7 @@ def body(groups, chart):
 </div>
 </main>
 <aside>
-<div class="box"><h2>Our apps</h2><ol class="chart">{"".join(chart_row(t) for t in chart)}</ol></div>
+<div class="box"><h2>Recommended apps</h2><ol class="chart">{"".join(chart_row(t) for t in chart)}</ol></div>
 <div class="box about"><h2>About gosgapps.com</h2><p>Apps and free guides for living in and visiting Singapore, plus everyday iPhone apps, made by Best Apps Club, an independent developer in Singapore.</p><p>No accounts, fair prices, and your data stays on your phone. Ideas or questions: <a href="mailto:bestappsclub@gmail.com">bestappsclub@gmail.com</a>.</p></div>
 </aside>
 </div>
