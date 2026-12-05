@@ -22,8 +22,20 @@ APP = "https://apps.apple.com/app/id6760963039"
 APP_COPY = Path.home() / "dev/ExploreMeApp/historyApp/CodexHistory/Resources/oldground_places.json"
 BASE = "https://gosgapps.com/oldground/places/"
 
+# Singapore comes first. Its old photos are rarely geotagged on Commons, so they are found by name:
+# Wikipedia title → words the photo titles use (checked 2026-12-05: each finds 3–27 dated old photos).
+SG_SEARCH = {
+    "Collyer Quay": "Collyer Quay", "Cavenagh Bridge": "Cavenagh Bridge", "Boat Quay": "Boat Quay",
+    "Fort Canning Park": "Fort Canning", "Victoria Theatre and Concert Hall": "Victoria Memorial Hall",
+    "Tanjong Pagar": "Tanjong Pagar", "Padang, Singapore": "Padang", "Singapore River": "Singapore River",
+    "Thian Hock Keng": "Thian Hock Keng", "Esplanade Park": "Esplanade", "Elgin Bridge": "Elgin Bridge",
+    "Sri Mariamman Temple, Singapore": "Sri Mariamman", "St Andrew's Cathedral, Singapore": "St Andrew's Cathedral",
+    "Raffles Place": "Raffles Place", "Clifford Pier": "Clifford Pier", "Orchard Road": "Orchard Road",
+    "Change Alley": "Change Alley", "Raffles Hotel": "Raffles Hotel",
+}
+
 # (city, Wikipedia title)
-PLACES = [
+PLACES = [("Singapore", t) for t in SG_SEARCH] + [
     ("London", "Tower of London"), ("London", "Tower Bridge"), ("London", "St Paul's Cathedral"),
     ("London", "Palace of Westminster"), ("London", "Westminster Abbey"), ("London", "Trafalgar Square"),
     ("London", "Piccadilly Circus"), ("London", "London Bridge"), ("London", "Buckingham Palace"),
@@ -54,8 +66,6 @@ PLACES = [
     ("Boston", "Faneuil Hall"), ("Chicago", "Chicago Water Tower"),
     ("San Francisco", "Golden Gate Bridge"), ("San Francisco", "Ferry Building"),
     ("Toronto", "Old City Hall (Toronto)"), ("Montreal", "Notre-Dame Basilica (Montreal)"),
-    ("Singapore", "Raffles Hotel"), ("Singapore", "Fullerton Hotel Singapore"), ("Singapore", "Boat Quay"),
-    ("Singapore", "Sri Mariamman Temple, Singapore"), ("Singapore", "St Andrew's Cathedral, Singapore"),
     ("Hong Kong", "Victoria Harbour"), ("Shanghai", "The Bund"),
     ("Tokyo", "Nihonbashi (bridge)"), ("Tokyo", "Ginza"), ("Tokyo", "Sensō-ji"),
     ("Sydney", "Sydney Harbour Bridge"), ("Melbourne", "Flinders Street railway station"),
@@ -90,6 +100,17 @@ def old_photos(lat, lon, metres=1000):
     # Whole metres: Commons ignores a decimal radius and then searches the whole world.
     decades = " OR ".join(f"{d}0s" for d in range(185, 197))
     q = f'nearcoord:{metres}m,{lat:.5f},{lon:.5f} filetype:bitmap ({decades} OR "old photograph" OR photochrom)'
+    return search_old(q)
+
+
+def old_photos_named(term):
+    """Old photos whose title or description names the place (for Singapore, where few are geotagged)."""
+    keep = [term.lower(), "singapore", "s'pore", "singapura"]
+    return [p for p in search_old(f'"{term}" Singapore filetype:bitmap')
+            if any(k in (p["title"] + " " + p["desc"]).lower() for k in keep)]
+
+
+def search_old(q):
     d = get("https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(dict(
         action="query", format="json", generator="search", gsrsearch=q, gsrnamespace=6, gsrlimit=50,
         prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=640,
@@ -128,7 +149,8 @@ def fetch(refresh=False):
         try:
             s = summary(title)
             s["city"] = city
-            s["photos"] = old_photos(s["lat"], s["lon"]) if s["lat"] is not None else []
+            if title in SG_SEARCH: s["photos"] = old_photos_named(SG_SEARCH[title])
+            else: s["photos"] = old_photos(s["lat"], s["lon"]) if s["lat"] is not None else []
             cache[title] = s
             print(f"{title}: {len(s['photos'])} old photos", flush=True)
         except Exception as e:
@@ -233,7 +255,7 @@ def index(places):
         for c, ps in by.items())
     n = sum(len(p["photos"]) for p in places)
     title = "Then and now: old photos of famous places | Oldground"
-    desc = f"{n} dated old photographs of {len(places)} famous places, from London and Paris to New York and Singapore. See each place then, and stand there today with Oldground."
+    desc = f"{n} dated old photographs of {len(places)} famous places, from Singapore to Paris, Rome and New York. See each place then, and stand there today with Oldground."
     return head(title, desc, BASE, places[0]["photos"][0]["thumb"]) + f"""
 <div class="crumb"><a href="../">Oldground</a> › Then and now</div>
 <h1>Then and now</h1>
@@ -246,7 +268,7 @@ def index(places):
 
 def main():
     cache = fetch("--refresh" in sys.argv)
-    places = [cache[t] for _, t in PLACES if t in cache and len(cache[t]["photos"]) >= 3]
+    places = [cache[t] for _, t in PLACES if t in cache and len(cache[t]["photos"]) >= 3 and cache[t].get("lat") is not None]
     OUT.mkdir(parents=True, exist_ok=True)
     for p in places:
         (OUT / f"{slug(p['title'])}.html").write_text(page(p, places))
