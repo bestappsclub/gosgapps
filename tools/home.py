@@ -17,7 +17,7 @@ LEGAL = "https://bestappsclub.github.io/application/"
 TODAY = date.today().isoformat()
 
 # Not listed on gosgapps.com (user decision 2026-12-03); also dropped from the JSON-LD graph.
-EXCLUDED = ["MovieBox", "Prank ScareBox", "Newsfold", "Video Flow", "Worldpeek", "Osiris"]
+EXCLUDED = ["MovieBox", "Prank ScareBox", "Newsfold", "Video Flow", "Worldpeek", "Osiris", "PassportPic"]
 RENAMED = ["Lorong"]  # old JSON-LD names of apps whose page moved (Lorong -> GoSG Map at /map/)
 
 SG = ["bus", "map", "explore", "holiday", "neighbour", "psle", "lessonreel"]
@@ -42,7 +42,7 @@ GOSG = {
                       extra=[("neighbour/#towns", "27 towns today")]),
 }
 OTHER = ["wannianli", "oldground", "mezo", "notebuddy", "tapewell", "spotlens",
-         "passportphoto", "upword", "phonics", "24math", "lookoo", "pocketgb", "wayglobe"]
+         "upword", "phonics", "24math", "lookoo", "pocketgb", "wayglobe"]
 
 # Live on the App Store since 2026-12 (lookup returns it), no landing page yet.
 LESSONREEL = """    <article class="app">
