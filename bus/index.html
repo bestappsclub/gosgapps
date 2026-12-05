@@ -149,5 +149,6 @@
 <script>(()=>{const v=document.querySelectorAll('video[preload=none]');if(!v.length)return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(e.isIntersecting){x.play().catch(()=>{})}else{x.pause()}}),{threshold:.35});
 v.forEach(x=>io.observe(x))})()</script>
+<script src="/ads.js" defer></script>
 </body>
 </html>
