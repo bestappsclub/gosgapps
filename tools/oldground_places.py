@@ -130,24 +130,83 @@ PLACES += [
     ("Kamakura", "Kōtoku-in"), ("Nikkō", "Nikkō Tōshō-gū"), ("Himeji", "Himeji Castle"), ("Hiroshima", "Hiroshima Peace Memorial"),
 ]
 
+# Added 2026-12-05 (2): more for the App Store's best-paying markets (US, Japan, UK, Australia, Canada, Germany,
+# Switzerland, the Nordics, South Korea).
+PLACES += [
+    ("New York", "Rockefeller Center"), ("New York", "Chrysler Building"), ("New York", "Broadway (Manhattan)"),
+    ("New York", "Coney Island"), ("New York", "Metropolitan Museum of Art"), ("New York", "Washington Square Park"),
+    ("New York", "Battery Park"), ("New York", "Herald Square"), ("New York", "Union Square, Manhattan"), ("New York", "Chinatown, Manhattan"),
+    ("Washington", "Library of Congress"), ("Washington", "Smithsonian Institution Building"), ("Washington", "Georgetown (Washington, D.C.)"),
+    ("Philadelphia", "Liberty Bell"), ("Philadelphia", "Philadelphia City Hall"), ("Philadelphia", "Elfreth's Alley"),
+    ("Boston", "Boston Common"), ("Boston", "Quincy Market"), ("Boston", "Old State House (Boston)"), ("Boston", "Beacon Hill, Boston"),
+    ("Chicago", "Michigan Avenue (Chicago)"), ("Chicago", "Chicago Board of Trade Building"), ("Chicago", "Union Station (Chicago)"),
+    ("San Francisco", "Market Street (San Francisco)"), ("San Francisco", "Chinatown, San Francisco"), ("San Francisco", "Alcatraz Island"),
+    ("San Francisco", "Fisherman's Wharf, San Francisco"), ("San Francisco", "Palace of Fine Arts"),
+    ("Los Angeles", "Olvera Street"), ("Los Angeles", "Los Angeles City Hall"), ("Los Angeles", "Santa Monica Pier"), ("Los Angeles", "Hollywood Sign"),
+    ("New Orleans", "St. Louis Cathedral (New Orleans)"), ("New Orleans", "Bourbon Street"), ("New Orleans", "Canal Street (New Orleans)"),
+    ("Charleston", "Rainbow Row"), ("Savannah", "Forsyth Park"), ("St. Augustine", "Castillo de San Marcos"),
+    ("San Antonio", "Alamo Mission in San Antonio"), ("San Antonio", "San Antonio River Walk"),
+    ("Seattle", "Pioneer Square, Seattle"), ("Seattle", "Space Needle"), ("Portland", "Pioneer Courthouse"),
+    ("Denver", "Colorado State Capitol"), ("Salt Lake City", "Salt Lake Temple"), ("Las Vegas", "Fremont Street"),
+    ("Detroit", "Woodward Avenue"), ("Pittsburgh", "Point State Park"), ("Baltimore", "Inner Harbor"), ("St. Louis", "Gateway Arch"),
+    ("Honolulu", "Iolani Palace"), ("Honolulu", "Waikiki"), ("Gettysburg", "Gettysburg National Military Park"),
+    ("Williamsburg", "Colonial Williamsburg"), ("Mount Vernon", "Mount Vernon"), ("Niagara Falls", "Niagara Falls"),
+    ("Tokyo", "Nihonbashi"), ("Tokyo", "Akasaka Palace"), ("Tokyo", "Yasukuni Shrine"), ("Tokyo", "Meiji Shrine"),
+    ("Tokyo", "Shinbashi"), ("Tokyo", "Ryōgoku Kokugikan"), ("Tokyo", "Kanda Myōjin"), ("Tokyo", "Shiba Park"),
+    ("Yokohama", "Yokohama Chinatown"), ("Yokohama", "Yamate"), ("Kyoto", "Nijō Castle"), ("Kyoto", "Kyoto Imperial Palace"),
+    ("Kyoto", "Ginkaku-ji"), ("Kyoto", "Higashi Hongan-ji"), ("Kyoto", "Nishi Hongan-ji"), ("Kyoto", "Sanjūsangen-dō"),
+    ("Kyoto", "Heian Shrine"), ("Kyoto", "Arashiyama"), ("Kyoto", "Chion-in"), ("Kobe", "Kobe"), ("Nagasaki", "Dejima"),
+    ("Nagasaki", "Glover Garden"), ("Nagasaki", "Ōura Church"), ("Miyajima", "Itsukushima Shrine"), ("Hakone", "Hakone"),
+    ("Mount Fuji", "Mount Fuji"), ("Nagoya", "Nagoya Castle"), ("Matsumoto", "Matsumoto Castle"), ("Sendai", "Matsushima"),
+    ("Hakodate", "Goryōkaku"), ("Sapporo", "Sapporo Clock Tower"), ("Ise", "Ise Grand Shrine"), ("Kanazawa", "Kenroku-en"),
+    ("London", "Kensington Palace"), ("London", "Royal Albert Hall"), ("London", "Natural History Museum, London"),
+    ("London", "Southwark Cathedral"), ("London", "Mansion House, London"), ("London", "Cheapside"), ("London", "Whitehall"),
+    ("London", "Horse Guards Parade"), ("London", "Liverpool Street station"), ("London", "King's Cross railway station"),
+    ("London", "Hampton Court Palace"), ("London", "Kew Gardens"), ("Brighton", "Royal Pavilion"), ("Brighton", "Brighton Palace Pier"),
+    ("Chester", "Chester Rows"), ("Durham", "Durham Cathedral"), ("Salisbury", "Salisbury Cathedral"), ("Stratford-upon-Avon", "Shakespeare's Birthplace"),
+    ("Cardiff", "Cardiff Castle"), ("Belfast", "Belfast City Hall"), ("Edinburgh", "St Giles' Cathedral"), ("Glasgow", "Glasgow Cathedral"),
+    ("Sydney", "Circular Quay"), ("Sydney", "Bondi Beach"), ("Sydney", "Martin Place"), ("Sydney", "Central railway station, Sydney"),
+    ("Melbourne", "Princes Bridge"), ("Melbourne", "St Paul's Cathedral, Melbourne"), ("Melbourne", "Collins Street, Melbourne"),
+    ("Brisbane", "Story Bridge"), ("Adelaide", "North Terrace, Adelaide"), ("Perth", "Kings Park, Western Australia"),
+    ("Hobart", "Port Arthur, Tasmania"), ("Ballarat", "Sovereign Hill"),
+    ("Toronto", "Casa Loma"), ("Toronto", "Yonge Street"), ("Toronto", "Royal York Hotel"), ("Montreal", "Mount Royal"),
+    ("Montreal", "Place Jacques-Cartier"), ("Quebec City", "Place Royale (Quebec City)"), ("Ottawa", "Rideau Canal"),
+    ("Vancouver", "Canada Place"), ("Victoria", "Parliament Buildings (British Columbia)"), ("Banff", "Banff Springs Hotel"),
+    ("Winnipeg", "Portage and Main"), ("Calgary", "Stephen Avenue"),
+    ("Berlin", "Gendarmenmarkt"), ("Berlin", "Museum Island"), ("Berlin", "Potsdamer Platz"), ("Berlin", "Kaiser Wilhelm Memorial Church"),
+    ("Potsdam", "Sanssouci"), ("Munich", "Frauenkirche, Munich"), ("Munich", "Hofbräuhaus am Platzl"), ("Hamburg", "Speicherstadt"),
+    ("Frankfurt", "Römer"), ("Leipzig", "St. Thomas Church, Leipzig"), ("Bremen", "Bremen Market Square"), ("Aachen", "Aachen Cathedral"),
+    ("Rothenburg", "Rothenburg ob der Tauber"), ("Lübeck", "Holstentor"), ("Trier", "Porta Nigra"), ("Weimar", "Weimar"),
+    ("Zurich", "Fraumünster"), ("Lucerne", "Lion Monument"), ("Geneva", "St. Pierre Cathedral"), ("Lausanne", "Lausanne Cathedral"),
+    ("Zermatt", "Matterhorn"), ("Interlaken", "Interlaken"), ("Bern", "Federal Palace of Switzerland"), ("St. Moritz", "St. Moritz"),
+    ("Oslo", "Royal Palace, Oslo"), ("Oslo", "Karl Johans gate"), ("Bergen", "Bryggen"), ("Stockholm", "Stockholm Palace"),
+    ("Stockholm", "Stortorget, Stockholm"), ("Copenhagen", "Amalienborg"), ("Copenhagen", "Tivoli Gardens"), ("Copenhagen", "Strøget"),
+    ("Helsinki", "Helsinki Cathedral"), ("Helsinki", "Senate Square, Helsinki"), ("Reykjavík", "Reykjavík"),
+    ("Seoul", "Gyeongbokgung"), ("Seoul", "Namdaemun"), ("Seoul", "Changdeokgung"), ("Seoul", "Deoksugung"), ("Busan", "Busan"),
+    ("Hong Kong", "Central, Hong Kong"), ("Hong Kong", "Des Voeux Road"), ("Hong Kong", "Kowloon Walled City"), ("Hong Kong", "Repulse Bay"),
+    ("Taipei", "Taipei Guest House"), ("Taipei", "National Taiwan Museum"), ("Taipei", "Ximending"), ("Taiwan", "Sun Moon Lake"),
+]
+
 # Countries in the order the index shows them (Oldground's best markets first).
 COUNTRY = {}
 for c, cities in [
     ("Singapore", "Singapore"),
-    ("United Kingdom", "London Edinburgh Oxford Cambridge Bath York Glasgow Liverpool Manchester Canterbury Windsor Wiltshire"),
-    ("United States", "New York|Washington|Boston|Chicago|San Francisco|Philadelphia|New Orleans|Los Angeles|Seattle"),
-    ("Canada", "Toronto|Montreal|Quebec City|Ottawa|Vancouver|Halifax"),
-    ("Australia", "Sydney Melbourne Brisbane Adelaide Hobart Perth Canberra"),
+    ("United Kingdom", "London Edinburgh Oxford Cambridge Bath York Glasgow Liverpool Manchester Canterbury Windsor Wiltshire Brighton Chester Durham Salisbury Stratford-upon-Avon Cardiff Belfast"),
+    ("United States", "New York|Washington|Boston|Chicago|San Francisco|Philadelphia|New Orleans|Los Angeles|Seattle|Charleston|Savannah|St. Augustine|San Antonio|Portland|Denver|Salt Lake City|Las Vegas|Detroit|Pittsburgh|Baltimore|St. Louis|Honolulu|Gettysburg|Williamsburg|Mount Vernon|Niagara Falls"),
+    ("Canada", "Toronto|Montreal|Quebec City|Ottawa|Vancouver|Halifax|Victoria|Banff|Winnipeg|Calgary"),
+    ("Australia", "Sydney Melbourne Brisbane Adelaide Hobart Perth Canberra Ballarat"),
     ("Ireland", "Dublin Galway Cork"),
     ("Italy", "Rome Venice Florence Milan Naples Pisa Pompeii Verona"),
     ("France", "Paris Versailles Normandy Lyon Marseille Nice Strasbourg Carcassonne Reims Rouen"),
-    ("Germany", "Berlin Munich Cologne Hamburg Dresden Bavaria Heidelberg Nuremberg"),
+    ("Germany", "Berlin Munich Cologne Hamburg Dresden Bavaria Heidelberg Nuremberg Potsdam Frankfurt Leipzig Bremen Aachen Rothenburg Lübeck Trier Weimar"),
     ("Spain", "Madrid Barcelona Seville Granada Córdoba Toledo"),
     ("Netherlands", "Amsterdam|The Hague|Utrecht|Kinderdijk"),
-    ("Switzerland", "Zurich Lucerne Bern Geneva Montreux Basel"),
+    ("Switzerland", "Zurich|Lucerne|Bern|Geneva|Montreux|Basel|Lausanne|Zermatt|Interlaken|St. Moritz"),
     ("Hong Kong", "Hong Kong"),
     ("Taiwan", "Taipei Tainan Taiwan"),
-    ("Japan", "Tokyo Kyoto Nara Osaka Kamakura Nikkō Himeji Hiroshima"),
+    ("Japan", "Tokyo|Kyoto|Nara|Osaka|Kamakura|Nikkō|Himeji|Hiroshima|Yokohama|Kobe|Nagasaki|Miyajima|Hakone|Mount Fuji|Nagoya|Matsumoto|Sendai|Hakodate|Sapporo|Ise|Kanazawa"),
+    ("Norway", "Oslo Bergen"), ("Sweden", "Stockholm"), ("Denmark", "Copenhagen"), ("Finland", "Helsinki"), ("Iceland", "Reykjavík"),
+    ("South Korea", "Seoul Busan"),
 ]:
     for city in (cities.split("|") if "|" in cities or c in ("Singapore", "Hong Kong") else cities.split()):
         COUNTRY[city] = c
@@ -202,7 +261,15 @@ NAME_TERMS = {
     "Fort Zeelandia": "Zeelandia", "Dihua Street": "Dadaocheng", "Ueno Park": "Ueno", "Yasaka Shrine": "Gion",
     "Leaning Tower of Pisa": "Pisa", "Chillon Castle": "Chillon", "Reims Cathedral": "Reims", "Palace of Versailles": "Versailles",
     "Sacré-Cœur, Paris": "Sacre Coeur", "Champs-Élysées": "Champs Elysees", "Cologne Cathedral": "Cologne Cathedral",
-    "Golden Gate Bridge": "Golden Gate Bridge", "Statue of Liberty": "Statue of Liberty", "St. Peter's Basilica": "St. Peter's Rome",
+    "Golden Gate Bridge": "Golden Gate Bridge", "Nihonbashi": "Nihonbashi", "Akasaka Palace": "Akasaka Palace",
+    "Yasukuni Shrine": "Yasukuni", "Meiji Shrine": "Meiji Shrine", "Ryōgoku Kokugikan": "Ryogoku", "Kanda Myōjin": "Kanda Myojin",
+    "Shiba Park": "Shiba Tokyo", "Yokohama Chinatown": "Yokohama", "Yamate": "Bluff Yokohama", "Nijō Castle": "Nijo",
+    "Ginkaku-ji": "Ginkaku", "Higashi Hongan-ji": "Higashi Hongwanji", "Nishi Hongan-ji": "Nishi Hongwanji", "Sanjūsangen-dō": "Sanjusangen",
+    "Chion-in": "Chion-in", "Dejima": "Deshima", "Ōura Church": "Oura Church", "Itsukushima Shrine": "Miyajima",
+    "Nagoya Castle": "Nagoya Castle", "Matsumoto Castle": "Matsumoto Castle", "Goryōkaku": "Goryokaku", "Ise Grand Shrine": "Ise shrine",
+    "Kenroku-en": "Kenrokuen", "Gyeongbokgung": "Gyeongbokgung", "Namdaemun": "Namdaemun", "Changdeokgung": "Changdeokgung",
+    "Deoksugung": "Deoksugung", "Taipei Guest House": "Governor-General residence Taihoku", "National Taiwan Museum": "Taihoku museum",
+    "Kowloon Walled City": "Kowloon Walled City", "Des Voeux Road": "Des Voeux Road", "Sun Moon Lake": "Sun Moon Lake", "Statue of Liberty": "Statue of Liberty", "St. Peter's Basilica": "St. Peter's Rome",
 }
 ERA = " OR ".join(f"{d}0s" for d in range(185, 197)) + ' OR Meiji OR Taisho OR photochrom OR "old photograph" OR postcard OR albumen'
 
@@ -417,8 +484,14 @@ def index(places):
 """ + FOOT
 
 
+# Old photo archives include executions and war dead; keep those off pages that sell a travel app.
+GRIM = re.compile(r"behead|execut|corpse|dead bod|bodies|killed|massacre|hanging of|hanged|lynch|gallows", re.I)
+
+
 def main():
     cache = fetch("--refresh" in sys.argv)
+    for c in cache.values():
+        c["photos"] = [ph for ph in c.get("photos", []) if not GRIM.search(ph["title"] + " " + ph["desc"])]
     places = [cache[t] for _, t in PLACES if t in cache and len(cache[t]["photos"]) >= 3 and cache[t].get("lat") is not None]
     OUT.mkdir(parents=True, exist_ok=True)
     for p in places:
