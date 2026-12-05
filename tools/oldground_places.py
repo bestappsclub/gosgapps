@@ -187,6 +187,36 @@ PLACES += [
     ("Taipei", "Taipei Guest House"), ("Taipei", "National Taiwan Museum"), ("Taipei", "Ximending"), ("Taiwan", "Sun Moon Lake"),
 ]
 
+# Added 2026-12-05 (3): Europe's gaps (Belgium, Portugal, Poland, Austria, Czechia, Hungary, Greece) and more Spain,
+# Netherlands and the Nordics.
+PLACES += [
+    ("Brussels", "Grand-Place"), ("Brussels", "Manneken Pis"), ("Brussels", "Atomium"), ("Brussels", "Royal Palace of Brussels"),
+    ("Bruges", "Belfry of Bruges"), ("Bruges", "Markt (Bruges)"), ("Ghent", "Gravensteen"), ("Antwerp", "Cathedral of Our Lady (Antwerp)"),
+    ("Antwerp", "Antwerpen-Centraal railway station"),
+    ("Lisbon", "Belém Tower"), ("Lisbon", "Jerónimos Monastery"), ("Lisbon", "Praça do Comércio"), ("Lisbon", "Rossio"),
+    ("Lisbon", "Santa Justa Lift"), ("Lisbon", "Alfama"), ("Porto", "Dom Luís I Bridge"), ("Porto", "Ribeira (Porto)"),
+    ("Porto", "Clérigos Church"), ("Sintra", "Pena Palace"),
+    ("Kraków", "Main Square, Kraków"), ("Kraków", "Wawel Castle"), ("Kraków", "St. Mary's Basilica, Kraków"),
+    ("Warsaw", "Old Town Market Place, Warsaw"), ("Warsaw", "Royal Castle, Warsaw"), ("Gdańsk", "Long Market, Gdańsk"),
+    ("Vienna", "Schönbrunn Palace"), ("Vienna", "Hofburg"), ("Vienna", "Belvedere, Vienna"), ("Vienna", "Ringstraße"),
+    ("Vienna", "Prater"), ("Salzburg", "Hohensalzburg Fortress"), ("Salzburg", "Getreidegasse"), ("Hallstatt", "Hallstatt"),
+    ("Innsbruck", "Golden Roof"),
+    ("Prague", "Prague Castle"), ("Prague", "Wenceslas Square"), ("Prague", "Prague astronomical clock"), ("Prague", "St. Vitus Cathedral"),
+    ("Český Krumlov", "Český Krumlov Castle"),
+    ("Budapest", "Buda Castle"), ("Budapest", "Fisherman's Bastion"), ("Budapest", "Heroes' Square (Budapest)"), ("Budapest", "Andrássy Avenue"),
+    ("Athens", "Acropolis of Athens"), ("Athens", "Syntagma Square"), ("Athens", "Monastiraki"), ("Athens", "Temple of Olympian Zeus, Athens"),
+    ("Delphi", "Delphi"), ("Santorini", "Santorini"), ("Thessaloniki", "White Tower of Thessaloniki"),
+    ("Madrid", "Puerta de Alcalá"), ("Madrid", "Plaza de Cibeles"), ("Madrid", "Prado Museum"), ("Barcelona", "Park Güell"),
+    ("Barcelona", "Montjuïc"), ("Valencia", "Valencia Cathedral"), ("Bilbao", "Bilbao"), ("San Sebastián", "La Concha"),
+    ("Salamanca", "Plaza Mayor, Salamanca"), ("Segovia", "Aqueduct of Segovia"), ("Santiago de Compostela", "Santiago de Compostela Cathedral"),
+    ("Amsterdam", "Magere Brug"), ("Amsterdam", "Oude Kerk, Amsterdam"), ("Amsterdam", "Munttoren"), ("Rotterdam", "Delfshaven"),
+    ("Delft", "Nieuwe Kerk, Delft"), ("Haarlem", "Grote Markt, Haarlem"), ("Maastricht", "Vrijthof"),
+    ("Stockholm", "Riddarholmen"), ("Stockholm", "Drottningholm Palace"), ("Gothenburg", "Gothenburg"),
+    ("Copenhagen", "Christiansborg Palace"), ("Copenhagen", "Rosenborg Castle"), ("Helsingør", "Kronborg"),
+    ("Oslo", "Akershus Fortress"), ("Trondheim", "Nidaros Cathedral"), ("Helsinki", "Suomenlinna"), ("Turku", "Turku Castle"),
+    ("Luxembourg", "Luxembourg City"), ("Monaco", "Monte Carlo Casino"), ("Malta", "Valletta"),
+]
+
 # Countries in the order the index shows them (Oldground's best markets first).
 COUNTRY = {}
 for c, cities in [
@@ -199,14 +229,17 @@ for c, cities in [
     ("Italy", "Rome Venice Florence Milan Naples Pisa Pompeii Verona"),
     ("France", "Paris Versailles Normandy Lyon Marseille Nice Strasbourg Carcassonne Reims Rouen"),
     ("Germany", "Berlin Munich Cologne Hamburg Dresden Bavaria Heidelberg Nuremberg Potsdam Frankfurt Leipzig Bremen Aachen Rothenburg Lübeck Trier Weimar"),
-    ("Spain", "Madrid Barcelona Seville Granada Córdoba Toledo"),
-    ("Netherlands", "Amsterdam|The Hague|Utrecht|Kinderdijk"),
+    ("Spain", "Madrid|Barcelona|Seville|Granada|Córdoba|Toledo|Valencia|Bilbao|San Sebastián|Salamanca|Segovia|Santiago de Compostela"),
+    ("Netherlands", "Amsterdam|The Hague|Utrecht|Kinderdijk|Rotterdam|Delft|Haarlem|Maastricht"),
     ("Switzerland", "Zurich|Lucerne|Bern|Geneva|Montreux|Basel|Lausanne|Zermatt|Interlaken|St. Moritz"),
     ("Hong Kong", "Hong Kong"),
     ("Taiwan", "Taipei Tainan Taiwan"),
     ("Japan", "Tokyo|Kyoto|Nara|Osaka|Kamakura|Nikkō|Himeji|Hiroshima|Yokohama|Kobe|Nagasaki|Miyajima|Hakone|Mount Fuji|Nagoya|Matsumoto|Sendai|Hakodate|Sapporo|Ise|Kanazawa"),
-    ("Norway", "Oslo Bergen"), ("Sweden", "Stockholm"), ("Denmark", "Copenhagen"), ("Finland", "Helsinki"), ("Iceland", "Reykjavík"),
+    ("Norway", "Oslo Bergen Trondheim"), ("Sweden", "Stockholm Gothenburg"), ("Denmark", "Copenhagen Helsingør"), ("Finland", "Helsinki Turku"), ("Iceland", "Reykjavík"),
     ("South Korea", "Seoul Busan"),
+    ("Belgium", "Brussels Bruges Ghent Antwerp"), ("Portugal", "Lisbon Porto Sintra"), ("Poland", "Kraków Warsaw Gdańsk"),
+    ("Austria", "Vienna Salzburg Hallstatt Innsbruck"), ("Czechia", "Prague|Český Krumlov"), ("Hungary", "Budapest"),
+    ("Greece", "Athens Delphi Santorini Thessaloniki"), ("Luxembourg", "Luxembourg"), ("Monaco", "Monaco"), ("Malta", "Malta"),
 ]:
     for city in (cities.split("|") if "|" in cities or c in ("Singapore", "Hong Kong") else cities.split()):
         COUNTRY[city] = c
@@ -488,15 +521,28 @@ def index(places):
 GRIM = re.compile(r"behead|execut|corpse|dead bod|bodies|killed|massacre|hanging of|hanged|lynch|gallows", re.I)
 
 
+# The pages promise photographs: drop paintings, engravings and drawings that share the dates.
+ARTWORK = re.compile(r"painting|oil on|canvas|watercolou?r|aquarel|lithograph|engraving|etching|drawing|gravure|sketch|"
+                     r"aivazovsky|firmin.baes|woodblock|ukiyo|hiroshige|hokusai|illustration", re.I)
+
+
 def main():
     cache = fetch("--refresh" in sys.argv)
     for c in cache.values():
-        c["photos"] = [ph for ph in c.get("photos", []) if not GRIM.search(ph["title"] + " " + ph["desc"])]
+        c["photos"] = [ph for ph in c.get("photos", []) if not GRIM.search(ph["title"] + " " + ph["desc"])
+                       and not ARTWORK.search(ph["title"] + " " + ph["desc"] + " " + ph["artist"])]
     places = [cache[t] for _, t in PLACES if t in cache and len(cache[t]["photos"]) >= 3 and cache[t].get("lat") is not None]
     OUT.mkdir(parents=True, exist_ok=True)
     for p in places:
         (OUT / f"{slug(p['title'])}.html").write_text(page(p, places))
     (OUT / "index.html").write_text(index(places))
+    # A page that was published but no longer has 3 photos becomes a redirect to the index, not a 404.
+    live = {slug(p["title"]) + ".html" for p in places} | {"index.html"}
+    for f in OUT.glob("*.html"):
+        if f.name not in live and "http-equiv=\"refresh\"" not in f.read_text():
+            f.write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                         f'<meta http-equiv="refresh" content="0; url=./"><link rel="canonical" href="{BASE}"><title>Then and now | Oldground</title>'
+                         '</head><body><a href="./">Then and now: old photos of famous places</a></body></html>\n')
     today = date.today().isoformat()
     urls = [BASE] + [BASE + slug(p["title"]) + ".html" for p in places]
     (ROOT / "sitemap-oldground.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
