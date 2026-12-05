@@ -153,35 +153,74 @@ WEB = """    <article class="app">
     </article>"""
 
 
+def first_sentence(t, n=110):
+    t = re.sub(r"<[^>]+>", "", t)
+    t = re.split(r"(?<=[.!?。])\s", t)[0]
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+
+
+HAND = {  # hand-made pages (not in apps_content.APPS)
+    "psle": dict(name="PSLE Guide", page="psle/", icon="psle/icon.jpg", store="psle/", cta="Open",
+                 kicker="Free web tool · Schools", line="Your child's ALs against every secondary school's cut-off point."),
+    "lessonreel": dict(name="Lessonreel", page="https://apps.apple.com/sg/app/id6840586079?ct=gosg-home&amp;pt=127920570",
+                       icon="lessonreel/icon.jpg", store="https://apps.apple.com/sg/app/id6840586079?ct=gosg-home&amp;pt=127920570",
+                       kicker="Education · 1-minute lessons", line="One-minute animated lessons in 8 subjects, in Chinese and English."),
+    "oldground": dict(name="Oldground", page="oldground/", icon="oldground/img/icon.jpg", store="https://apps.apple.com/app/id6760963039?ct=gosg-home",
+                      kicker="Travel · History audio guide", line="Drop a pin anywhere on Earth and hear what happened right there.",
+                      links=[("Then and now", "oldground/places/")]),
+    "lookoo": dict(name="Lookoo", page="lookoo/", icon="lookoo/img/icon.jpg", store="https://apps.apple.com/app/id6758523840?ct=gosg-home",
+                   kicker="Kids · Words in 7 languages", line="Point the camera at a cup or a cat and hear its name in 7 languages."),
+    "pocketgb": dict(name="PocketGB", page="pocketgb/", icon="pocketgb/img/icon.jpg", store="https://apps.apple.com/app/id6759354771?ct=gosg-home",
+                     kicker="Utilities · Storage cleaner", line="See how many GB you can free and clear duplicates safely."),
+    "wayglobe": dict(name="Wayglobe", page="https://bestappsclub.github.io/wayglobe/", icon="wayglobe/icon.jpg",
+                     store="https://apps.apple.com/app/id6837916220?ct=gosg-home",
+                     kicker="Photo &amp; Video · Globe tours", line="Your photos on a 3D globe, turned into a travel tour video."),
+    "worldpeek": dict(name="Worldpeek", page="worldpeek/", icon="worldpeek/icon.jpg", store="worldpeek/", cta="Open",
+                      kicker="Free web tool · Street views", line="A random 360° street somewhere on Earth. Guess where you are.",
+                      links=[("iPhone app", "https://apps.apple.com/app/id6842810893?ct=gosgapps-home")]),
+    "osiris": dict(name="Osiris", page="https://osiris-bestappsclub.vercel.app/", icon="osiris/icon.jpg",
+                   store="https://osiris-bestappsclub.vercel.app/", cta="Open",
+                   kicker="Free web tool · Live world", line="Flights, ships, quakes, fires and satellites live on one globe.",
+                   links=[("Source", "https://github.com/simplifaisoul/osiris")]),
+}
+WEBTOOLS = ["worldpeek", "osiris", "psle"]
+CHART = ["bus", "map", "explore", "oldground", "wannianli", "holiday", "wayglobe", "mezo"]
+
+
+def tile_data(s):
+    if s in GOSG:
+        a = GOSG[s]
+        live = True
+        if s == "neighbour":
+            live = json.load(open(os.path.join(ROOT, "tools", "neighbour", "config.json"))).get("live")
+        return dict(name=a["name"], page=f"{s}/", icon=f"{s}/img/icon.jpg", kicker=a["kicker"], line=first_sentence(a["blurb"]),
+                    store=(f"https://apps.apple.com/sg/app/id{a['id']}?ct=gosg-home&amp;pt=127920570" if live else f"{s}/"),
+                    cta=None if live else "Soon", links=[(t, h) for h, t in a["extra"][:2]])
+    if s in HAND:
+        return HAND[s]
+    a = APPS[s]
+    name = a["name"] if a.get("lang") != "zh" else "万年历 Calendar &amp; Lunar"
+    line = first_sentence(a["blurb"]) if a.get("lang") != "zh" else "农历阳历对照、黄历宜忌、节气和家人农历生日提醒。"
+    return dict(name=name, page=f"{s}/", icon=f"{s}/img/icon.jpg", kicker=a["kicker"], line=line, store=store(a))
+
+
 def main():
+    import home_mag
     p = os.path.join(ROOT, "index.html")
     html = open(p).read()
-    m = re.search(r'  <main class="apps">\n(.*?)\n  </main>', html, re.S)
-    body = m.group(1)
-    old = {}
-    for art in re.findall(r"    <article class=\"app\">.*?</article>", body, re.S):
-        if "bus/img/icon" in art: old["bus"] = art
-        elif "explore/img/icon" in art: old["explore"] = art
-        elif "holiday/img/icon" in art: old["holiday"] = art
-        elif "psle/icon" in art: old["psle"] = art
-        elif "oldground/img/icon" in art: old["oldground"] = art
-        elif "wayglobe/icon" in art: old["wayglobe"] = art
-        elif "lookoo/img/icon" in art: old["lookoo"] = art
-        elif "pocketgb/img/icon" in art: old["pocketgb"] = art
-        elif "lessonreel/icon" in art: old["lessonreel"] = art
-        elif 'data-gen' in art: pass
-    old["lessonreel"] = LESSONREEL
-    old["neighbour"] = neighbour_card()
-
-    def get(s):
-        if s in GOSG:
-            return gosg_card(s)
-        return card(APPS[s]).replace('<article class="app">', '<article class="app" data-gen>', 1) if s in APPS else old[s]
-
-    new_body = ('    <h2 class="group" id="singapore">Singapore apps</h2>\n' + "\n".join(get(s) for s in SG) +
-                '\n    <h2 class="group" id="more">Other apps</h2>\n' + "\n".join(get(s) for s in OTHER) +
-                '\n    <h2 class="group" id="web">Free on the web</h2>\n' + WEB)
-    html = html[:m.start(1)] + new_body + html[m.end(1):]
+    groups = [("singapore", "Singapore apps", [tile_data(s) for s in SG if s != "psle"]),
+              ("more", "More iPhone apps", [tile_data(s) for s in OTHER]),
+              ("web", "Free on the web", [tile_data(s) for s in WEBTOOLS])]
+    for _, _, ts in groups:
+        for t in ts:
+            if not t.get("cta"):
+                t.pop("cta", None)
+    chart = []
+    for s in CHART:
+        t = dict(tile_data(s)); t.pop("cta", None) if not t.get("cta") else None; chart.append(t)
+    b0 = html.index("<body>") + len("<body>"); b1 = html.index("</body>")
+    html = html[:b0] + "\n" + home_mag.body(groups, chart) + html[b1:]
+    html = re.sub(r"<style>.*?</style>", "<style>" + home_mag.CSS + "</style>", html, count=1, flags=re.S)
 
     # JSON-LD graph
     m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
@@ -199,6 +238,11 @@ def main():
             x["name"] = "GoSG apps by Best Apps Club"
         if x.get("name") == "Wayglobe":
             x["url"] = "https://bestappsclub.github.io/wayglobe/"
+            x["applicationCategory"] = "PhotographyApplication"
+            x["description"] = "Your own photos on a 3D globe, right where you took them, turned into a travel tour video with music."
+        if x.get("@type") == "Organization":
+            x["sameAs"] = [u.replace("https://x.com/BestappsC", "https://x.com/gosgapps") for u in x.get("sameAs", [])]
+            x["logo"] = f"{SITE}/img/gosgapps.jpg"
     graph.append({"@type": "MobileApplication", "name": "Lessonreel", "operatingSystem": "iOS",
                   "applicationCategory": "EducationalApplication", "url": "https://apps.apple.com/sg/app/id6840586079",
                   "downloadUrl": "https://apps.apple.com/sg/app/id6840586079",
@@ -221,12 +265,8 @@ def main():
     g["@graph"] = graph
     html = html[:m.start(1)] + json.dumps(g, ensure_ascii=False) + html[m.end(1):]
 
-    if ".kicker{" not in html:
-        html = html.replace("</style>", ".app p.kicker{margin:-2px 0 6px;font-size:14px;font-weight:600;color:var(--deep)}\n</style>", 1)
-    if ".group{" not in html:
-        html = html.replace("</style>", ".group{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin:18px 0 0}\n</style>", 1)
     open(p, "w").write(html)
-    print("home: %d SG + %d other cards" % (len(SG), len(OTHER)))
+    print("home: magazine layout, %d SG + %d other + %d web tiles" % (len(SG), len(OTHER), len(WEBTOOLS)))
 
 
 if __name__ == "__main__":
