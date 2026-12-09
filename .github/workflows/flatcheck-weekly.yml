@@ -1,0 +1,40 @@
+# SG Flat Check + GoSG Map data feeds: every Monday, fetch the newest HDB resale transactions (data.gov.sg, anonymous, free)
+# and republish flatcheck/data/flat-data.json and map/data/sg-blocks.json (+ manifests). The apps pick them up on their own.
+# fetch.mjs and patch.mjs both refuse to write when the download looks incomplete; commits only on change.
+name: App data feeds (weekly)
+
+on:
+  schedule:
+    - cron: "41 0 * * 1"   # 08:41 SGT every Monday
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flatcheck-weekly
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch HDB resale data (data.gov.sg)
+        run: node tools/blocks/fetch.mjs
+      - name: Patch the SG Flat Check and GoSG Map feeds
+        run: node tools/flatcheck/patch.mjs
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add flatcheck/data map/data tools/blocks/data/resale.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "App data: weekly HDB resale refresh (SG Flat Check, GoSG Map)"
+          git push

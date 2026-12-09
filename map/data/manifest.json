@@ -1,0 +1,26 @@
+{
+ "v": 1,
+ "published": "2026-12-09",
+ "files": {
+  "sg-blocks.json": {
+   "date": "2026-12-09",
+   "sha256": "bf5a187afd8818e2e7c075b3b8e0287158ef3e38acd17e03fab946ba17929c12",
+   "size": 3136998
+  },
+  "sg-goto.json": {
+   "date": "2026-12-09",
+   "sha256": "72ed6e875fca82c119d853cf1441e25cf22724b3b3f7dd9baac84f04cb7c892b",
+   "size": 130315
+  },
+  "sg-busstops.json": {
+   "date": "2026-12-09",
+   "sha256": "ad37eed86c0d213b0b44d038d619676a21da9f8aeabb06294dc62a53b60c949d",
+   "size": 490789
+  },
+  "sg-mrt-times.json": {
+   "date": "2026-12-03",
+   "sha256": "9b737e7ed27d2b1f21841768ff67a85aa591268658a394526e5e1d6bc57f85df",
+   "size": 86850
+  }
+ }
+}
