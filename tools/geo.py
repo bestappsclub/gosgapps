@@ -28,6 +28,7 @@ MOE = '<a href="https://www.moe.gov.sg/calendar">Ministry of Education</a>'
 PAGES = {
     "bus": dict(
         file="bus/index.html", id=6758246086, store="sg", name="GoSG Bus",
+        no_summary=True,  # Dec 9 2026: owner asked to drop the visible "In short" box on /bus/
         desc="Live arrival times for every bus stop in Singapore from official LTA data, with leave-now alerts, widgets and Apple Watch. Free, no ads.",
         summary="<b>GoSG Bus</b> is a free iPhone, iPad and Apple Watch app by Best Apps Club that shows live arrival times for every bus stop in Singapore, from the Land Transport Authority's official LTA DataMall data. It has no ads and needs no account, works in 6 languages, and an Android version is in testing.",
         facts=[("Price", "Free. No ads, no in-app purchases"), ("Platforms", "iPhone and iPad (iOS 17+), Apple Watch, Macs with Apple silicon; Android in beta"),
@@ -188,7 +189,9 @@ def patch(key, s, facts):
         faq_html = '<h2 id="faq">Common questions</h2>' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in p["faq"])
     inner = (f'<section class="geo" id="in-short"><div class="wrap narrow">{STYLE}<h2>In short</h2><p class="ans">{p["summary"]}</p>'
              f'<dl>{dl}</dl><p class="upd">Last updated: <time datetime="{TODAY}">{TODAY}</time></p>{faq_html}</div></section>')
-    if key == "holiday":
+    if p.get("no_summary"):
+        s = re.sub(r"\n?<!-- geo:summary:start -->.*?<!-- geo:summary:end -->\n?", "\n", s, flags=re.S)
+    elif key == "holiday":
         s = put_block(s, "summary", inner, r'<ul id="list"></ul>')
     elif key == "chatgpt":
         s = put_block(s, "summary", inner, r'<p class="lead dark">.*?</p>')
