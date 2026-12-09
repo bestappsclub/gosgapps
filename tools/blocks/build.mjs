@@ -383,5 +383,5 @@ for (let i = 0; i < idx.length; i += 10000) {
 }
 console.log(`wrote ${pages.length} pages (${blocks.length} blocks, ${idx.length} indexable), ${(bytes / 1048576).toFixed(1)} MB, avg ${(bytes / pages.length / 1024).toFixed(1)} KB; sitemaps ${files.join(", ")}; resale to ${rs.latest}, lease as of ${asOf}`);
 
-// AdSense in every page (pub-4700173493911987)
-import("node:child_process").then((cp) => cp.execFileSync("python3", [new URL("../adsense.py", import.meta.url).pathname], { stdio: "inherit" }));
+// HDB insights page (/hdbinsights/) from the same data, then AdSense in every page (pub-4700173493911987)
+import("node:child_process").then((cp) => cp.execFileSync("node", [new URL("./insights.mjs", import.meta.url).pathname], { stdio: "inherit" }) && 0 || cp.execFileSync("python3", [new URL("../adsense.py", import.meta.url).pathname], { stdio: "inherit" }));
