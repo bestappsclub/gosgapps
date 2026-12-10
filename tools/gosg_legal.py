@@ -25,6 +25,8 @@ APPS = {
                     bg=("#F3FAF5", "#0C1510"), platforms="iPhone and iPad"),
     "holiday": dict(name="GoSG Holiday", store="GoSG Holiday", icon="img/icon.jpg", accent=("#C8202B", "#FF7A7F"),
                     bg=("#FBF7F2", "#121110"), platforms="iPhone, iPad and Android"),
+    "guide": dict(name="GoSG Guide", store="GoSG Guide: Singapore Travel", icon="img/icon.jpg", accent=("#C2410C", "#FB923C"),
+                  bg=("#FFF8F3", "#14100D"), platforms="iPhone"),
 }
 
 KIND = {"privacy": "Privacy Policy", "support": "Support", "terms": "Terms of Use"}
@@ -248,6 +250,43 @@ PAGES[("gosgrun", "terms")] = ("3 December 2026", "Terms of use for GoSG Run: IP
 <p>Questions? Email {MAIL}.</p>
 """)
 
+
+PAGES[("guide", "privacy")] = ("11 December 2026 (app version 1.0)", "Privacy policy for GoSG Guide: Singapore Travel. Your location stays on your iPhone; no account, no ads, no tracking.", f"""
+<p>GoSG Guide: Singapore Travel is a free travel guide for Singapore made by Best Apps Club. In short: <b>your location stays on your iPhone.</b> There is no account, no ads, no tracking and no in-app purchase. The app sends only anonymous crash and performance diagnostics, described below.</p>
+<p>GoSG Guide is an independent app. It is not affiliated with, endorsed by or connected to the Singapore Tourism Board, the National Heritage Board, LTA, NEA or any government agency.</p>
+<h2>Location</h2>
+<p>If you allow it, GoSG Guide reads your location to find the nearest toilet, to show how far a place is, and, while an audio walk is open, to play each stop when you reach it. Your location is used only on your device. It is never uploaded to us or stored by us.</p>
+<h2>Information we collect</h2>
+<p>We do not collect any personal information. Which walk stops you have heard and your map settings are stored only on your device and are deleted when you delete the app.</p>
+<p>Toilets, MRT exits, photo spots, street stories, sights, hawker centres and walk scripts are built into the app and work offline. The app goes online only for Apple Maps (MapKit) map tiles and, when you tap "Walk there", Apple Maps directions. These requests go to Apple under Apple's privacy policy, not to us. Audio narration uses your iPhone's own voices, on the device.</p>
+<h2>Crash and performance diagnostics</h2>
+<p>GoSG Guide uses New Relic to receive crash reports and performance data (for example app launch time, errors, device model and iOS version). These reports never include your location or any other personal data. They are not linked to your identity, are not used for tracking or advertising, and are used only to fix problems.</p>
+<h2>Children</h2>
+<p>GoSG Guide is not directed at children under 13.</p>
+<h2>Changes and contact</h2>
+<p>If this policy changes, we will update this page and the date above. Questions? Email {MAIL}.</p>
+""")
+
+PAGES[("guide", "support")] = ("11 December 2026", "Help for GoSG Guide: nearest free toilet, which MRT exit, photo spots, street stories and free audio walks in Chinatown and Kampong Glam.", f"""
+<p>GoSG Guide puts what a visitor needs on one map of Singapore: toilets (free or paid), the right MRT exit for each sight, photo spots with where to stand, and the stories behind the streets. Two free audio walks, Chinatown and Kampong Glam, play each stop when you get there. Everything is free, in English and 简体中文.</p>
+<h2>Common questions</h2>
+<p><b>How do I find a toilet?</b> Tap "Nearest toilet" on the map. Malls and MRT stations are free; hawker centre toilets often charge 10–20 cents, so keep some coins.</p>
+<p><b>The walk did not start by itself.</b> Allow location for GoSG Guide in Settings and keep the walk screen open. Each stop plays when you are within about 35 metres; you can also tap the play button anywhere.</p>
+<p><b>No sound?</b> Check the volume and that earphones are connected. Narration uses your iPhone's voices; for a nicer voice, download an "Enhanced" English or Chinese voice in Settings → Accessibility → Spoken Content → Voices.</p>
+<p><b>A toilet or place is wrong or closed.</b> Email us the name and what changed. Toilets come from OpenStreetMap and Singapore open data, which volunteers and agencies keep updating.</p>
+<h2>Contact</h2>
+<p>Email {MAIL}. We read every message.</p>
+""")
+
+PAGES[("guide", "terms")] = ("11 December 2026", "Terms of use for GoSG Guide: Singapore Travel. Free, no account.", f"""
+<p>GoSG Guide is free, with no in-app purchases, no ads and no account. By using the app you agree to Apple's standard <a href="{EULA}">Licensed Application End User License Agreement</a> and to these terms.</p>
+<h2>Places and data</h2>
+<p>Toilets, MRT exits, sights, hawker centres and historic sites come from Singapore open data (data.gov.sg, Singapore Open Data Licence) and OpenStreetMap (ODbL). Photos are from Wikimedia Commons under their free licences, credited in the app. Data can be out of date or wrong: opening hours change and places close. Follow signs, traffic rules and the rules of places of worship, and use your own judgement.</p>
+<h2>No warranty</h2>
+<p>The app is provided "as is". We do our best to keep it accurate, but we cannot guarantee it will be free of errors.</p>
+<h2>Contact</h2>
+<p>Questions? Email {MAIL}.</p>
+""")
 
 
 def main():
