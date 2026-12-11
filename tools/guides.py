@@ -119,6 +119,17 @@ def link(url, text):
     return f'<a href="{url}" rel="noopener">{text}</a>'
 
 
+def klook(query, text):
+    from urllib.parse import quote
+    target = f"https://www.klook.com/en-SG/search/result/?query={quote(query)}"
+    url = f"https://affiliate.klook.com/redirect?aid=147551&aff_adid=1637773&k_site={quote(target, safe='')}"
+    return f'<a href="{url}" rel="sponsored noopener">{text}</a>'
+
+
+KLOOK_NOTE = ('<p style="font-size:14px;opacity:.75">Ticket links go through the Klook affiliate programme: '
+              'if you book, we may earn a small commission at no extra cost to you.</p>')
+
+
 BUS = f'{link(SITE + "bus/", "GoSG Bus")}'
 
 # ---------------------------------------------------------------- Explore guides
@@ -129,6 +140,7 @@ EX.append(("zoo-vs-night-safari.html", "Mandai", "Singapore Zoo or Night Safari?
     [("difference", "The short answer", "<p><b>Singapore Zoo</b> is a daytime visit: open, shady paths and big animals you can see clearly, like orangutans, white tigers, Asian elephants, proboscis monkeys and pygmy hippos. <b>Night Safari</b> starts in the evening: you see animals that are active after dark, like the Malayan tiger, fishing cat, slow loris, pangolin and spotted hyena, partly from a tram and partly on walking trails.</p><p>With young children, the Zoo is usually easier: daylight, splash areas, and you can leave whenever you like. Night Safari suits older kids and adults who don't mind a late night.</p>"),
      ("table", "Side by side", "<table><tr><th></th><th>Singapore Zoo</th><th>Night Safari</th></tr><tr><td>When</td><td>Daytime</td><td>Evening and night</td></tr><tr><td>Getting around</td><td>Walking paths</td><td>Tram plus walking trails</td></tr><tr><td>Animals to look for</td><td>Orangutan, white tiger, elephant, proboscis monkey, pygmy hippo, white rhino</td><td>Malayan tiger, fishing cat, slow loris, pangolin, spotted hyena, Indian rhino</td></tr><tr><td>Best for</td><td>Young kids, first visits</td><td>Older kids, adults, something different</td></tr></table>"),
      ("mandai", "The other three Mandai parks", f"<p>Mandai has five parks next to each other. <b>Bird Paradise</b> has walk-through aviaries with macaws, penguins, flamingos and hornbills. <b>River Wonders</b> has the giant pandas and red pandas, manatees and giant river otters. <b>Rainforest Wild</b> has treetop walks with gibbons, langurs and binturongs. Many families pair the Zoo with River Wonders on the same day, or Bird Paradise with Night Safari.</p><p>Tickets, park hours and bundles change, so check {link('https://www.mandai.com', 'mandai.com')} before you go.</p>"),
+     ("tickets", "Tickets", f"<p>Booking online usually skips the ticket queue. Compare tickets and bundles for {klook('Singapore Zoo', 'Singapore Zoo')}, {klook('Night Safari Singapore', 'Night Safari')}, {klook('Bird Paradise Singapore', 'Bird Paradise')} and {klook('River Wonders Singapore', 'River Wonders')} on Klook.</p>{KLOOK_NOTE}"),
      ("app", "Make it a game for the kids", "<p>In GoSG Explore, each Mandai park has its own stamp, and collecting all five earns the Mandai badge. Point the camera at an animal and the app tells you what it is, with a few facts kids can read out. At the end of the day, replay your route on the map with your photos.</p>"),
      ("getting-there", "Getting there by bus", f"<p>Mandai is served by public buses from several MRT stations. Open {BUS} at your stop to see which bus to Mandai comes first, and set a leave-now alert so you don't wait in the sun.</p>")],
     [("pulau-ubin-day-trip.html", "Day trip", "A day on Pulau Ubin with kids", "Bumboat, bikes, Chek Jawa and what to bring."),
@@ -139,6 +151,7 @@ EX.append(("zoo-vs-night-safari.html", "Mandai", "Singapore Zoo or Night Safari?
 EX.append(("rainy-day-singapore-kids.html", "Rainy days", "Rainy day in Singapore? Indoor places to take the kids",
     "Indoor days out for when the afternoon storm arrives: aquariums, science, the Rain Vortex and the cool domes at Gardens by the Bay.",
     [("list", "Indoor places that are worth the trip", "<p><b>Singapore Oceanarium</b> (Sentosa): manta rays, sharks, jellyfish and sea turtles, all under cover.</p><p><b>Science Centre Singapore</b>: hands-on exhibits, the Omni-Theatre and KidsSTOP for younger children.</p><p><b>Jewel Changi Airport</b>: the Rain Vortex indoor waterfall, the Shiseido Forest Valley and Canopy Park. Watching the waterfall is free.</p><p><b>Gardens by the Bay</b>: the Flower Dome and Cloud Forest are cool, dry glasshouses, with a waterfall, a baobab tree and pitcher plants.</p><p><b>National Gallery Singapore</b>: big rooms, a rooftop garden and children's spaces. <b>ArtScience Museum</b> at Marina Bay Sands has hands-on exhibitions too.</p>"),
+     ("tickets", "Tickets", f"<p>On a wet day the queues get long, so book ahead: {klook('Singapore Oceanarium', 'Singapore Oceanarium')}, {klook('Science Centre Singapore', 'Science Centre')}, {klook('Jewel Changi Canopy Park', 'Jewel Canopy Park')} and {klook('Gardens by the Bay', 'Flower Dome and Cloud Forest')} on Klook.</p>{KLOOK_NOTE}"),
      ("tips", "Tips for wet weather", "<p>Singapore's rain often comes as a heavy storm in the afternoon and clears within an hour or two. Plan indoor places for the afternoon and keep outdoor plans for the morning. If there is lightning, NParks may close exposed trails and some outdoor areas until it passes.</p>"),
      ("app", "Still collect your stamps", "<p>Every place above has a stamp in GoSG Explore, so a rainy day still fills the family passport. In the Oceanarium or the Cloud Forest, point the camera at a fish or a plant and the app names it.</p>"),
      ("bus", "Getting there without getting soaked", f"<p>Check {BUS} before you step out: live arrivals mean less waiting at an open stop, and the MRT map shows which station exit is closest.</p>")],
@@ -253,7 +266,9 @@ def main():
     for slug, eb, t, l, secs, more, faq in EX:
         (out / slug).write_text(page("explore", slug, eb, t, l, secs, more, faq))
     (out / "index.html").write_text(explore_index())
-    for slug, eb, t, l, secs, more, faq in HOL:
+    # Holiday pages were edited by hand after the app went live (App Store badge); rebuild them only on purpose.
+    import sys
+    for slug, eb, t, l, secs, more, faq in (HOL if "--holiday" in sys.argv else []):
         (ROOT / "holiday" / slug).write_text(page("holiday", slug, eb, t, l, secs, more, faq))
     print("built", len(EX) + 1 + len(HOL), "pages")
 

@@ -378,4 +378,24 @@
   <!-- psle:end -->
   <url><loc>https://gosgapps.com/guide/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://gosgapps.com/guide/support.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://gosgapps.com/guide/walks/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/walks/chinatown/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/walks/kampong-glam/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/walks/little-india/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/walks/civic/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/walks/marina-bay-night/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/walks/fort-canning-river/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/walks/tiong-bahru/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/walks/katong/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/vegan/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/zh/walks/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/zh/walks/chinatown/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/zh/walks/kampong-glam/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/zh/walks/little-india/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/zh/walks/civic/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/zh/walks/marina-bay-night/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/zh/walks/fort-canning-river/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/zh/walks/tiong-bahru/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/zh/walks/katong/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
+  <url><loc>https://gosgapps.com/guide/zh/vegan/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
 </urlset>
