@@ -242,6 +242,25 @@ def itin_url(i):
     return f"{SITE}explore/itineraries/{i['id']}/"
 
 
+# Klook affiliate (aid 147551, ad 1637773), same list as the GoSG Explore app (SpotSG/Services/Tickets.swift).
+KLOOK = {"zoo": "Singapore Zoo", "nightsafari": "Night Safari Singapore", "riverwonders": "River Wonders Singapore",
+         "birdparadise": "Bird Paradise Singapore", "rainforestwild": "Rainforest Wild Asia", "gardensbay": "Gardens by the Bay",
+         "oceanarium": "Singapore Oceanarium", "uss": "Universal Studios Singapore", "sentosa": "Sentosa Singapore",
+         "merlion": "Singapore River Cruise", "clarkequay": "Singapore River Cruise", "mbs": "Marina Bay Sands SkyPark",
+         "flyer": "Singapore Flyer", "nationalgallery": "National Gallery Singapore", "jewel": "Jewel Changi Canopy Park",
+         "hawpar": "Hell's Museum Singapore", "sciencecentre": "Science Centre Singapore"}
+KLOOK_NOTE_ZH = "门票链接通过 Klook 联盟计划，你预订时我们可能获得少量佣金，价格不变。"
+KLOOK_NOTE_EN = "Ticket links go through the Klook affiliate programme: if you book, we may earn a small commission at no extra cost to you."
+
+
+def klook_url(venue_id, zh):
+    q = KLOOK.get(venue_id or "")
+    if not q:
+        return ""
+    target = f"https://www.klook.com/{'zh-CN' if zh else 'en-SG'}/search/result/?query={quote(q)}"
+    return f"https://affiliate.klook.com/redirect?aid=147551&aff_adid=1637773&k_site={quote(target, safe='')}"
+
+
 def stop_li(s, zh):
     name = f'<b class="n">{H(s["name_zh"] if zh else s["name_en"])}</b><small>{H(s["name_en"] if zh else (s["name_zh"] or ""))}</small>'
     opt = f'<span class="opt">{"可选" if zh else "optional"}</span>' if s.get("optional") else ""
@@ -262,7 +281,9 @@ def stop_li(s, zh):
         out.append(f'<p class="unv">{"未核实：" if zh else "Not confirmed: "}{H(s["unverified"])}</p>')
     out.append(f'<p class="mrt">{mrt_zh(s["nearest_mrt"]) if zh else mrt_en(s["nearest_mrt"])}</p>')
     stamp = f'<a href="/explore/">{"GoSG Explore 有这个地点的印章" if zh else "Stamp in GoSG Explore"}</a>' if s.get("venue_id") else ""
-    out.append(f'<p class="links">{maps(s["name_en"], s["lat"], s["lng"], zh)}{stamp}</p></div></li>')
+    k = klook_url(s.get("venue_id"), zh)
+    tickets = f'<a href="{H(k)}" rel="sponsored noopener" target="_blank">{"🎟 门票和行程（Klook）" if zh else "🎟 Tickets & tours (Klook)"}</a>' if k else ""
+    out.append(f'<p class="links">{maps(s["name_en"], s["lat"], s["lng"], zh)}{tickets}{stamp}</p></div></li>')
     return "".join(out)
 
 
@@ -339,7 +360,7 @@ def itin_page(i, all_itins):
   {badge(True)}
   {faq_html(faq_zh, "常见问题")}
   <h2 id="sources">来源与说明</h2>
-  <p class="src">{H(i.get("note", ""))} 最近地铁口是直线距离最近的 LTA 出口，不是步行路线。{H(all_itins_attr)}</p>
+  <p class="src">{H(i.get("note", ""))} 最近地铁口是直线距离最近的 LTA 出口，不是步行路线。{KLOOK_NOTE_ZH if any(KLOOK.get(x.get("venue_id") or "") for x in stops) else ""}{H(all_itins_attr)}</p>
   <ul class="src">{"".join(f'<li><a href="{H(s)}" rel="noopener">{H(s)}</a></li>' for s in sources)}</ul>
   <section id="en" class="lang" lang="en">
   <p class="eyebrow">English</p>
@@ -350,7 +371,7 @@ def itin_page(i, all_itins):
   {days(False)}
   <h3>Tips</h3><ul>{"".join(f"<li>{H(t)}</li>" for t in i["tips_en"])}</ul>
   {faq_html(faq_en, "Questions")}
-  <p class="src">Nearest MRT exits are the closest LTA exit in a straight line, not a walking route. Facts were checked on the official pages linked above; no prices are listed.</p>
+  <p class="src">Nearest MRT exits are the closest LTA exit in a straight line, not a walking route. Facts were checked on the official pages linked above; no prices are listed. {KLOOK_NOTE_EN if any(KLOOK.get(x.get("venue_id") or "") for x in stops) else ""}</p>
   {badge(False)}
   </section>
   <h2>更多路线 · More routes</h2><div class="cards">{related}</div>"""
