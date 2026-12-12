@@ -17,6 +17,7 @@ Contact: bestappsclub@gmail.com. App Store developer page: https://apps.apple.co
 - [GoSG for ChatGPT](https://gosgapps.com/chatgpt/): ChatGPT app for live Singapore bus times, bus stops and public/school holidays.
 
 ## Other apps
+- [Punch: Cute Sticker Maker](https://gosgapps.com/punch/): iPhone app that turns photos of pets, friends and family into stickers in one tap. The cut-out runs on the device (Apple subject lifting; nothing is uploaded), adds a white outline, words, shadow or colour background. Stickers appear in the iMessage drawer, go to WhatsApp as a pack, or share as 512 px PNG. One-time purchase (US$1.99); no ads, no account, no watermark. 10 languages.
 
 - [Oldground](https://gosgapps.com/oldground/): Audio history guide: drop a pin anywhere and hear what happened there, from Wikipedia and Wikidata, in 17 languages. Free to start, iPhone; Android beta. Then and now: dated old photos of 63 famous places at https://gosgapps.com/oldground/places/
 - [Lookoo](https://gosgapps.com/lookoo/): Kids point the camera at objects and hear their names in 7 languages. 3 snaps free; Pro subscription. iPhone.

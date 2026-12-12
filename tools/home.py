@@ -41,7 +41,7 @@ GOSG = {
                       blurb="Today in your HDB town: weather, PSI, hawker centre closures, dengue clusters and MRT status near you, from official data. Then ask your neighbours, anonymously.",
                       extra=[("neighbour/#towns", "27 towns today")]),
 }
-OTHER = ["wannianli", "oldground", "mezo", "notebuddy", "tapewell", "spotlens",
+OTHER = ["wannianli", "punch", "oldground", "mezo", "notebuddy", "tapewell", "spotlens",
          "upword", "phonics", "24math", "lookoo", "pocketgb", "wayglobe"]
 
 # Live on the App Store since 2026-12 (lookup returns it), no landing page yet.

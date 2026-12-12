@@ -22,7 +22,7 @@ EXISTING = {
 }
 
 # Newsfold, Prank ScareBox and MovieBox are deliberately not listed on gosgapps.com (user decision 2026-12-03).
-ORDER = ["wannianli", "videoflow", "mezo", "passportphoto", "upword", "map",
+ORDER = ["wannianli", "punch", "videoflow", "mezo", "passportphoto", "upword", "map",
          "spotlens", "notebuddy", "tapewell", "phonics", "24math"]
 
 APPS = {}
@@ -595,3 +595,48 @@ APPS["24math"] = dict(
 
 for _a in APPS.values():
     _a.setdefault("cta_note", "")
+
+# ---------------------------------------------------------------- Punch
+APPS["punch"] = dict(
+    slug="punch", id=6842811992, store=None, name="Punch: Cute Sticker Maker", legal="peelie", has_terms=False,
+    category="PhotographyApplication", kicker="Photo · Stickers", blurb="Turn the photos that make you smile into stickers in one tap: pets, friends, family. Cut-out happens on your iPhone.",
+    theme=theme("#ff5a7a", bg="#ffffff", soft="#fff0f3", ink="#2a1520", muted="#6b5560", line="#fbe0e7", shadow="rgba(220,60,100,.16)"),
+    title="Punch – Turn your photos into cute stickers for iMessage & WhatsApp",
+    desc="Turn photos of your pets, friends and family into stickers in one tap. The cut-out happens on your iPhone. Send them in iMessage, WhatsApp or Telegram.",
+    eyebrow="Sticker maker for iPhone",
+    h1="The photos that make you smile.<br><em>Now as stickers.</em>",
+    lead="Your dog's silliest face, your bestie mid-laugh, your baby's first grin. Pick a photo, and Punch lifts them out and draws the white sticker outline for you.",
+    cta_note="One-time purchase · No ads · No account · No watermark",
+    chips=["One-tap cut-out", "iMessage &amp; WhatsApp", "Add words", "10 languages"],
+    summary="<b>Punch: Cute Sticker Maker</b> is an iPhone app by Best Apps Club that turns photos into stickers. Pick or take a photo and it lifts the person, pet or object out of it on your iPhone (nothing is uploaded), adds a white sticker outline, and lets you add words, a shadow or a colour background. Stickers appear in the iMessage sticker drawer, go to WhatsApp as a pack, or share as 512 px PNG for Telegram. One-time purchase; no ads, no account, no watermark.",
+    hero=["s1.jpg", "s2.jpg"], hero_alt=["A friend's photo turned into a sticker in Punch", "Your own sticker pack in Punch"],
+    ops=["One tap", "Outline", "Words", "iMessage", "WhatsApp", "Telegram"],
+    features_eyebrow="How it works", features_h2="From photo to sticker in seconds",
+    rows=[
+        ("Cut-out", "One tap, and they pop out.", "Pick a photo or take one. Punch lifts the person, pet or object out of the background right on your iPhone and draws a white sticker outline round it.", "s1.jpg", "A photo turned into a sticker with a white outline"),
+        ("Your pack", "Your own sticker pack.", "Every sticker you make lands in your collection, ready to send again whenever the moment comes.", "s2.jpg", "A grid of the user's own stickers"),
+        ("Words", "Make the group chat laugh.", "Add a caption, a shadow or a colour background, so the sticker says exactly what you mean.", "s3.jpg", "Adding words to a sticker"),
+        ("Send", "Send it anywhere.", "Your stickers appear in the iMessage sticker drawer, become a WhatsApp pack with a tap, or share as PNG for Telegram and other apps.", "s4.jpg", "Sending a sticker in a chat"),
+        ("Friends", "Be the funny one in the chat.", "Stickers of the people and pets your friends know get the best reactions.", "s5.jpg", "Friends laughing at a sticker"),
+    ],
+    cards=[
+        ("🔒", "Nothing uploaded", "The cut-out uses Apple's on-device subject lifting."),
+        ("💬", "iMessage drawer", "New stickers show up there automatically."),
+        ("🟢", "WhatsApp pack", "Your newest stickers become one pack with a tap."),
+        ("🌏", "10 languages", "English, 中文, Español, Português, Français, Deutsch, 日本語, 한국어, العربية, Bahasa Indonesia."),
+    ],
+    privacy=("Your photos stay on your iPhone.", "The cut-out runs on your iPhone with Apple's subject lifting, so your photos are never uploaded. No account, no ads, no tracking."),
+    price_note="a one-time purchase; no subscription, no ads",
+    facts=[("Privacy", "Photos are processed on the device; nothing is uploaded")],
+    faq=[
+        ("How do I make a sticker from a photo on iPhone?", "Open Punch, pick or take a photo, and tap. It lifts the subject out, adds a white outline, and saves the sticker to your pack."),
+        ("Can I use the stickers in WhatsApp?", "Yes. Tap Add to WhatsApp and your newest stickers become one sticker pack."),
+        ("Do the stickers work in iMessage?", "Yes. They appear in the iMessage sticker drawer automatically."),
+        ("Are my photos uploaded?", "No. The cut-out runs on your iPhone with Apple's on-device subject lifting."),
+        ("Is there a watermark or subscription?", "No. Punch is a one-time purchase with no subscription, no ads and no watermark."),
+    ],
+    related=["spotlens", "mezo", "lookoo"],
+    final="Turn a smile into a sticker.",
+    footer="Punch turns your own photos into stickers on your iPhone.",
+    og_title="Punch\nYour photos, as stickers", og_sub="One-tap cut-out · iMessage · WhatsApp\nFor iPhone",
+)
