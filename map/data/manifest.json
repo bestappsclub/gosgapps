@@ -1,11 +1,11 @@
 {
  "v": 1,
- "published": "2026-12-09",
+ "published": "2026-12-14",
  "files": {
   "sg-blocks.json": {
-   "date": "2026-12-09",
-   "sha256": "bf5a187afd8818e2e7c075b3b8e0287158ef3e38acd17e03fab946ba17929c12",
-   "size": 3136998
+   "date": "2026-12-14",
+   "sha256": "fcacba0d642e56557d4809fc73bd6b5ecabd77085869428e3943c2b21248c4d1",
+   "size": 3148432
   },
   "sg-goto.json": {
    "date": "2026-12-09",
