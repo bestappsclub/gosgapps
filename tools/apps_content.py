@@ -508,16 +508,16 @@ APPS["tapewell"] = dict(
 # ---------------------------------------------------------------- Phonics Explorer
 APPS["phonics"] = dict(
     slug="phonics", id=6758260197, store=None, name="Phonics Explorer", legal="phonicsexplorer", has_terms=True,
-    category="EducationalApplication", kicker="Kids · Reading", blurb="5 minutes a day of phonics in Jolly Phonics order, for K1, K2 and P1.",
+    category="EducationalApplication", kicker="Kids · Reading", blurb="From letter sounds to first sentences, 5 minutes a day. Ages 4 to 7.",
     theme=theme("#2f6b4a", bg="#fffcf5", soft="#f5efdf", ink="#1b241d", muted="#5c6358", line="#ece3cd", shadow="rgba(60,60,20,.15)"),
-    title="Phonics Explorer – Learn to read with phonics, K1 to P1",
-    desc="Phonics app for K1 to P1: 5 minutes a day in Jolly Phonics order, 42 sounds, word building and 21 decodable stories. Groups 1–2 free.",
+    title="42 Phonics Sounds in Order: Chart & App | Phonics Explorer",
+    desc="The 42 letter sounds in teaching order, with words, tricky words and stories for each group, plus an app that teaches them in 5 minutes a day.",
     eyebrow="Phonics for K1, K2 and P1",
     h1="Letter sounds to first sentence,<br><em>5 minutes a day.</em>",
-    lead="Phonics Explorer follows the Jolly Phonics order used in many Singapore and Malaysia kindergartens: 42 sounds in 7 groups, from s a t i p n to qu ou oi ue er ar.",
+    lead="Phonics Explorer follows the Jolly Phonics order used in many Singapore and Malaysia kindergartens: 42 sounds in 7 groups, from s a t i p n to qu ou oi ue er ar. <a href=\"#sounds\">See the sound chart</a>.",
     cta_note="Free to start · iPhone &amp; iPad · No ads",
     chips=["42 sounds", "21 decodable stories", "Works offline", "No subscription"],
-    summary="<b>Phonics Explorer: Learn to Read</b> is an iPhone and iPad phonics app by Best Apps Club for children in K1, K2 and P1. Each day it builds a 5-minute lesson from the child's progress: one new sound, review, word building and one sentence, plus 21 decodable stories with read-along. Groups 1 and 2 are free forever; a one-time Full Unlock opens groups 3 to 7. No ads, no account.",
+    summary="<b>Phonics Explorer: Learn to Read</b> is an iPhone and iPad phonics app by Best Apps Club for ages 4 to 7 (preschool, kindergarten and first grade; K1 to P1 in Singapore). Each day it builds a 5-minute lesson from the child's progress: one new sound, review, word building and one sentence, plus 21 decodable stories with read-along. Groups 1 and 2 are free forever; a one-time Full Unlock opens groups 3 to 7. No ads, no account.",
     hero=["s1.jpg", "s4.jpg"], hero_alt=["Reading map with the 7 phonics groups", "A decodable story with read-along highlighting"],
     ops=["Jolly Phonics order", "s a t i p n", "c k e h r m d", "…", "qu ou oi ue er ar"],
     features_eyebrow="Today's 5 minutes", features_h2="A short lesson, built from your child's progress",
@@ -536,8 +536,20 @@ APPS["phonics"] = dict(
     ],
     privacy=("Listening runs on the device.", "In “My turn”, speech is checked on the iPhone; nothing is recorded or sent anywhere. No ads, no account."),
     price_note="groups 1–2 free forever; one-time Full Unlock with Family Sharing, no subscription",
-    facts=[("Method", "Synthetic phonics in Jolly Phonics order, 42 sounds in 7 groups"), ("Age", "K1, K2 and P1 (about 4–7)")],
+    facts=[("Method", "Synthetic phonics in Jolly Phonics order, 42 sounds in 7 groups"), ("Age", "4 to 7: preschool, kindergarten and first grade (K1, K2 and P1 in Singapore; Reception and Year 1 in the UK)"), ("Affiliation", "Not affiliated with Jolly Learning, the publisher of Jolly Phonics")],
+    extra_html="""<section id="sounds"><div class="wrap">
+  <p class="eyebrow">Sound chart</p><h2>The 42 phonics sounds, in teaching order</h2>
+  <p class="lead dark">Teach s, a, t, i, p, n first. With those six sounds a child can already read sat, pin and tap. Then add one group at a time and only give words made from sounds already taught.</p>
+  <div style="overflow-x:auto"><table style="border-collapse:collapse;min-width:720px;width:100%;font-size:15px;text-align:left" class="sounds">
+  <thead><tr><th>Group</th><th>Sounds</th><th>Words they can now read</th><th>Tricky words to learn by sight</th><th>Stories in the app</th></tr></thead><tbody><tr><th scope="row">1</th><td><b>s, a, t, i, p, n</b></td><td>sat, pin, tap</td><td>I, the</td><td>Pip Naps · Spin, Pan, Spin · Tap It, Pat</td></tr><tr><th scope="row">2</th><td><b>c k, e, h, r, m, d</b></td><td>red, hen, kick</td><td>he, she, me, we, be</td><td>The Red Hat · Ten Hens · Kit and the Rat</td></tr><tr><th scope="row">3</th><td><b>g, o, u, l, f, b</b></td><td>bus, dog, frog</td><td>was, to, do, are</td><td>The Big Bus · Bob the Dog · Meg and the Frog</td></tr><tr><th scope="row">4</th><td><b>ai, j, oa, ie, ee, or</b></td><td>rain, boat, tree</td><td>all, you, your, come, some, said, here, there, they</td><td>Rain Is Here · A Goat on a Boat · A Pie for Gran</td></tr><tr><th scope="row">5</th><td><b>z, w, ng, v, oo (two sounds: book, moon)</b></td><td>ring, van, zoo</td><td>go, no, so, my, one, by, only, old, like, have, live, give</td><td>A Trip to the Zoo · The Lost Ring · Swim, Swim!</td></tr><tr><th scope="row">6</th><td><b>y, x, ch, sh, th (two sounds: this, thin)</b></td><td>fish, chips, box</td><td>little, down, what, when, why, where, which, who, again</td><td>Fish and Chips · The Ship in the Fog · A Box for Chen</td></tr><tr><th scope="row">7</th><td><b>qu, ou, oi, ue, er, ar</b></td><td>quack, coin, car</td><td>could, should, would, their, people, Mr, Mrs, looked, called, asked</td><td>Quack in the Park · A Coin in the Soil · The Blue Car</td></tr></tbody></table></div>
+  <p class="updated">This is the order taught in Jolly Phonics. Tricky words and stories are the ones Phonics Explorer uses in each group.</p>
+</div><style>.sounds th,.sounds td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}</style></section>
+""",
     faq=[
+        ("In what order should I teach letter sounds?", "Start with s, a, t, i, p, n, because they make many short words such as sat, pin and tap. Then teach c k, e, h, r, m, d; g, o, u, l, f, b; ai, j, oa, ie, ee, or; z, w, ng, v, oo; y, x, ch, sh, th; and qu, ou, oi, ue, er, ar. That is the Jolly Phonics order, 42 sounds in 7 groups. The <a href=\"#sounds\">sound chart</a> lists words for each group."),
+        ("My child guesses words instead of reading them. What helps?", "Practise saying each sound and blending them: p-e-t, pet. Use short books where every word is made from sounds your child already knows (decodable stories), so there is nothing to guess from a picture. A few minutes every day works better than one long session a week."),
+        ("Should I teach letter names or letter sounds first?", "For reading, letter sounds are what a child blends: /s/ /a/ /t/ makes sat, while the names ess, ay, tee do not. Phonics programmes usually teach sounds first and names alongside or after."),
+        ("What age is Phonics Explorer for?", "Ages 4 to 7: preschool, kindergarten and first grade in the US, K1 to P1 in Singapore, Reception and Year 1 in the UK."),
         ("What is a good phonics app for kindergarten kids in Singapore?", "Phonics Explorer follows the Jolly Phonics order used in many Singapore and Malaysia kindergartens, with a 5-minute daily lesson, word building and decodable stories for K1 to P1."),
         ("How much does Phonics Explorer cost?", "Groups 1 and 2 (12 sounds, 6 stories) are free forever. One Full Unlock opens groups 3 to 7; it's a one-time purchase with Family Sharing, not a subscription."),
         ("What are decodable stories?", "Stories where every word can be sounded out using only the sounds learned so far, plus a few tricky words taught in that group. Phonics Explorer has 21, three per group, checked by a script."),
