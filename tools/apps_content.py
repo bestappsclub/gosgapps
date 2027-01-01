@@ -14,7 +14,7 @@ EXISTING = {
     "bus": dict(name="GoSG Bus", kicker="Singapore · Transport", blurb="Live arrival times for every bus stop in Singapore, from LTA data. Free, no ads."),
     "explore": dict(name="GoSG Explore", kicker="Singapore · Days out", blurb="Stamps at 37 places from the Zoo to Pulau Ubin, and snap-to-identify for animals and plants."),
     "holiday": dict(name="GoSG Holiday", kicker="Singapore · Calendar", blurb="Singapore public and MOE school holidays, long weekends and a countdown."),
-    "psle": dict(name="PSLE Guide", kicker="Singapore · Education", blurb="Which secondary schools are safe, likely or a reach for a PSLE score. Free web tool."),
+    "psle": dict(name="PSLE Guide", kicker="Singapore · Education", blurb="Where a PSLE score falls among the 2026 cut-off points of every secondary school. Free web tool."),
     "oldground": dict(name="Oldground", kicker="Travel · Audio guide", blurb="Drop a pin anywhere and hear the history that happened right there."),
     "lookoo": dict(name="Lookoo", kicker="Kids · Languages", blurb="Kids point the camera at things and hear their names in 7 languages."),
     "neighbour": dict(name="GoSG Neighbour", kicker="Singapore · Your town", blurb="Today in your HDB town: weather, PSI, hawker closures and MRT status, from official data."),

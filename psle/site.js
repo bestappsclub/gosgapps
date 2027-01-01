@@ -311,7 +311,7 @@
       tbl.classList.toggle('older', older); F('copH').colSpan = older ? 5 : 3;
       let list = rows.filter(r => {
         const s = r.s, v = hv(r, 0);
-        if (q && !(s.n.toLowerCase().includes(q) || s.t.toLowerCase().includes(q) || (/^\d+$/.test(q) && v === +q))) return false;
+        if (q && !(s.n.toLowerCase().includes(q) || (s.al || '').includes(q.replace(/[()]/g, '')) || s.t.toLowerCase().includes(q) || (/^\d+$/.test(q) && v === +q))) return false;
         if (z && s.z !== z) return false;
         if (tr && (tr === 'ip') !== r.ip) return false;
         if (g && s.g !== g) return false;
@@ -460,13 +460,6 @@ ${r.ip ? `<td class="num rg" data-l="IP">${rng(s.c.ip, s.ai)}</td><td></td><td><
     const paint = () => { const v = sel.value; store.set('primary', v); const list = PD.d[v]; out.innerHTML = !v ? '' : !list || !list.length ? `<li class="fine">${esc(PD.none)}</li>` : list.map(x => `<li><a href="${PRE}/schools/${x.id}/">${esc(x.n)}</a> <span class="fine">${x.a ? esc(PD.col + ' ' + x.a) : ''}</span></li>`).join(''); };
     sel.value = store.get('primary', ''); if (sel.value) prim.open = true; paint();
     sel.addEventListener('change', paint);
-  }
-
-  const bn = $('[data-banner]');
-  if (bn) {
-    const end = Date.parse(bn.dataset.end), left = end - Date.now();
-    if (left <= 0) $('[data-bannertext]', bn).textContent = Date.now() < Date.parse('2026-12-18T00:00:00+08:00') ? bn.dataset.after : bn.dataset.posted;
-    else { const dd = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5); const c = document.createElement('span'); c.className = 'cd'; c.textContent = ' · ' + (dd ? (zh ? `还有 ${dd} 天 ${hh} 小时` : `${dd} d ${hh} h left`) : (zh ? `还有 ${hh} 小时` : `${hh} h left`)); $('[data-bannertext]', bn).appendChild(c); }
   }
 
   // ----- analytics: outbound links, language switch, guide views -----
