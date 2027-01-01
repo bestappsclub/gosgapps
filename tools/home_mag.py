@@ -21,7 +21,7 @@ STORIES = [
      "Every MRT line with the stations worth stopping at and the exit to use.",
      "explore/mrt/", "explore/img/posters/mrt-1-EW-0.jpg", "29 Nov 2026"),
     ("Holidays", "Singapore long weekends in 2027",
-     "Every long weekend next year and the leave days that stretch them.",
+     "Every long weekend in 2027 and the leave days that stretch them.",
      "holiday/long-weekends-2027.html", "holiday/img/icon.jpg", "28 Nov 2026"),
     ("School", "PSLE cut-off points for every secondary school",
      "Enter your child's four ALs and see which schools are safe, likely or a reach, nearest first.",
