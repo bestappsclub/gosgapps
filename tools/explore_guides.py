@@ -220,7 +220,7 @@ def shell(*, lang, url, title, desc, og, body, ld, crumbs, updated, width=1080, 
   <div><b>Apps</b><a href="/bus/">GoSG Bus</a><a href="/explore/">GoSG Explore</a><a href="/holiday/">GoSG Holiday</a><a href="/map/">GoSG Map</a></div>
   <div><b>{'攻略' if zh else 'Guides'}</b><a href="/explore/itineraries/">{foot_guides[0]}</a><a href="/explore/whats-on/">{foot_guides[1]}</a><a href="/explore/mrt/">{foot_guides[2]}</a><a href="/explore/guides/">{'亲子出游指南（英文）' if zh else 'Days out with kids'}</a></div>
   <div><b>{'联系' if zh else 'Contact'}</b><a href="mailto:bestappsclub@gmail.com">bestappsclub@gmail.com</a></div>
-</div><div class="wrap fine">© 2026 Best Apps Club · {'出发前请在官网核对开放时间和票价。地图 © OpenStreetMap 贡献者。' if zh else 'Check opening hours and prices on each official site before you go. Map © OpenStreetMap contributors.'}</div></footer>
+</div><div class="wrap fine">© 2027 Best Apps Club · {'出发前请在官网核对开放时间和票价。地图 © OpenStreetMap 贡献者。' if zh else 'Check opening hours and prices on each official site before you go. Map © OpenStreetMap contributors.'}</div></footer>
 </body>
 </html>
 """
@@ -434,7 +434,7 @@ def ev_block(k, e, zh):
             f'<p class="when">📍 {H(e["venue_zh"] if zh else e["venue_en"])} · 📅 {dates}' + (f' · {H(when)}' if when else "") + f'{" · 日期未明确" if zh and e["date_status"] != "confirmed" else ""}</p>'
             f'<p>{chips}</p><p>{H(e["desc_zh"] if zh else e["desc_en"])}</p><p class="when">{H(e["price_zh"] if zh else e["price_en"])}</p>'
             + (f'<p class="unv">{"未核实：" if zh else "Not confirmed: "}{H(e["unverified"])}</p>' if e.get("unverified") else "")
-            + f'<p class="mrt">{mrt_zh(e["nearest_mrt"]) if zh else mrt_en(e["nearest_mrt"])}{stamp}</p>'
+            + (f'<p class="mrt">{mrt_zh(e["nearest_mrt"]) if zh else mrt_en(e["nearest_mrt"])}{stamp}</p>' if e.get("show_mrt", True) else f'<p class="mrt">{stamp.lstrip(" ·")}</p>' if stamp else "") +
             f'<p class="links">{links}</p><p class="fine2">{"核对于" if zh else "Checked"} {e["checked_on"]}</p></article>')
 
 
@@ -458,7 +458,7 @@ def events_faq(ev, zh):
         q.append(("活动信息什么时候核对的？", f'{ev["checked_on"]}，只看主办方官网。日期、时间、票价以官网为准；没写明 {y} 年这一届的活动没有收录，页面下方列出了没收的和原因。'))
     else:
         q = [(f'What is on in Singapore in {dt.date(int(y), int(m), 1).strftime("%B %Y")}?', f'{len(E)} events confirmed for their {y} edition on the organiser pages: ' + ", ".join(f'{n} {CAT_EN[c].lower()}' for c, n in cats.items()) + ". They include " + ", ".join(e["name_en"] for e in E[:5]) + "."),
-             ("Which December events are free?", ", ".join(e["name_en"] for e in free) + ". Partly free: " + ", ".join(e["name_en"] for e in E if e["price"] == "free+paid") + "."),
+             (f'Which {dt.date(int(y), int(m), 1).strftime("%B")} events are free?', ", ".join(e["name_en"] for e in free) + ". Partly free: " + ", ".join(e["name_en"] for e in E if e["price"] == "free+paid") + "."),
              ("Which ones work on a rainy day?", ", ".join(e["name_en"] for e in rain) + "."),
              ("Which are for kids?", ", ".join(e["name_en"] for e in fam) + ".")]
         if cd:
@@ -476,7 +476,7 @@ def events_page(ev, months, current):
     folder_url = SITE + f"explore/whats-on/{month}/"
     og = SITE + poster(f"events-{month}-0-cover", "jpg").lstrip("/")
     title = f'新加坡 {int(m)} 月去哪玩 {y}：{len(E)} 个活动 | What\'s on in Singapore'
-    desc = f'{y} 年 {int(m)} 月新加坡 {len(E)} 个官方确认的活动：圣诞灯饰、演出、展览、跨年烟花。日期、免费或收费、最近地铁站、核对日期。What\'s on in Singapore, {dt.date(int(y), int(m), 1).strftime("%B %Y")}.'
+    desc = f'{y} 年 {int(m)} 月新加坡 {len(E)} 个官方确认的活动：{ev.get("themes_zh", "圣诞灯饰、演出、展览、跨年烟花")}。日期、免费或收费、最近地铁站、核对日期。What\'s on in Singapore, {dt.date(int(y), int(m), 1).strftime("%B %Y")}.'
     free = sum(e["price"] == "free" for e in E)
     mix = sum(e["price"] == "free+paid" for e in E)
     paid = sum(e["price"] == "paid" for e in E)
@@ -504,7 +504,7 @@ def events_page(ev, months, current):
   {"".join(ev_block(k + 1, e, True) for k, e in enumerate(E))}
   {badge(True)}
   <h2 id="not">看过但没收录的活动</h2>
-  <p>这些活动的官网在 {ev["checked_on"]} 还没有 {y} 年这一届的页面，或者打不开，所以没有写进来：</p><ul class="src">{rejected}</ul>
+  <p>{ev["checked_on"]} 看过官网，没有写进来的，原因写在后面：</p><ul class="src">{rejected}</ul>
   {faq_html(faq_zh, "常见问题")}
   <h2 id="archive">往月</h2><ul>{archive}</ul>
   <p class="src">数据文件：<a href="/explore/data/events-{month}.json">events-{month}.json</a>。最近地铁口按 LTA 出口数据（data.gov.sg，新加坡开放数据许可 1.0）直线距离计算。</p>
