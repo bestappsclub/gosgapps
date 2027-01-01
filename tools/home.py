@@ -17,10 +17,11 @@ LEGAL = "https://bestappsclub.github.io/application/"
 TODAY = date.today().isoformat()
 
 # Not listed on gosgapps.com (user decision 2026-12-03); also dropped from the JSON-LD graph.
-EXCLUDED = ["MovieBox", "Prank ScareBox", "Newsfold", "Video Flow", "Worldpeek", "Osiris", "PassportPic"]
+EXCLUDED = ["MovieBox", "Prank ScareBox", "Newsfold", "Video Flow", "Worldpeek", "Osiris", "PassportPic",
+            "GoSG Neighbour", "Lessonreel", "Wayglobe"]  # last three: off the homepage and llms.txt for now (user, 2027-01-01); their pages stay (App Store privacy/support links)
 RENAMED = ["Lorong"]  # old JSON-LD names of apps whose page moved (Lorong -> GoSG Map at /map/)
 
-SG = ["bus", "map", "explore", "holiday", "neighbour", "psle", "lessonreel"]
+SG = ["bus", "map", "explore", "holiday", "psle"]
 
 # GoSG family (shared/gosg-brand in ExploreMeApp): same card for all five, family order Bus, Map, Explore,
 # Holiday, Neighbour; h2 = home-screen name, kicker = the store name's keyword phrase; Support/Privacy on gosgapps.com.
@@ -42,7 +43,7 @@ GOSG = {
                       extra=[("neighbour/#towns", "27 towns today")]),
 }
 OTHER = ["wannianli", "punch", "oldground", "mezo", "notebuddy", "tapewell", "spotlens",
-         "upword", "phonics", "24math", "lookoo", "pocketgb", "wayglobe"]
+         "upword", "phonics", "24math", "lookoo", "pocketgb"]
 
 # Live on the App Store since 2026-12 (lookup returns it), no landing page yet.
 LESSONREEL = """    <article class="app">
@@ -184,7 +185,7 @@ HAND = {  # hand-made pages (not in apps_content.APPS)
                    links=[("Source", "https://github.com/simplifaisoul/osiris")]),
 }
 WEBTOOLS = ["psle"]  # Worldpeek, Osiris and Video Flow taken off the homepage (user, 2026-12-05)
-CHART = ["bus", "map", "explore", "oldground", "wannianli", "holiday", "wayglobe", "mezo"]
+CHART = ["bus", "map", "explore", "oldground", "wannianli", "holiday", "mezo"]
 
 
 def tile_data(s):
@@ -243,12 +244,6 @@ def main():
         if x.get("@type") == "Organization":
             x["sameAs"] = [u.replace("https://x.com/BestappsC", "https://x.com/gosgapps") for u in x.get("sameAs", [])]
             x["logo"] = f"{SITE}/img/gosgapps.jpg"
-    graph.append({"@type": "MobileApplication", "name": "Lessonreel", "operatingSystem": "iOS",
-                  "applicationCategory": "EducationalApplication", "url": "https://apps.apple.com/sg/app/id6840586079",
-                  "downloadUrl": "https://apps.apple.com/sg/app/id6840586079",
-                  "description": "One-minute animated lessons for students in 8 subjects (maths, science, English, Chinese idioms, Singapore history, geography, computing and AI, money), in Chinese and English, each ending with a quick-check question.",
-                  "image": f"{SITE}/lessonreel/icon.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SGD"},
-                  "publisher": {"@id": f"{SITE}/#org"}})
     facts = json.load(open(os.path.join(ROOT, "tools", "facts.json")))
     for s in SG + OTHER:
         if s in APPS:
